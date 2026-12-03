@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "check": "node workflow.mjs doctor",
     "video:prepare": "node workflow.mjs prepare",
     "video:render": "node workflow.mjs render"
