@@ -2,7 +2,7 @@
 // „Werkzeugcode“ und „Sichern“ durch, statt nur darauf zu hoffen, dass die KI daran denkt.
 //
 //   node sicherungen.mjs git       PreToolUse Bash: kein git add -A / --all / -u / . und kein git commit -a
-//   node sicherungen.mjs waechter  PreToolUse Edit|Write: Werkzeugcode nie im Hauptordner, nie gegen fremden Status
+//   node sicherungen.mjs waechter  PreToolUse Edit|Write: Werkzeugcode nie im Hauptordner, nie neben einer laufenden Änderung
 //   node sicherungen.mjs tests     PostToolUse Edit|Write: nach Änderung an .mjs/.py die Tests laufen lassen
 //
 // Die Hooks lesen das Ereignis als JSON von stdin. Ein Verbot geht als permissionDecision "deny" mit Begründung
@@ -70,8 +70,7 @@ export function waechterEntscheid({ rel, imHauptordner, ignoriert, status, zweig
   if (r.startsWith('projects/') || r === 'werkzeug-status.json' || r.startsWith('graphify-out/') || r === '.claude/settings.local.json') return null;
   if (ignoriert) return null;
   if (imHauptordner) return `\`${r}\` ist Werkzeugcode, und der Hauptordner bleibt auf main, weil dort die Videos der anderen Sitzungen laufen (CLAUDE.md, Werkzeugcode Regel 3). ${ABLAUF}`;
-  if (status?.status === 'in_arbeit' && status.agent && status.agent !== 'claude') return `Das Werkzeug ist belegt: ${status.agent} arbeitet seit ${status.seit ?? '?'} auf ${status.zweig ?? '?'} („${status.aufgabe ?? ''}“). Nichts ändern und Abdullah fragen (CLAUDE.md, Werkzeugcode Regel 1).`;
-  if (status?.status === 'in_arbeit' && status.zweig && zweig && status.zweig !== zweig) return `Gerade ist ${status.zweig} in Arbeit („${status.aufgabe ?? ''}“), dieser Arbeitsordner ist auf ${zweig}. Immer nur eine Werkzeugänderung gleichzeitig: erst die laufende abschließen oder Abdullah fragen.`;
+  if (status?.status === 'in_arbeit' && status.zweig && zweig && status.zweig !== zweig) return `Gerade ist ${status.zweig} in Arbeit („${status.aufgabe ?? ''}“), dieser Arbeitsordner ist auf ${zweig}. Immer nur eine Werkzeugänderung gleichzeitig: erst die laufende abschließen oder Abdullah fragen (CLAUDE.md, Werkzeugcode Regel 1).`;
   return null;
 }
 

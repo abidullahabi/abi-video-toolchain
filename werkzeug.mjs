@@ -1,9 +1,9 @@
 // Ablauf für Werkzeugänderungen (CLAUDE.md „Werkzeugcode“, 03.12.2026): Status, eigener Zweig im Arbeitsordner,
-// Tests, Zurückführen nach main nur ohne laufenden Render, Push, Status frei. Für Claude und Codex gleich.
+// Tests, Zurückführen nach main nur ohne laufenden Render, Push, Status frei.
 //
 //   node werkzeug.mjs status
-//   node werkzeug.mjs start <thema> "<aufgabe>" [--agent claude|codex]
-//   node werkzeug.mjs ende [<thema>] [--agent claude|codex] [--offen "<Hinweis>"] [--ohne-push]
+//   node werkzeug.mjs start <thema> "<aufgabe>"
+//   node werkzeug.mjs ende [<thema>] [--offen "<Hinweis>"] [--ohne-push]
 //
 // „offen“ in werkzeug-status.json sammelt Hinweise, die über mehrere Änderungen hinweg gelten (z. B. ein
 // Zweig, der noch nicht zurückgeführt ist). start und ende tragen sie weiter, statt sie zu überschreiben.
@@ -83,7 +83,7 @@ function start(thema, aufgabe, agent) {
     stopp(`Arbeitsordner ließ sich nicht anlegen: ${e.message}`);
   }
   for (const v of VERWEISE) if (fs.existsSync(path.join(HAUPT, v))) fs.symlinkSync(path.join(HAUPT, v), path.join(ordner, v));
-  console.log(`Gestartet: ${zweig}\nArbeitsordner: ${ordner}\nDort ändern und committen (nur eigene Pfade), am Ende: node werkzeug.mjs ende ${thema}${agent === 'claude' ? '' : ` --agent ${agent}`}`);
+  console.log(`Gestartet: ${zweig}\nArbeitsordner: ${ordner}\nDort ändern und committen (nur eigene Pfade), am Ende: node werkzeug.mjs ende ${thema}`);
 }
 
 function ende(thema, agent, offenNeu, ohnePush) {
@@ -96,10 +96,6 @@ function ende(thema, agent, offenNeu, ohnePush) {
 
   const offenBleibt = git(ordner, 'status', '--porcelain').split('\n').filter(Boolean);
   if (offenBleibt.length) stopp(`Im Arbeitsordner ist noch nicht alles committet:\n${offenBleibt.join('\n')}`);
-  for (const [a, b] of [['CLAUDE.md', 'AGENTS.md']]) {
-    const pa = path.join(ordner, a), pb = path.join(ordner, b);
-    if (fs.existsSync(pa) && fs.existsSync(pb) && fs.readFileSync(pa, 'utf8') !== fs.readFileSync(pb, 'utf8')) stopp(`${a} und ${b} sind nicht wortgleich.`);
-  }
   const t = testsIn(ordner);
   if (!t.ok) stopp(`Tests fehlgeschlagen (${t.text}):\n${t.ausgabe.split('\n').filter(z => /not ok|✖|Error/.test(z)).slice(0, 20).join('\n')}`);
   const render = renderLaeuft();
@@ -128,9 +124,8 @@ function ende(thema, agent, offenNeu, ohnePush) {
 const [befehl, ...rest] = process.argv.slice(2);
 const flag = n => { const i = rest.indexOf(n); if (i < 0) return undefined; const v = rest[i + 1]; rest.splice(i, 2); return v; };
 const ohnePush = rest.includes('--ohne-push'); if (ohnePush) rest.splice(rest.indexOf('--ohne-push'), 1);
-const agent = flag('--agent') ?? 'claude', offenNeu = flag('--offen');
-if (!['claude', 'codex'].includes(agent)) stopp('--agent ist claude oder codex.');
+const agent = 'claude', offenNeu = flag('--offen');
 if (befehl === 'status') zeigeStatus();
 else if (befehl === 'start') start(rest[0], rest[1], agent);
 else if (befehl === 'ende') ende(rest[0], agent, offenNeu, ohnePush);
-else console.log('node werkzeug.mjs status | start <thema> "<aufgabe>" [--agent codex] | ende [<thema>] [--offen "<Hinweis>"] [--ohne-push]');
+else console.log('node werkzeug.mjs status | start <thema> "<aufgabe>" | ende [<thema>] [--offen "<Hinweis>"] [--ohne-push]');

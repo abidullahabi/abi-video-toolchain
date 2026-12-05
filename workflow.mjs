@@ -152,7 +152,7 @@ async function prepare(input, opts) {
     manifest.captionCount = cues.length;
     writeJson(manifestFile, manifest);
     buildComposition(project);
-    fs.writeFileSync(path.join(project, 'PRUEFEN.md'), `# Vor dem Export\n\n1. media.mp4 vollständig ansehen. Sind leise Wörter und Satzenden erhalten?\n2. captions.srt korrigieren. Zeitangaben beibehalten.\n3. design.json: Überschrift, Farbe und optionale Einblendungen einstellen.\n4. Über Codex den Export starten lassen.\n\nOriginal: ${source}\n\nDauer vorher: ${originalDuration.toFixed(2)} s\nDauer nachher: ${manifest.cutDuration.toFixed(2)} s\nEntfernt: ${manifest.removedSeconds.toFixed(2)} s\n\n${manifest.limitations.map(x => '- ' + x).join('\n')}\n`);
+    fs.writeFileSync(path.join(project, 'PRUEFEN.md'), `# Vor dem Export\n\n1. media.mp4 vollständig ansehen. Sind leise Wörter und Satzenden erhalten?\n2. captions.srt korrigieren. Zeitangaben beibehalten.\n3. design.json: Überschrift, Farbe und optionale Einblendungen einstellen.\n4. Über Claude den Export starten lassen.\n\nOriginal: ${source}\n\nDauer vorher: ${originalDuration.toFixed(2)} s\nDauer nachher: ${manifest.cutDuration.toFixed(2)} s\nEntfernt: ${manifest.removedSeconds.toFixed(2)} s\n\n${manifest.limitations.map(x => '- ' + x).join('\n')}\n`);
     console.log(`Entwurf fertig. ${manifest.removedSeconds.toFixed(2)} s entfernt.\nUntertitel prüfen: ${path.join(project, 'captions.srt')}`);
     return project;
   } catch (error) {

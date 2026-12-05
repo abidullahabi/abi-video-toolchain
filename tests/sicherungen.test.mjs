@@ -29,15 +29,13 @@ test('git-schutz als Hook: Ablehnung kommt als deny zurück', () => {
   assert.equal(ok.stdout, '');
 });
 
-test('Werkzeug-Wächter: Hauptordner, fremder Status und Ausnahmen', () => {
+test('Werkzeug-Wächter: Hauptordner, laufende Änderung und Ausnahmen', () => {
   const frei = { status: 'frei', agent: 'claude' };
   assert.ok(waechterEntscheid({ rel: 'schnitt.mjs', imHauptordner: true, ignoriert: false, status: frei, zweig: 'main' }));
   assert.equal(waechterEntscheid({ rel: 'projects/A/workflow.json', imHauptordner: true, ignoriert: false, status: frei, zweig: 'main' }), null);
   assert.equal(waechterEntscheid({ rel: 'werkzeug-status.json', imHauptordner: true, ignoriert: false, status: frei, zweig: 'main' }), null);
   assert.equal(waechterEntscheid({ rel: 'analysis/x.json', imHauptordner: true, ignoriert: true, status: frei, zweig: 'main' }), null);
   assert.equal(waechterEntscheid({ rel: '../anderswo.txt', imHauptordner: true, ignoriert: false, status: frei, zweig: 'main' }), null);
-  const codex = { status: 'in_arbeit', agent: 'codex', zweig: 'codex/x', seit: 'heute', aufgabe: 'y' };
-  assert.ok(waechterEntscheid({ rel: 'schnitt.mjs', imHauptordner: false, ignoriert: false, status: codex, zweig: 'claude/z' }));
   const claude = { status: 'in_arbeit', agent: 'claude', zweig: 'claude/z' };
   assert.equal(waechterEntscheid({ rel: 'schnitt.mjs', imHauptordner: false, ignoriert: false, status: claude, zweig: 'claude/z' }), null);
   assert.ok(waechterEntscheid({ rel: 'schnitt.mjs', imHauptordner: false, ignoriert: false, status: claude, zweig: 'claude/anderes' }));

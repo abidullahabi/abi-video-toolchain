@@ -1,6 +1,6 @@
 ---
 name: werkzeug-aenderung
-description: Pflichtablauf für jede Änderung am Werkzeugcode der ABI-Video-Toolchain, also an allem außerhalb von projects/ (Skripte, Vorlagen, CLAUDE.md/AGENTS.md, .claude/, package.json, tests/). Setzt den Werkzeug-Status, legt Zweig und Arbeitsordner an, prüft Tests und Render-Sperre, führt nach main zurück, pusht und gibt das Werkzeug wieder frei. Immer verwenden, sobald in diesem Repo Werkzeugcode geändert werden soll, auch bei kleinen Fixes, und wenn ein Hook eine Änderung im Hauptordner abgelehnt hat.
+description: Pflichtablauf für jede Änderung am Werkzeugcode der ABI-Video-Toolchain, also an allem außerhalb von projects/ (Skripte, Vorlagen, CLAUDE.md, .claude/, package.json, tests/). Setzt den Werkzeug-Status, legt Zweig und Arbeitsordner an, prüft Tests und Render-Sperre, führt nach main zurück, pusht und gibt das Werkzeug wieder frei. Immer verwenden, sobald in diesem Repo Werkzeugcode geändert werden soll, auch bei kleinen Fixes, und wenn ein Hook eine Änderung im Hauptordner abgelehnt hat.
 ---
 
 # Werkzeugänderung
@@ -22,7 +22,6 @@ node werkzeug.mjs start <thema> "<aufgabe in wenigen Worten>"
 ## 2. Ändern (nur im Arbeitsordner)
 
 - Alle Änderungen im Arbeitsordner. Videoprojekte bleiben in `projects/` des Hauptordners.
-- `CLAUDE.md` und `AGENTS.md` bleiben wortgleich: Wer eine ändert, ändert beide.
 - Committen mit eigenen Pfaden: `git add <datei> <datei>`, dann `git commit -m "…"`. Den Test in der Nachricht nennen (`npm test`: x von y bestanden).
 
 ## 3. Abschließen
@@ -31,7 +30,7 @@ node werkzeug.mjs start <thema> "<aufgabe in wenigen Worten>"
 node ~/Projekte/abi-video-toolchain/werkzeug.mjs ende <thema>
 ```
 
-`ende` prüft, dass alles committet ist, `CLAUDE.md` und `AGENTS.md` wortgleich sind, alle Tests bestehen und kein Render läuft. Dann führt es nach `main` zurück, setzt den Status auf `frei` (offene Hinweise bleiben erhalten), committet und pusht. Läuft ein Render, bricht es ohne Änderung ab: später erneut aufrufen.
+`ende` prüft, dass alles committet ist, alle Tests bestehen und kein Render läuft. Dann führt es nach `main` zurück, setzt den Status auf `frei` (offene Hinweise bleiben erhalten), committet und pusht. Läuft ein Render, bricht es ohne Änderung ab: später erneut aufrufen.
 
 - Einen Hinweis für später mitgeben: `--offen "<Hinweis>"`.
 - Den Arbeitsordner löscht `ende` nicht. Das entscheidet Abdullah.
