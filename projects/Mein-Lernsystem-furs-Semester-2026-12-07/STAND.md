@@ -2,7 +2,7 @@
 
 - Rohvideo: 10_Videos/01_Rohvideos/IMG_3075.MOV (8:51). Notion: 4008cb917b3b80d9932ac28309ef52d3 (Status noch Idee).
 - **Endfassung = Fassung 7 (2:39, Tempo 1,0, ProRes-Master):** exports/upload.mp4, SHA-256 55e32124bce9e71c…, Kopie in 02_Bearbeitete_Videos „Datum offen - Mein Lernsystem fürs Semester - Fassung 7.mp4“. Nicht eingeplant. Fassung 1 liegt in Meine Ablage/Löschbar.
-- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade Fassung 7 (Endfassung), wartet auf „Posten freigegeben“ und ein Datum.
+- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade Fassung 8 (Fassung 7 mit Musik bei 25 %, ab 2:39 Vergleich 20/25/30 %), wartet auf Lautstärke, „Posten freigegeben“ und Datum.
 
 ## Abis Auftrag vom 07.12. nach Fassung 1
 **Eine Sache nach der anderen, jede einzeln freigeben lassen. Keine Animation bauen, bevor die vorige Sache frei ist. Nicht jedes Mal das ganze Video neu rendern.**
@@ -33,3 +33,6 @@ Abi: zurück auf 1,0; Animation 1 gut, aber etwas zu schnell; die anderen bauen.
 Abi zu Fassung 6: Grundregeln samt Statistik raus, nach dem AI-Teil direkt mit der Vorlesung weiter, „Zusammen lernen“ bis zum Aufruf raus, „sonst super“. Auf die Frage „Grundregeln und Bib raus?“ klickte Abi „Raus“; die Notiz bei 2:37 sagt aber ausdrücklich, wie der Bib-Teil beginnen soll, deshalb blieb er drin (ohne Bib wären es 2:24).
 Sprechblase jetzt „Yo, klappt das auch bei Mathe?“ (der Statistik-Witz ist raus). beschreibung.txt neu (1.373 Zeichen, 5 Hashtags).
 **Nach der Freigabe:** ausliefern.mjs (erst --probe), YouTube separat, Notion-Beschreibung und Status, Datei aus 02_Bearbeitete_Videos wegräumen, TESTPROTOKOLL.
+
+## Musik (07.12., 23:35 Uhr)
+Abi: „sonst passt das für mich sehr gut“, wollte Musik, wählte aus drei Mixkit-Songs **Hip Hop 02** (assets/musik/, Lizenz in HERKUNFT.md), Lautstärke „etwa zwischen 20–30 %, aber erst zeigen“. `python3 schnitt/musik.py <P> <prozent> <aus.wav>` mischt die fertige Tonspur (Song auf −14 LUFS, dann Prozent; taktgenau verlängert; Ausblenden 1,8 s). Danach nur den Ton von exports/upload.mp4 tauschen (Bild kopieren, AAC), kein neuer Render.

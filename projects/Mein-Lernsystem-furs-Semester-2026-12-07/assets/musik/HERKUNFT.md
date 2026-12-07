@@ -1,0 +1,2 @@
+Hip Hop 02, Lily J. Quelle: mixkit.co/free-stock-music/hip-hop/ (Datei assets.mixkit.co/music/738/738.mp3), geladen 07.12.2026 auf Abis Wunsch.
+Lizenz: Mixkit Stock Music Free License (mixkit.co/license/modal/musicFree/): kostenlos in Social-Media-Videos, auch kommerziell, ohne Namensnennung. Verboten: Remix, als eigenes Werk ausgeben, bei Rechteverwaltern anmelden, TV/Radio, CDs, Spiele. Bei einem Claim: team@mixkit.co.
