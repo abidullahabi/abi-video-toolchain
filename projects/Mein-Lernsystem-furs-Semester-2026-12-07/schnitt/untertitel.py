@@ -1,9 +1,12 @@
+"""Untertitel-Korrekturen (Fassung 6, Tempo 1,0). Wörter aus word-review-turbo (schnitt/wortpruefung.py). Zeit = Wortzeit dort. python3 schnitt/untertitel.py <P>"""
 import json,sys
-C=[(0.0,.3,"Jetzt","Ich"),(.2,.5,"zeige","zeig"),(.3,.6,"ich","euch"),(2.3,2.8,"Reisen","Einsen"),(13,13.6,"Dann","Dann:"),(27.9,28.2,"habe","hab"),(28.0,28.3,"in","mir"),(28.1,28.4,"der","'ne"),(31.9,32.2,"dich","nicht"),
-(42.9,43.4,"brauchst","baust"),(43.2,43.6,"ja","dir 'ne"),(44,44.4,"meinem","my"),(44.1,44.6,"Opinion","opinion"),(30.4,30.9,"Bild,","Bild."),(30.7,31.1,"so","So"),(57.8,58.2,"Könnte","Könnt"),(58,58.4,"man","ihr"),(58.6,59,"Ja.",""),
-(68.8,69.1,"eine","die"),(71.5,71.8,"dann","da"),(85.6,86,"am","ja"),(85.8,86.2,"meisten","meistens"),(89.7,90.1,"misst","bist"),(90.0,90.3,"lang","langsam"),(90.1,90.4,"den","im"),
-(101.7,102.3,"sagen:","sagen:"),(102,102.8,"\"AI,","„AI,"),(107.8,108.5,"Vorlesung.\"","Vorlesung.“"),(110.5,111,"stoppen,","stoppen."),(114.6,115,"mal",""),(114.9,115.5,"AI,","AI."),(115.7,116,"in","dir"),(115.9,116.2,"die",""),(116.6,117.2,"schreiben,","schreiben."),(117,117.5,"wobei","Wobei"),
-(123.1,123.7,"AI,","„AI,"),(125.4,125.8,"Serie","wär ich"),(126.9,127.5,"verstehen.","verstehen.“"),(127.5,127.9,"hat","rattert"),(128.8,129.2,"erst","dein"),(128.9,129.3,"ein",""),(130.9,131.3,"nutzt","nutzt du"),
-(132.5,132.9,"go","Go-to"),(132.7,133.3,"to",""),(133.1,133.7,"Claud","Claude"),(133.8,134.5,"Probeklausur","Probeklausuren"),(136.4,137.2,"kostenlos,","kostenlos."),(136.9,137.5,"fang","Fang"),(138.1,138.5,"dem","der"),(148,149,"80%","80 Prozent"),
-(158.7,159.4,"Einsenscheiben","Einsen schreiben"),(163.8,164.2,"dein","der"),(165.1,165.7,"schreiben.","schreiben:"),(165.5,166,"Früh","früh"),(172.1,172.8,"Kommentar,","Kommentar."),(172.7,173.2,"folg","Folgt"),(174.2,174.7,"folge","folgen")]
-json.dump({"_hinweis":"Wörter aus der Kurzprüfung auf media.mp4 (word-review-turbo), Korrekturen nach vier Erkennungsläufen (turbo/small, roh und geschnitten).","replaceFromReview":list(range(9)),"reviewReplacements":[],"corrections":[{"from":a,"to":b,"before":x,"after":y,"basis":"Abgleich mehrerer Erkennungen"} for a,b,x,y in C if x!=y]},open(sys.argv[1]+'/caption-edit-plan.json','w'),indent=1,ensure_ascii=False)
+C=[(.26,"zeige","zeig"),(2.54,"viel","viele"),(2.64,"an",""),(2.82,"Eisen","Einsen"),(4.52,"Nuten,","Noten."),(5.02,"könnt","Könnt"),(5.14,"mal",""),
+(10.59,"habe","hab"),(10.79,"eine","'ne"),(14.17,"dich","nicht"),(14.55,"an","an,"),(25.57,"Definitionen","Definitionen."),(26.37,"und","Und"),(26.79,"du","du dir"),(26.93,"ein","'ne"),
+(30.01,"großen","großen,"),(34.15,"dir","die"),(36.63,"dem","der"),(56.45,"eine","die"),(59.39,"dann","da"),(71.67,"2","2."),(72.19,"und","Und"),(74.13,"brauchst,","brauchst."),
+(79.49,"misst",""),(79.69,"du",""),(82.17,"80%","80 Prozent"),(95.68,"Klausuren,",""),(102.14,"AI,","„AI,"),(108.30,"Vorlesung.","Vorlesung.“"),
+(115.79,"bei",""),(116.07,"AI,","AI."),(117.09,"in","dir"),(117.21,"die",""),(118.07,"schreiben,","schreiben."),(118.55,"wobei","Wobei"),(123.77,"machen","machen."),(123.99,"und","Und"),
+(128.59,"erst","dein"),(128.69,"ein",""),(131.01,"er","du"),(132.87,"go","Go-to"),(133.15,"to",""),(133.71,"Claud","Claude"),(144.53,"Dann","Dann:"),(155.53,"Glücksgriffen.","Glücksgriffe."),
+(163.59,"Ich",""),(163.59,"habe","Habe"),(164.25,"dahingesetzt","hingesetzt"),(169.47,"noch","nur"),(171.31,"ein",""),(174.63,"Leute","Leute,"),(174.83,"vielleicht,",""),(183.27,"ist,","ist."),(183.63,"aber","Aber"),(183.83,"dein","der"),(185.39,"schreiben,","schreiben:"),
+(194.16,"Folg","Folgt"),(195.90,"folg","folgen")]
+n=len(json.load(open(sys.argv[1]+'/word-review-turbo/chunks.json')))
+json.dump({"_hinweis":"Wörter aus der Kurzprüfung auf media.mp4 (word-review-turbo), Korrekturen nach Abgleich mehrerer Erkennungen.","replaceFromReview":list(range(n)),"reviewReplacements":[],"corrections":[{"from":round(max(0,t-.35),2),"to":round(t+.35,2),"before":x,"after":y,"basis":"Abgleich mehrerer Erkennungen"} for t,x,y in C]},open(sys.argv[1]+'/caption-edit-plan.json','w'),indent=1,ensure_ascii=False)

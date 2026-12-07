@@ -2,7 +2,7 @@
 
 - Rohvideo: 10_Videos/01_Rohvideos/IMG_3075.MOV (8:51). Notion: 4008cb917b3b80d9932ac28309ef52d3 (Status noch Idee).
 - Fassung 1 (2:56, Schnitt „super“) liegt in exports/upload.mp4 und in 02_Bearbeitete_Videos; nicht eingeplant.
-- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade Animation 1 als Ausschnitt 0:05–0:29, wartet auf „Animation 1 freigegeben“.
+- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade Fassung 6 (ganzes Video mit allen Animationen), wartet auf „Animationen freigegeben“.
 
 ## Abis Auftrag vom 07.12. nach Fassung 1
 **Eine Sache nach der anderen, jede einzeln freigeben lassen. Keine Animation bauen, bevor die vorige Sache frei ist. Nicht jedes Mal das ganze Video neu rendern.**
@@ -19,11 +19,12 @@ zsh schnitt/alles.sh (seit Fassung 4: auswahl.py + kanten.py, Wortkanten am enth
 ## Werkzeug
 Seit 07.12. in main (0a16a38): Ton „studio“ und broll (Vollbild-Animationen: design-plan.json "broll", Szenen in broll/broll.js und broll/broll.css; noch kein echter Render damit).
 
-## Animationen (Stand 07.12. abends)
-Abi zu Fassung 4: „sonst super“, jetzt die Animationen: Inhalte bildlich darstellen, sodass man sie besser versteht. Tempo 1,1 (läuft schon so).
-- **Look:** Collegeblock. Ein kariertes Blatt (broll/papier.py → assets/broll/papier.png), blauer Stift mit lebender Tinte, Textmarker je Kapitel (1 gelb, 2 mint, 3 rosa, 4 orange), Gochi Hand, echte Vorlesungsfolien. Szenen in broll/broll.js, Stil in broll/broll.css.
-- **Vorschau ohne Neubau:** broll/vorschau/vorschau.mjs (bild <zeiten>, film <von> <bis>), Zeiten und Szenen in vorschau.json, Wörter in woerter-fassung4.json. Pfade darin zeigen noch aufs Scratchpad. 24 s rendern in 1 min.
-1. Überblick: br-folien 8,35–14,25 und br-mindmap 16,75–28,1. **Bei Abi.** „214 Folien“ und die Marketing-Inhalte sind ausgedacht.
-2. Folie für Folie ab 0:28/0:32 (Abi: „ich schaue so komisch in den Himmel“). Anschluss: Mindmap endet mit Zoom auf Kapitel 1.
-3. Danach einzeln: Zeugnis 0:04, Kapitel-Rhythmus beim Wiederholen (gleiche Mindmap), Chat mit echtem Prompt 1:34, AI-Counter als Gag ab 1:41 (zählt bei jedem „AI“ hoch, Abi 1:55,8) samt Liste wofür.
-- Offen bis zum Endprodukt: Grundregeln, Statistik, Bib (2:05–2:35) eventuell raus, entscheidet Abi am Schluss.
+## Fassung 6 (07.12., 22 Uhr): alle Animationen, Tempo 1,0, 3:17
+Abi: zurück auf 1,0; Animation 1 gut, aber etwas zu schnell; die anderen bauen. Gebaut mit `node workflow.mjs build` (renderMaster mp4 nur für die Sichtung, **vor dem Posten auf prores** und neu bauen; die alten ProRes-Dateien von Fassung 1 in exports/ sind überholt, 15 GB).
+- **Look:** Collegeblock (broll/papier.py, broll/broll.js, broll/broll.css), Zeiten und Szenen in design-plan.json unter "broll".
+- Szenen: br-zeugnis 2,5 · br-folien 8,5 · br-mindmap 18,4 · br-folie 34,3 · br-schleife 53,4 · br-rhythmus 63,1 · br-zeit 76,2 · br-chat 100,6 · br-ai 115,8 (Liste und AI-Counter) · br-ai2 187,7.
+- Standbilder ohne Render: Scratchpad broll/bau.sh <zeiten> (assembleDesign22 + Puppeteer), ganzer Bau 16 min, danach nur geänderte 10-s-Abschnitte.
+- Zeugnis (assets/broll/zeugnis-1/-2.jpg aus 20_Bewerbung/…/2026-05-04_HHU_Masterzeugnis.pdf): Geburtsdaten verpixelt, Unterschrift, Thema und Note der Masterarbeit außerhalb des Ausschnitts (Widerspruch läuft, KI im selben Video).
+- Ausgedacht: 214 Folien, Mindmap-Inhalte, SWOT-Erklärung, Probeklausur-Aufgaben, Prompt.
+- Schnitt mit Tempo: workflow.json ohne "tempo". Untertitel: schnitt/wortpruefung.py, dann schnitt/untertitel.py.
+- **Offen:** Instagram und Shorts gehen nur bis 3:00. Ohne Grundregeln, Statistik und Bib (137,6–170,7 s) wären es 2:44. Abi entscheidet.
