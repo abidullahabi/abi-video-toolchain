@@ -1,8 +1,8 @@
 # Mein Lernsystem fürs Semester, Stand 07.12.2026 (nachmittags)
 
 - Rohvideo: 10_Videos/01_Rohvideos/IMG_3075.MOV (8:51). Notion: 4008cb917b3b80d9932ac28309ef52d3 (Status noch Idee).
-- Fassung 1 (2:56, Schnitt „super“) liegt in exports/upload.mp4 und in 02_Bearbeitete_Videos; nicht eingeplant.
-- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade Fassung 6 (ganzes Video mit allen Animationen), wartet auf „Animationen freigegeben“.
+- **Endfassung = Fassung 7 (2:39, Tempo 1,0, ProRes-Master):** exports/upload.mp4, SHA-256 55e32124bce9e71c…, Kopie in 02_Bearbeitete_Videos „Datum offen - Mein Lernsystem fürs Semester - Fassung 7.mp4“. Nicht eingeplant. Fassung 1 liegt in Meine Ablage/Löschbar.
+- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade Fassung 7 (Endfassung), wartet auf „Posten freigegeben“ und ein Datum.
 
 ## Abis Auftrag vom 07.12. nach Fassung 1
 **Eine Sache nach der anderen, jede einzeln freigeben lassen. Keine Animation bauen, bevor die vorige Sache frei ist. Nicht jedes Mal das ganze Video neu rendern.**
@@ -28,3 +28,8 @@ Abi: zurück auf 1,0; Animation 1 gut, aber etwas zu schnell; die anderen bauen.
 - Ausgedacht: 214 Folien, Mindmap-Inhalte, SWOT-Erklärung, Probeklausur-Aufgaben, Prompt.
 - Schnitt mit Tempo: workflow.json ohne "tempo". Untertitel: schnitt/wortpruefung.py, dann schnitt/untertitel.py.
 - **Offen:** Instagram und Shorts gehen nur bis 3:00. Ohne Grundregeln, Statistik und Bib (137,6–170,7 s) wären es 2:44. Abi entscheidet.
+
+## Fassung 7 (07.12., 23:20 Uhr): Endfassung
+Abi zu Fassung 6: Grundregeln samt Statistik raus, nach dem AI-Teil direkt mit der Vorlesung weiter, „Zusammen lernen“ bis zum Aufruf raus, „sonst super“. Auf die Frage „Grundregeln und Bib raus?“ klickte Abi „Raus“; die Notiz bei 2:37 sagt aber ausdrücklich, wie der Bib-Teil beginnen soll, deshalb blieb er drin (ohne Bib wären es 2:24).
+Sprechblase jetzt „Yo, klappt das auch bei Mathe?“ (der Statistik-Witz ist raus). beschreibung.txt neu (1.373 Zeichen, 5 Hashtags).
+**Nach der Freigabe:** ausliefern.mjs (erst --probe), YouTube separat, Notion-Beschreibung und Status, Datei aus 02_Bearbeitete_Videos wegräumen, TESTPROTOKOLL.

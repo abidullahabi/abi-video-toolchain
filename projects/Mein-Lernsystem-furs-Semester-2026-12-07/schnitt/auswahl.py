@@ -1,4 +1,5 @@
-"""Fassung 4: Bib-Teil nach den Grundregeln, AI-Beispiel raus, Kanten geglättet (Abi 07.12.2026, Durchsicht Fassung 3).
+"""Fassung 7: ohne Grundregeln, Statistik und letzten Tipp (Abi 07.12.2026, Durchsicht Fassung 6).
+Fassung 4: Bib-Teil nach den Grundregeln, AI-Beispiel raus, Kanten geglättet (Abi 07.12.2026, Durchsicht Fassung 3).
 Fassung 2/3: neue Reihenfolge nach Abis Durchsicht vom 07.12.2026 (Fassung 1: auswahl-fassung1.py)."""
 import json,sys
 R=[
@@ -31,20 +32,10 @@ R=[
 ('ai-5', 368.1, 373.8667, 'Die Frage ist jetzt, welche AI nutzt du dafür am besten? Ich bin immer go-to Claude für die Probeklausuren', 'Ende hart vor „erstellen“.', {'hardEnd': True}),
 ('ai-6', 377.42, 379.0333, 'oder einfach NotebookLM.', '', {'hardEnd': True}),
 ('ai-7', 382.24, 383.2, 'Beides ist kostenlos.', '', {'hardEnd': True}),
-('drei-1a', 39.9667, 41.0667, 'Wenn du gute Noten schreiben willst,', 'Sauberer Satzanfang statt „Grundsätzlich gilt beim Lernen“ (Grundregeln ans Ende, Abi Fassung 1; abgehackt, Abi Fassung 3).', {'hardStart': True, 'hardEnd': True}),
-('drei-1b', 42.9333, 45.4333, 'musst du drei Dinge machen. Erstens, du musst früh anfangen.', 'Ohne „oder wenn du gute Noten … willst“.', {'hardStart': True}),
-('drei-2', 47.62, 50.62, 'Nicht alles auf einmal runterballern, sondern immer stückchenweise.', '', {}),
-('drei-3', 51.74, 54.3, 'Dann, das ausprobieren, was für dich halt gut funktioniert.', '', {}),
-('drei-4', 55.62, 56.55, 'Und zu guter Letzt,', '', {}),
-('drei-5', 58.97, 60.29, 'du musst die Dinge wirklich verstehen.', '', {}),
-('stat-1', 61.82, 67.4, 'Es kann sein, dass du eine Klausur mit einer 1,0 bestehst und du hast gar keine Ahnung, was du geschrieben hast. So war es auch bei mir, bei Statistik.', 'Persönlich, Witz. Ende hart vor „äh, ich hatte“.', {'hardEnd': True}),
-('stat-2', 74.94, 76.1333, 'Aber das sind so Glücksgriffe.', 'Ende hart vor „Fokus ist wirklich“.', {'hardEnd': True}),
 ('bib-1', 133.44, 137.5, 'In my opinion kannst du dir deine Vorlesung auch sparen, wenn du wirklich diszipliniert', '', {}),
 ('bib-2', 138.5, 142.05, 'wenn gerade Vorlesung wäre, einfach in die Bib gehst, so wie ich das immer gemacht habe.', 'Anfang hart nach „äh“.', {'hardStart': True}),
 ('bib-3', 143.5, 150.34, 'Habe mich zwei Stunden hingesetzt und habe den Stoff mir selber beigebracht, weil, to be honest, die Profs, die lesen das auch immer nur vor.', 'Anfang hart, sonst klingt der Rest von reingesetzt mit.', {'hardStart': True}),
 ('bib-4', 152.9, 153.6667, 'Und es hat funktioniert.', 'Der Rest des Satzes trägt jetzt die Noten am Anfang.', {'hardEnd': True}),
-('ende-1', 481.86, 492.95, 'Und vielleicht so letzter Tipp am Ende ist, such dir Leute, mit denen du lernst, … wenn du einfach nur bestehen möchtest,', '', {}),
-('ende-2', 494.82, 505.4, 'fang einen Monat vorher an, lern das auswendig und gut ist, aber wenn der Anspruch ist, eine sehr gute Note zu schreiben, früh anfangen, häppchenweise lernen, nutze AI und hilf deinen Mitstudierenden.', 'Klammer zum Schluss.', {}),
 ('cta-a', 522.56, 526.15, 'Wenn du noch weitere Fragen hast, schreib mir eine DM oder einen Kommentar.', 'Zweiter Anlauf.', {}),
 ('cta-b', 526.8, 529.3, 'Folgt mir auf LinkedIn und folgen nicht vergessen.', '', {'hardEnd': True}),
 ('cta-pose', 529.9667, 530.8333, '(Daumen hoch)', 'Abi 2:56: nach „nicht vergessen“ direkt auf den Daumen. Letztes Bild steht kurz.', {'hardStart': True, 'hardEnd': True, 'keepInner': True})
