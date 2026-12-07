@@ -1,3 +1,5 @@
+# Abgeschlossen: eingeplant für Di 08.12.2026, 08:33 (Instagram/TikTok 6b17367ac56c54740d1c6e5f, YouTube 6b17368e939ca3eceb0428c7). Endfassung in Drive 04_Gepostet, Material in ~/Löschbar, Rohvideo in 90_Archiv/Rohvideos.
+
 # Mein Lernsystem fürs Semester, Stand 07.12.2026 (nachmittags)
 
 - Rohvideo: 10_Videos/01_Rohvideos/IMG_3075.MOV (8:51). Notion: 4008cb917b3b80d9932ac28309ef52d3 (Status noch Idee).
