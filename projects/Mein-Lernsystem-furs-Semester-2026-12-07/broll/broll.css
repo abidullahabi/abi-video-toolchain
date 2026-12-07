@@ -1,0 +1,24 @@
+/* Animationen „Mein Lernsystem“: Collegeblock-Welt. Ein kariertes Blatt, blauer Kugelschreiber, Textmarker je Kapitel, echte Vorlesungsfolien. */
+.bl{position:absolute;left:-30px;top:-30px;width:1140px;height:1980px;transform-origin:50% 100%;box-shadow:0 -18px 60px rgba(20,24,40,.34);background:#FBFBF8}
+.bl-p{position:absolute;left:30px;top:30px;width:1080px;height:1920px}
+/* Papier in der Welt: Textmarker (multiply) blendet so auch während einer Kamerafahrt mit den Karos */
+.welt{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url(assets/broll/papier.png) 0 0/1080px 1920px}
+.welt svg{position:absolute;left:0;top:0;overflow:visible}
+.tinte{filter:url(#boil)}
+.mk{mix-blend-mode:multiply}
+.hw{position:absolute;font-family:"ABI Gochi";font-weight:400;line-height:1;white-space:nowrap;color:#2743B0;font-synthesis:none}
+.hw>span{display:block;padding:.08em .06em .16em}
+.schw{color:#17192A}.rotst{color:#DC342B}
+/* Vorlesungsfolie, gezeichnet auf 960 × 540 und verkleinert */
+.fo{position:absolute;left:0;top:0;background:#fff;box-shadow:0 2px 3px rgba(20,24,40,.18),0 12px 26px rgba(20,24,40,.20);overflow:hidden;will-change:transform}
+.fo-in{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0;font-family:"ABI Archivo";color:#23262F;background:#fff}
+.fo-kopf{position:absolute;left:0;top:0;width:960px;height:86px;background:#1F3A6E;color:#fff;font-weight:700;font-size:38px;line-height:86px;padding-left:40px;white-space:nowrap}
+.fo-fuss{position:absolute;left:40px;right:40px;bottom:14px;height:30px;border-top:2px solid #C9D0DC;font-weight:500;font-size:18px;line-height:34px;color:#6A7180;display:flex;justify-content:space-between}
+.fo-text{position:absolute;left:40px;top:108px;width:880px;font-weight:500;font-size:29px;line-height:46px}
+.fo-z{position:relative;display:block;white-space:nowrap}.fo-z.p::before{content:"";position:absolute;left:0;top:19px;width:9px;height:9px;background:#1F3A6E}.fo-z.p,.fo-z.w{padding-left:26px}
+.fo-z i{position:absolute;left:18px;top:3px;height:40px;width:calc(100% - 4px);background:#FFE23A;mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0) skewX(-8deg)}
+.fo-z{width:max-content}
+.fo svg{position:absolute;left:0;top:86px}
+.fo-def{position:absolute;left:60px;right:60px;top:150px;font-weight:500;font-size:36px;line-height:1.32}.fo-def b{display:block;font-size:46px;margin-bottom:18px;color:#1F3A6E}
+.fo-sw{position:absolute;left:60px;top:112px;width:840px;height:360px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:3px solid #1F3A6E;font-weight:600;font-size:30px}.fo-sw div{border:1.5px solid #1F3A6E;display:flex;align-items:center;justify-content:center}
+.stift{position:absolute;left:0;top:0;width:0;height:0;z-index:50}
