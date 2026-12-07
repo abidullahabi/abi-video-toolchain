@@ -1,8 +1,8 @@
 # Mein Lernsystem fürs Semester, Stand 07.12.2026 (nachmittags)
 
 - Rohvideo: 10_Videos/01_Rohvideos/IMG_3075.MOV (8:51). Notion: 4008cb917b3b80d9932ac28309ef52d3 (Status noch Idee).
-- **Endfassung = Fassung 7 (2:39, Tempo 1,0, ProRes-Master):** exports/upload.mp4, SHA-256 55e32124bce9e71c…, Kopie in 02_Bearbeitete_Videos „Datum offen - Mein Lernsystem fürs Semester - Fassung 7.mp4“. Nicht eingeplant. Fassung 1 liegt in Meine Ablage/Löschbar.
-- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade Fassung 8 (Fassung 7 mit Musik bei 25 %, ab 2:39 Vergleich 20/25/30 %), wartet auf Lautstärke, „Posten freigegeben“ und Datum.
+- **Endfassung = exports/upload.mp4 (2:39, Tempo 1,0, Musik 15 %, SHA-256 ea9f91e3547eaf54…).** Ohne Musik: exports/upload-ohne-musik.mp4 (= Fassung 7, Kopie in 02_Bearbeitete_Videos). Nicht eingeplant; Probelauf `ausliefern.mjs … --datum 2026-12-08 --zeit 19:00 --probe` bestanden, in Zernio war am 07.12. nichts anderes eingeplant.
+- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade die Endfassung mit Musik bei 15 % (Fassung 9), wartet auf „Posten freigegeben“ und Datum.
 
 ## Abis Auftrag vom 07.12. nach Fassung 1
 **Eine Sache nach der anderen, jede einzeln freigeben lassen. Keine Animation bauen, bevor die vorige Sache frei ist. Nicht jedes Mal das ganze Video neu rendern.**
@@ -36,3 +36,4 @@ Sprechblase jetzt „Yo, klappt das auch bei Mathe?“ (der Statistik-Witz ist r
 
 ## Musik (07.12., 23:35 Uhr)
 Abi: „sonst passt das für mich sehr gut“, wollte Musik, wählte aus drei Mixkit-Songs **Hip Hop 02** (assets/musik/, Lizenz in HERKUNFT.md), Lautstärke „etwa zwischen 20–30 %, aber erst zeigen“. `python3 schnitt/musik.py <P> <prozent> <aus.wav>` mischt die fertige Tonspur (Song auf −14 LUFS, dann Prozent; taktgenau verlängert; Ausblenden 1,8 s). Danach nur den Ton von exports/upload.mp4 tauschen (Bild kopieren, AAC), kein neuer Render.
+Abi wählte **15 %** (nach Hörprobe mit 20/25/30).
