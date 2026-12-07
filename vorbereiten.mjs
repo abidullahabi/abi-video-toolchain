@@ -54,8 +54,8 @@ export const TON = {
   klar: { kette: 'highpass=f=80:poles=2,equalizer=f=250:t=q:w=1.0:g=-2.5,equalizer=f=3800:t=q:w=1.0:g=3,highshelf=f=9000:t=q:w=0.7:g=3,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-28dB:ratio=3:attack=6:release=120:knee=6', lufs: -14, grenze: 0.75 },
   // "studio" (Abdullahs Auftrag 07.12.2026, Mein Lernsystem: „so hallt es zu stark“): Stimme aus der Raumtonspur des iPhones, Apples
   // Audio-Mix „Studio“ (raumton.swift), danach Klang wie die bisherigen Videos (Langzeitspektrum gegen Live-Clips und Vlogs abgeglichen)
-  // und sanftere Kompression, damit der Rest des Raums nicht wieder hochgezogen wird. Stärke je Projekt: workflow.json "tonStaerke" (0–1).
-  studio: { raumton: { stil: 'studio', staerke: 0.6 }, kette: 'highpass=f=75:poles=2,equalizer=f=170:t=q:w=1.0:g=-3,equalizer=f=700:t=q:w=1.0:g=2,equalizer=f=6300:t=q:w=1.0:g=-2.5,highshelf=f=9500:t=q:w=0.7:g=2,deesser=i=0.4:m=0.5:f=0.5:s=o,acompressor=threshold=-26dB:ratio=2.2:attack=8:release=140:knee=6', lufs: -14, grenze: 0.75 },
+  // und sanftere Kompression, damit der Rest des Raums nicht wieder hochgezogen wird. Stärke je Projekt: workflow.json "tonStaerke" (0–1); Standard 0,35 = Abdullahs Wahl „Ton A“ vom 07.12.2026 (0,6 wäre ganz ohne Hall).
+  studio: { raumton: { stil: 'studio', staerke: 0.35 }, kette: 'highpass=f=75:poles=2,equalizer=f=170:t=q:w=1.0:g=-3,equalizer=f=700:t=q:w=1.0:g=2,equalizer=f=6300:t=q:w=1.0:g=-2.5,highshelf=f=9500:t=q:w=0.7:g=2,deesser=i=0.4:m=0.5:f=0.5:s=o,acompressor=threshold=-26dB:ratio=2.2:attack=8:release=140:knee=6', lufs: -14, grenze: 0.75 },
 };
 
 // raumton.swift einmal übersetzen (wie check-face-placement.swift).
@@ -77,6 +77,12 @@ export function versatzWerte(ref, y, max) {
   let er = 0, ey = 0; for (let i = 0; i < n; i++) { er += ref[i] * ref[i]; ey += y[i] * y[i]; }
   for (let k = 0; k <= max; k++) { let s = 0; for (let i = 0; i < n; i++) s += ref[i] * y[i + k]; if (s > best) { best = s; werte = k; } }
   return { werte, guete: best / Math.sqrt(er * ey || 1) };
+}
+// Tonblende eines Stücks der Länge d (Sekunden). blende = [ein, aus] oder null (5 ms).
+export function tonBlende(d, blende) {
+  const [ein, aus] = (blende || [0.005, 0.005]).map(v => Math.min(v, d / 4));
+  const z = v => String(+v.toFixed(6));
+  return `afade=t=in:st=0:d=${z(ein)},afade=t=out:st=${(d - aus).toFixed(6)}:d=${z(aus)}`;
 }
 function raumtonBauen(project, meta, { stil, staerke }) {
   const roh = path.join(project, 'raumton.roh.wav'), aus = path.join(project, 'raumton.wav');
@@ -175,6 +181,10 @@ export async function vorbereiten(project, opts = {}) {
   const ersatz = (() => { const f = path.join(project, 'schnitt/selection.json'); return keep && fs.existsSync(f) ? (J(f).bildErsatz || []) : []; })();
   // selection.json "bildSchaerfen": [[von, bis, stärke], …] in Rohzeit (Vlog München, 05.11.2026): Nachschärfen der Helligkeit (cas) je Quellclip, etwa für hochskalierte 720p-Clips. Nur das Kamerabild, Einblendungen bleiben unberührt.
   const schaerfen = (() => { const f = path.join(project, 'schnitt/selection.json'); return keep && fs.existsSync(f) ? (J(f).bildSchaerfen || []) : []; })();
+  // selection.json "nahtBlende": [ein, aus] in Sekunden (07.12.2026, Mein Lernsystem, Abdullah: „Enden zu stark abgehackt“): Tonblende an jeder Schnittkante.
+  // Ohne Eintrag 5 ms wie bisher; höchstens ein Viertel des Stücks.
+  const blende = (() => { const f = path.join(project, 'schnitt/selection.json'); return keep && fs.existsSync(f) ? (J(f).nahtBlende || null) : null; })();
+  if (blende && !(blende.length === 2 && blende.every(v => v >= 0 && v <= 0.2))) throw Error('selection.json: nahtBlende muss [ein, aus] mit 0 bis 0,2 s sein.');
   const grade = meta.farbkorrektur ? FARBKORREKTUR[meta.farbkorrektur] : null;
   if (meta.farbkorrektur && !grade) throw Error(`Unbekannte Farbkorrektur: ${meta.farbkorrektur}`);
   const erzwingen = !!opts.neu;
@@ -193,7 +203,7 @@ export async function vorbereiten(project, opts = {}) {
   }
 
   // 1. Kamerabild: in einem Durchgang aus dem Rohvideo (Schnitt, HDR→SDR, Hochkant, 30 fps, Farbkorrektur, Tonverbesserung).
-  const kb = await schritt(project, 'vorbereiten: kamerabild', { eingaben: [meta.source, ...(keep ? ['schnitt.json'] : []), ...(raumton ? ['raumton.wav'] : [])], werte: { grade: meta.farbkorrektur, KAMERABILD, v: 3, ...mitTempo, ...mitTon, ...(keep && umgestellt(keep) ? { umgestellt: 1 } : {}), ...(halten.length ? { halten } : {}), ...(ersatz.length ? { ersatz } : {}), ...(schaerfen.length ? { schaerfen } : {}), ...(ausschnitte.length ? { ausschnitte } : {}), ...(spiegeln.length ? { spiegeln } : {}) }, ausgaben: ['media.mp4'] }, () => {
+  const kb = await schritt(project, 'vorbereiten: kamerabild', { eingaben: [meta.source, ...(keep ? ['schnitt.json'] : []), ...(raumton ? ['raumton.wav'] : [])], werte: { grade: meta.farbkorrektur, KAMERABILD, v: 3, ...mitTempo, ...mitTon, ...(keep && umgestellt(keep) ? { umgestellt: 1 } : {}), ...(halten.length ? { halten } : {}), ...(ersatz.length ? { ersatz } : {}), ...(schaerfen.length ? { schaerfen } : {}), ...(blende ? { blende } : {}), ...(ausschnitte.length ? { ausschnitte } : {}), ...(spiegeln.length ? { spiegeln } : {}) }, ausgaben: ['media.mp4'] }, () => {
     const v = [], a = []; let eingaenge = 1;
     const hdr = meta.sourceVideo?.hdr ? 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,' : '';
     // Hochkant 1080 × 1920 nur, wenn die Aufnahme es nicht schon ist (spart einen Filterdurchgang je Bild).
@@ -227,7 +237,7 @@ export async function vorbereiten(project, opts = {}) {
           const flip = spiegeln.some(([x, y]) => s >= x - 0.05 && e <= y + 0.05) ? ',hflip' : '';
           v.push(`[${lauf[i]}:v:0]trim=start=${s}:end=${e},setpts=PTS-STARTPTS${zu}${flip}${sf}[v${i}]`);
         }
-        a.push(`[${(raumton ? eingaenge : 0) + lauf[i]}:a:0]atrim=start=${s}:end=${e},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.005,afade=t=out:st=${(e - s - 0.005).toFixed(6)}:d=0.005[a${i}]`);
+        a.push(`[${(raumton ? eingaenge : 0) + lauf[i]}:a:0]atrim=start=${s}:end=${e},asetpts=PTS-STARTPTS,${tonBlende(e - s, blende)}[a${i}]`);
       });
       if (ton) tonGraph = k => [...a, `${keep.map((_, i) => `[a${i}]`).join('')}concat=n=${keep.length}:v=0:a=1[ac]`, `[ac]${aTempo}${k}[aout]`].join(';\n');
       filter = [...v, ...a, `${keep.map((_, i) => `[v${i}][a${i}]`).join('')}concat=n=${keep.length}:v=1:a=1[vc][ac]`, `[vc]${vTempo}${bild}[vout]`, `[ac]${aTempo}<TON>aresample=48000[aout]`].join(';\n');

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layoutDesign22, makeDesign22Composition, makeMeasure } from '../theme-composition-design22.mjs';
 import { planFuer } from '../abschnitte.mjs';
-import { versatzWerte, TON } from '../vorbereiten.mjs';
+import { versatzWerte, tonBlende, TON } from '../vorbereiten.mjs';
 
 const ctx = () => ({ measure: makeMeasure(), heads: () => [], errors: [], warnings: [], notes: [], duration: 60, followers: 100 });
 const eingabe = broll => ({ einstieg: { h1: 'Test', end: 3 }, kapitel: [], outroStart: 55, broll });
@@ -41,4 +41,10 @@ test('Ton „studio“: Versatz wird gefunden', () => {
   const v = versatzWerte(ref, y, 1200);
   assert.equal(v.werte, 354); assert.ok(v.guete > 0.8);
   assert.equal(TON.studio.lufs, -14);
+});
+
+test('Tonblende: ohne Eintrag wie bisher 5 ms, sonst einstellbar und nie länger als ein Viertel', () => {
+  assert.equal(tonBlende(2, null), 'afade=t=in:st=0:d=0.005,afade=t=out:st=1.995000:d=0.005');
+  assert.equal(tonBlende(2, [0.012, 0.03]), 'afade=t=in:st=0:d=0.012,afade=t=out:st=1.970000:d=0.03');
+  assert.equal(tonBlende(0.08, [0.012, 0.03]), 'afade=t=in:st=0:d=0.012,afade=t=out:st=0.060000:d=0.02');
 });
