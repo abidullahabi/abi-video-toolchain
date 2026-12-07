@@ -1,0 +1,283 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,600"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2600
+			},
+			"text": " Die Frage ist jetzt, welche eher ein Nutzler für am besten?",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.997615,
+					"t_dtw": -1
+				},
+				{
+					"text": " Die",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,150"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 150
+					},
+					"id": 3229,
+					"p": 0.98122,
+					"t_dtw": 20
+				},
+				{
+					"text": " Frage",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,390"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 390
+					},
+					"id": 13685,
+					"p": 0.998152,
+					"t_dtw": 40
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:00,390",
+						"to": "00:00:00,540"
+					},
+					"offsets": {
+						"from": 390,
+						"to": 540
+					},
+					"id": 1418,
+					"p": 0.98638,
+					"t_dtw": 62
+				},
+				{
+					"text": " jetzt",
+					"timestamps": {
+						"from": "00:00:00,540",
+						"to": "00:00:00,770"
+					},
+					"offsets": {
+						"from": 540,
+						"to": 770
+					},
+					"id": 4354,
+					"p": 0.968143,
+					"t_dtw": 76
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,770",
+						"to": "00:00:00,800"
+					},
+					"offsets": {
+						"from": 770,
+						"to": 800
+					},
+					"id": 11,
+					"p": 0.959104,
+					"t_dtw": 92
+				},
+				{
+					"text": " welche",
+					"timestamps": {
+						"from": "00:00:00,920",
+						"to": "00:00:01,160"
+					},
+					"offsets": {
+						"from": 920,
+						"to": 1160
+					},
+					"id": 24311,
+					"p": 0.921654,
+					"t_dtw": 102
+				},
+				{
+					"text": " eher",
+					"timestamps": {
+						"from": "00:00:01,160",
+						"to": "00:00:01,360"
+					},
+					"offsets": {
+						"from": 1160,
+						"to": 1360
+					},
+					"id": 24332,
+					"p": 0.0934624,
+					"t_dtw": 130
+				},
+				{
+					"text": " ein",
+					"timestamps": {
+						"from": "00:00:01,360",
+						"to": "00:00:01,510"
+					},
+					"offsets": {
+						"from": 1360,
+						"to": 1510
+					},
+					"id": 1343,
+					"p": 0.534953,
+					"t_dtw": 144
+				},
+				{
+					"text": " N",
+					"timestamps": {
+						"from": "00:00:01,510",
+						"to": "00:00:01,550"
+					},
+					"offsets": {
+						"from": 1510,
+						"to": 1550
+					},
+					"id": 426,
+					"p": 0.785012,
+					"t_dtw": 154
+				},
+				{
+					"text": "utz",
+					"timestamps": {
+						"from": "00:00:01,570",
+						"to": "00:00:01,700"
+					},
+					"offsets": {
+						"from": 1570,
+						"to": 1700
+					},
+					"id": 12950,
+					"p": 0.760931,
+					"t_dtw": 156
+				},
+				{
+					"text": "ler",
+					"timestamps": {
+						"from": "00:00:01,700",
+						"to": "00:00:01,840"
+					},
+					"offsets": {
+						"from": 1700,
+						"to": 1840
+					},
+					"id": 1918,
+					"p": 0.194528,
+					"t_dtw": 170
+				},
+				{
+					"text": " für",
+					"timestamps": {
+						"from": "00:00:01,840",
+						"to": "00:00:01,990"
+					},
+					"offsets": {
+						"from": 1840,
+						"to": 1990
+					},
+					"id": 2959,
+					"p": 0.896143,
+					"t_dtw": 184
+				},
+				{
+					"text": " am",
+					"timestamps": {
+						"from": "00:00:01,990",
+						"to": "00:00:02,090"
+					},
+					"offsets": {
+						"from": 1990,
+						"to": 2090
+					},
+					"id": 669,
+					"p": 0.465435,
+					"t_dtw": 196
+				},
+				{
+					"text": " besten",
+					"timestamps": {
+						"from": "00:00:02,090",
+						"to": "00:00:02,370"
+					},
+					"offsets": {
+						"from": 2090,
+						"to": 2370
+					},
+					"id": 30930,
+					"p": 0.950153,
+					"t_dtw": 220
+				},
+				{
+					"text": "?",
+					"timestamps": {
+						"from": "00:00:02,370",
+						"to": "00:00:02,460"
+					},
+					"offsets": {
+						"from": 2370,
+						"to": 2460
+					},
+					"id": 30,
+					"p": 0.434026,
+					"t_dtw": 254
+				},
+				{
+					"text": "[_TT_130]",
+					"timestamps": {
+						"from": "00:00:02,600",
+						"to": "00:00:02,600"
+					},
+					"offsets": {
+						"from": 2600,
+						"to": 2600
+					},
+					"id": 50494,
+					"p": 0.092512,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

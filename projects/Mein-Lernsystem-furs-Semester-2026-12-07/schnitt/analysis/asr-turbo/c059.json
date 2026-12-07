@@ -1,0 +1,353 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,630"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2630
+			},
+			"text": " Angenommen, du hast 6 Kapitel, du fängst mit Kapitel 1 an.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.857815,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ang",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,140"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 140
+					},
+					"id": 4521,
+					"p": 0.808828,
+					"t_dtw": 26
+				},
+				{
+					"text": "en",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,230"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 230
+					},
+					"id": 268,
+					"p": 0.996309,
+					"t_dtw": 36
+				},
+				{
+					"text": "ommen",
+					"timestamps": {
+						"from": "00:00:00,230",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 230,
+						"to": 460
+					},
+					"id": 5132,
+					"p": 0.956592,
+					"t_dtw": 42
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,460",
+						"to": "00:00:00,550"
+					},
+					"offsets": {
+						"from": 460,
+						"to": 550
+					},
+					"id": 11,
+					"p": 0.848605,
+					"t_dtw": 52
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:00,550",
+						"to": "00:00:00,640"
+					},
+					"offsets": {
+						"from": 550,
+						"to": 640
+					},
+					"id": 1581,
+					"p": 0.992716,
+					"t_dtw": 52
+				},
+				{
+					"text": " hast",
+					"timestamps": {
+						"from": "00:00:00,640",
+						"to": "00:00:00,810"
+					},
+					"offsets": {
+						"from": 640,
+						"to": 810
+					},
+					"id": 6581,
+					"p": 0.959089,
+					"t_dtw": 60
+				},
+				{
+					"text": " 6",
+					"timestamps": {
+						"from": "00:00:00,810",
+						"to": "00:00:00,960"
+					},
+					"offsets": {
+						"from": 810,
+						"to": 960
+					},
+					"id": 1386,
+					"p": 0.473163,
+					"t_dtw": 76
+				},
+				{
+					"text": " Kap",
+					"timestamps": {
+						"from": "00:00:00,960",
+						"to": "00:00:01,100"
+					},
+					"offsets": {
+						"from": 960,
+						"to": 1100
+					},
+					"id": 21216,
+					"p": 0.981547,
+					"t_dtw": 96
+				},
+				{
+					"text": "itel",
+					"timestamps": {
+						"from": "00:00:01,100",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1100,
+						"to": 1260
+					},
+					"id": 38906,
+					"p": 0.942842,
+					"t_dtw": 106
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,270",
+						"to": "00:00:01,370"
+					},
+					"offsets": {
+						"from": 1270,
+						"to": 1370
+					},
+					"id": 11,
+					"p": 0.903499,
+					"t_dtw": 114
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:01,370",
+						"to": "00:00:01,460"
+					},
+					"offsets": {
+						"from": 1370,
+						"to": 1460
+					},
+					"id": 1581,
+					"p": 0.963508,
+					"t_dtw": 120
+				},
+				{
+					"text": " f",
+					"timestamps": {
+						"from": "00:00:01,460",
+						"to": "00:00:01,490"
+					},
+					"offsets": {
+						"from": 1460,
+						"to": 1490
+					},
+					"id": 283,
+					"p": 0.998355,
+					"t_dtw": 130
+				},
+				{
+					"text": "äng",
+					"timestamps": {
+						"from": "00:00:01,510",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1510,
+						"to": 1630
+					},
+					"id": 9935,
+					"p": 0.992568,
+					"t_dtw": 134
+				},
+				{
+					"text": "st",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,730"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1730
+					},
+					"id": 372,
+					"p": 0.998605,
+					"t_dtw": 136
+				},
+				{
+					"text": " mit",
+					"timestamps": {
+						"from": "00:00:01,730",
+						"to": "00:00:01,870"
+					},
+					"offsets": {
+						"from": 1730,
+						"to": 1870
+					},
+					"id": 2194,
+					"p": 0.985574,
+					"t_dtw": 148
+				},
+				{
+					"text": " Kap",
+					"timestamps": {
+						"from": "00:00:01,870",
+						"to": "00:00:02,010"
+					},
+					"offsets": {
+						"from": 1870,
+						"to": 2010
+					},
+					"id": 21216,
+					"p": 0.958992,
+					"t_dtw": 164
+				},
+				{
+					"text": "itel",
+					"timestamps": {
+						"from": "00:00:02,020",
+						"to": "00:00:02,190"
+					},
+					"offsets": {
+						"from": 2020,
+						"to": 2190
+					},
+					"id": 38906,
+					"p": 0.998329,
+					"t_dtw": 178
+				},
+				{
+					"text": " 1",
+					"timestamps": {
+						"from": "00:00:02,190",
+						"to": "00:00:02,330"
+					},
+					"offsets": {
+						"from": 2190,
+						"to": 2330
+					},
+					"id": 502,
+					"p": 0.954798,
+					"t_dtw": 196
+				},
+				{
+					"text": " an",
+					"timestamps": {
+						"from": "00:00:02,330",
+						"to": "00:00:02,410"
+					},
+					"offsets": {
+						"from": 2330,
+						"to": 2410
+					},
+					"id": 364,
+					"p": 0.996322,
+					"t_dtw": 226
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,410",
+						"to": "00:00:02,490"
+					},
+					"offsets": {
+						"from": 2410,
+						"to": 2490
+					},
+					"id": 13,
+					"p": 0.65992,
+					"t_dtw": 244
+				},
+				{
+					"text": "[_TT_132]",
+					"timestamps": {
+						"from": "00:00:02,630",
+						"to": "00:00:02,630"
+					},
+					"offsets": {
+						"from": 2630,
+						"to": 2630
+					},
+					"id": 50497,
+					"p": 0.958945,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

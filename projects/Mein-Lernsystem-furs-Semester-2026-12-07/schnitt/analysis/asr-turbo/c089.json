@@ -1,0 +1,339 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,880"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3880
+			},
+			"text": " gut können, um es denen zu erklären, wenn du wirklich Einsen schreiben willst, wenn du",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.877266,
+					"t_dtw": -1
+				},
+				{
+					"text": " gut",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,220"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 220
+					},
+					"id": 5228,
+					"p": 0.205684,
+					"t_dtw": 24
+				},
+				{
+					"text": " können",
+					"timestamps": {
+						"from": "00:00:00,220",
+						"to": "00:00:00,630"
+					},
+					"offsets": {
+						"from": 220,
+						"to": 630
+					},
+					"id": 6310,
+					"p": 0.979815,
+					"t_dtw": 52
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,650",
+						"to": "00:00:00,760"
+					},
+					"offsets": {
+						"from": 650,
+						"to": 760
+					},
+					"id": 11,
+					"p": 0.936668,
+					"t_dtw": 98
+				},
+				{
+					"text": " um",
+					"timestamps": {
+						"from": "00:00:00,940",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 940,
+						"to": 940
+					},
+					"id": 1105,
+					"p": 0.91389,
+					"t_dtw": 102
+				},
+				{
+					"text": " es",
+					"timestamps": {
+						"from": "00:00:00,940",
+						"to": "00:00:01,040"
+					},
+					"offsets": {
+						"from": 940,
+						"to": 1040
+					},
+					"id": 785,
+					"p": 0.971408,
+					"t_dtw": 116
+				},
+				{
+					"text": " denen",
+					"timestamps": {
+						"from": "00:00:01,040",
+						"to": "00:00:01,290"
+					},
+					"offsets": {
+						"from": 1040,
+						"to": 1290
+					},
+					"id": 19998,
+					"p": 0.979406,
+					"t_dtw": 136
+				},
+				{
+					"text": " zu",
+					"timestamps": {
+						"from": "00:00:01,290",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1290,
+						"to": 1390
+					},
+					"id": 2164,
+					"p": 0.99335,
+					"t_dtw": 152
+				},
+				{
+					"text": " erklären",
+					"timestamps": {
+						"from": "00:00:01,390",
+						"to": "00:00:01,790"
+					},
+					"offsets": {
+						"from": 1390,
+						"to": 1790
+					},
+					"id": 46528,
+					"p": 0.992511,
+					"t_dtw": 184
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,790",
+						"to": "00:00:01,890"
+					},
+					"offsets": {
+						"from": 1790,
+						"to": 1890
+					},
+					"id": 11,
+					"p": 0.582939,
+					"t_dtw": 194
+				},
+				{
+					"text": " wenn",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:02,030"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 2030
+					},
+					"id": 4797,
+					"p": 0.829386,
+					"t_dtw": 200
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:02,030",
+						"to": "00:00:02,080"
+					},
+					"offsets": {
+						"from": 2030,
+						"to": 2080
+					},
+					"id": 1581,
+					"p": 0.938826,
+					"t_dtw": 206
+				},
+				{
+					"text": " wirklich",
+					"timestamps": {
+						"from": "00:00:02,090",
+						"to": "00:00:02,370"
+					},
+					"offsets": {
+						"from": 2090,
+						"to": 2370
+					},
+					"id": 9696,
+					"p": 0.989397,
+					"t_dtw": 232
+				},
+				{
+					"text": " Eins",
+					"timestamps": {
+						"from": "00:00:02,460",
+						"to": "00:00:02,640"
+					},
+					"offsets": {
+						"from": 2460,
+						"to": 2640
+					},
+					"id": 22790,
+					"p": 0.642781,
+					"t_dtw": 266
+				},
+				{
+					"text": "en",
+					"timestamps": {
+						"from": "00:00:02,640",
+						"to": "00:00:02,770"
+					},
+					"offsets": {
+						"from": 2640,
+						"to": 2770
+					},
+					"id": 268,
+					"p": 0.198263,
+					"t_dtw": 272
+				},
+				{
+					"text": " schreiben",
+					"timestamps": {
+						"from": "00:00:02,770",
+						"to": "00:00:03,350"
+					},
+					"offsets": {
+						"from": 2770,
+						"to": 3350
+					},
+					"id": 48546,
+					"p": 0.975559,
+					"t_dtw": 292
+				},
+				{
+					"text": " willst",
+					"timestamps": {
+						"from": "00:00:03,350",
+						"to": "00:00:03,560"
+					},
+					"offsets": {
+						"from": 3350,
+						"to": 3560
+					},
+					"id": 48355,
+					"p": 0.988001,
+					"t_dtw": 320
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:03,560",
+						"to": "00:00:03,880"
+					},
+					"offsets": {
+						"from": 3560,
+						"to": 3880
+					},
+					"id": 11,
+					"p": 0.81958,
+					"t_dtw": 324
+				},
+				{
+					"text": " wenn",
+					"timestamps": {
+						"from": "00:00:03,880",
+						"to": "00:00:03,880"
+					},
+					"offsets": {
+						"from": 3880,
+						"to": 3880
+					},
+					"id": 4797,
+					"p": 0.939424,
+					"t_dtw": 336
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:03,880",
+						"to": "00:00:03,880"
+					},
+					"offsets": {
+						"from": 3880,
+						"to": 3880
+					},
+					"id": 1581,
+					"p": 0.950502,
+					"t_dtw": 350
+				},
+				{
+					"text": "[_TT_194]",
+					"timestamps": {
+						"from": "00:00:03,880",
+						"to": "00:00:03,880"
+					},
+					"offsets": {
+						"from": 3880,
+						"to": 3880
+					},
+					"id": 50559,
+					"p": 0.606253,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

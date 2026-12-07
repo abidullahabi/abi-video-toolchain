@@ -1,0 +1,493 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,060"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5060
+			},
+			"text": " Fang einen Monat vorher an, lernen das auswendig und gut ist, aber wenn der Anspruch ist, eine sehr gute Note zu schreiben,",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 1,
+					"t_dtw": -1
+				},
+				{
+					"text": " Fang",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,090"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 90
+					},
+					"id": 25409,
+					"p": 0.742635,
+					"t_dtw": 24
+				},
+				{
+					"text": " einen",
+					"timestamps": {
+						"from": "00:00:00,200",
+						"to": "00:00:00,420"
+					},
+					"offsets": {
+						"from": 200,
+						"to": 420
+					},
+					"id": 4891,
+					"p": 0.999962,
+					"t_dtw": 38
+				},
+				{
+					"text": " Mon",
+					"timestamps": {
+						"from": "00:00:00,420",
+						"to": "00:00:00,560"
+					},
+					"offsets": {
+						"from": 420,
+						"to": 560
+					},
+					"id": 4713,
+					"p": 1,
+					"t_dtw": 50
+				},
+				{
+					"text": "at",
+					"timestamps": {
+						"from": "00:00:00,560",
+						"to": "00:00:00,630"
+					},
+					"offsets": {
+						"from": 560,
+						"to": 630
+					},
+					"id": 267,
+					"p": 1,
+					"t_dtw": 58
+				},
+				{
+					"text": " vorher",
+					"timestamps": {
+						"from": "00:00:00,680",
+						"to": "00:00:00,920"
+					},
+					"offsets": {
+						"from": 680,
+						"to": 920
+					},
+					"id": 29195,
+					"p": 1,
+					"t_dtw": 78
+				},
+				{
+					"text": " an",
+					"timestamps": {
+						"from": "00:00:00,930",
+						"to": "00:00:01,020"
+					},
+					"offsets": {
+						"from": 930,
+						"to": 1020
+					},
+					"id": 364,
+					"p": 1,
+					"t_dtw": 108
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,020",
+						"to": "00:00:01,110"
+					},
+					"offsets": {
+						"from": 1020,
+						"to": 1110
+					},
+					"id": 11,
+					"p": 0.999275,
+					"t_dtw": 122
+				},
+				{
+					"text": " lernen",
+					"timestamps": {
+						"from": "00:00:01,110",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1110,
+						"to": 1390
+					},
+					"id": 36082,
+					"p": 0.681548,
+					"t_dtw": 138
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:01,390",
+						"to": "00:00:01,470"
+					},
+					"offsets": {
+						"from": 1390,
+						"to": 1470
+					},
+					"id": 1482,
+					"p": 0.998788,
+					"t_dtw": 152
+				},
+				{
+					"text": " aus",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,670"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1670
+					},
+					"id": 3437,
+					"p": 1,
+					"t_dtw": 170
+				},
+				{
+					"text": "wend",
+					"timestamps": {
+						"from": "00:00:01,670",
+						"to": "00:00:01,860"
+					},
+					"offsets": {
+						"from": 1670,
+						"to": 1860
+					},
+					"id": 20128,
+					"p": 1,
+					"t_dtw": 184
+				},
+				{
+					"text": "ig",
+					"timestamps": {
+						"from": "00:00:01,860",
+						"to": "00:00:01,940"
+					},
+					"offsets": {
+						"from": 1860,
+						"to": 1940
+					},
+					"id": 328,
+					"p": 1,
+					"t_dtw": 194
+				},
+				{
+					"text": " und",
+					"timestamps": {
+						"from": "00:00:01,950",
+						"to": "00:00:02,090"
+					},
+					"offsets": {
+						"from": 1950,
+						"to": 2090
+					},
+					"id": 674,
+					"p": 0.866604,
+					"t_dtw": 204
+				},
+				{
+					"text": " gut",
+					"timestamps": {
+						"from": "00:00:02,090",
+						"to": "00:00:02,230"
+					},
+					"offsets": {
+						"from": 2090,
+						"to": 2230
+					},
+					"id": 5228,
+					"p": 1,
+					"t_dtw": 224
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:02,230",
+						"to": "00:00:02,370"
+					},
+					"offsets": {
+						"from": 2230,
+						"to": 2370
+					},
+					"id": 1418,
+					"p": 1,
+					"t_dtw": 248
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:02,370",
+						"to": "00:00:02,450"
+					},
+					"offsets": {
+						"from": 2370,
+						"to": 2450
+					},
+					"id": 11,
+					"p": 0.906774,
+					"t_dtw": 276
+				},
+				{
+					"text": " aber",
+					"timestamps": {
+						"from": "00:00:02,450",
+						"to": "00:00:02,520"
+					},
+					"offsets": {
+						"from": 2450,
+						"to": 2520
+					},
+					"id": 4340,
+					"p": 1,
+					"t_dtw": 282
+				},
+				{
+					"text": " wenn",
+					"timestamps": {
+						"from": "00:00:02,740",
+						"to": "00:00:02,840"
+					},
+					"offsets": {
+						"from": 2740,
+						"to": 2840
+					},
+					"id": 4797,
+					"p": 1,
+					"t_dtw": 296
+				},
+				{
+					"text": " der",
+					"timestamps": {
+						"from": "00:00:02,840",
+						"to": "00:00:02,980"
+					},
+					"offsets": {
+						"from": 2840,
+						"to": 2980
+					},
+					"id": 1163,
+					"p": 0.998075,
+					"t_dtw": 302
+				},
+				{
+					"text": " Ans",
+					"timestamps": {
+						"from": "00:00:02,980",
+						"to": "00:00:03,120"
+					},
+					"offsets": {
+						"from": 2980,
+						"to": 3120
+					},
+					"id": 14590,
+					"p": 1,
+					"t_dtw": 318
+				},
+				{
+					"text": "pruch",
+					"timestamps": {
+						"from": "00:00:03,120",
+						"to": "00:00:03,340"
+					},
+					"offsets": {
+						"from": 3120,
+						"to": 3340
+					},
+					"id": 45788,
+					"p": 1,
+					"t_dtw": 334
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:03,340",
+						"to": "00:00:03,480"
+					},
+					"offsets": {
+						"from": 3340,
+						"to": 3480
+					},
+					"id": 1418,
+					"p": 1,
+					"t_dtw": 346
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:03,510",
+						"to": "00:00:03,580"
+					},
+					"offsets": {
+						"from": 3510,
+						"to": 3580
+					},
+					"id": 11,
+					"p": 0.999916,
+					"t_dtw": 348
+				},
+				{
+					"text": " eine",
+					"timestamps": {
+						"from": "00:00:03,580",
+						"to": "00:00:03,770"
+					},
+					"offsets": {
+						"from": 3580,
+						"to": 3770
+					},
+					"id": 3018,
+					"p": 1,
+					"t_dtw": 360
+				},
+				{
+					"text": " sehr",
+					"timestamps": {
+						"from": "00:00:03,770",
+						"to": "00:00:03,960"
+					},
+					"offsets": {
+						"from": 3770,
+						"to": 3960
+					},
+					"id": 5499,
+					"p": 0.999962,
+					"t_dtw": 374
+				},
+				{
+					"text": " gute",
+					"timestamps": {
+						"from": "00:00:03,960",
+						"to": "00:00:04,150"
+					},
+					"offsets": {
+						"from": 3960,
+						"to": 4150
+					},
+					"id": 21476,
+					"p": 1,
+					"t_dtw": 394
+				},
+				{
+					"text": " Note",
+					"timestamps": {
+						"from": "00:00:04,150",
+						"to": "00:00:04,340"
+					},
+					"offsets": {
+						"from": 4150,
+						"to": 4340
+					},
+					"id": 11633,
+					"p": 1,
+					"t_dtw": 412
+				},
+				{
+					"text": " zu",
+					"timestamps": {
+						"from": "00:00:04,340",
+						"to": "00:00:04,380"
+					},
+					"offsets": {
+						"from": 4340,
+						"to": 4380
+					},
+					"id": 2164,
+					"p": 1,
+					"t_dtw": 430
+				},
+				{
+					"text": " schreiben",
+					"timestamps": {
+						"from": "00:00:04,440",
+						"to": "00:00:04,830"
+					},
+					"offsets": {
+						"from": 4440,
+						"to": 4830
+					},
+					"id": 48546,
+					"p": 1,
+					"t_dtw": 460
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:04,830",
+						"to": "00:00:04,980"
+					},
+					"offsets": {
+						"from": 4830,
+						"to": 4980
+					},
+					"id": 11,
+					"p": 0.997942,
+					"t_dtw": 504
+				},
+				{
+					"text": "[_TT_253]",
+					"timestamps": {
+						"from": "00:00:05,060",
+						"to": "00:00:05,060"
+					},
+					"offsets": {
+						"from": 5060,
+						"to": 5060
+					},
+					"id": 50618,
+					"p": 0.999897,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

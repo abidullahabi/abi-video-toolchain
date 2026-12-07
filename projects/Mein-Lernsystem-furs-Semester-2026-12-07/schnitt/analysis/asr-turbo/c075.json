@@ -1,0 +1,311 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,660"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3660
+			},
+			"text": " Du fängst dann an mit dem ersten Strang von dem großen ganzen Bild.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.763957,
+					"t_dtw": -1
+				},
+				{
+					"text": " Du",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 120
+					},
+					"id": 5153,
+					"p": 0.990631,
+					"t_dtw": 18
+				},
+				{
+					"text": " f",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,180"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 180
+					},
+					"id": 283,
+					"p": 0.99694,
+					"t_dtw": 34
+				},
+				{
+					"text": "äng",
+					"timestamps": {
+						"from": "00:00:00,180",
+						"to": "00:00:00,360"
+					},
+					"offsets": {
+						"from": 180,
+						"to": 360
+					},
+					"id": 9935,
+					"p": 0.997198,
+					"t_dtw": 40
+				},
+				{
+					"text": "st",
+					"timestamps": {
+						"from": "00:00:00,360",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 360,
+						"to": 460
+					},
+					"id": 372,
+					"p": 0.999256,
+					"t_dtw": 48
+				},
+				{
+					"text": " dann",
+					"timestamps": {
+						"from": "00:00:00,500",
+						"to": "00:00:00,730"
+					},
+					"offsets": {
+						"from": 500,
+						"to": 730
+					},
+					"id": 3594,
+					"p": 0.956432,
+					"t_dtw": 62
+				},
+				{
+					"text": " an",
+					"timestamps": {
+						"from": "00:00:00,730",
+						"to": "00:00:00,850"
+					},
+					"offsets": {
+						"from": 730,
+						"to": 850
+					},
+					"id": 364,
+					"p": 0.986957,
+					"t_dtw": 80
+				},
+				{
+					"text": " mit",
+					"timestamps": {
+						"from": "00:00:00,850",
+						"to": "00:00:01,030"
+					},
+					"offsets": {
+						"from": 850,
+						"to": 1030
+					},
+					"id": 2194,
+					"p": 0.96546,
+					"t_dtw": 94
+				},
+				{
+					"text": " dem",
+					"timestamps": {
+						"from": "00:00:01,030",
+						"to": "00:00:01,210"
+					},
+					"offsets": {
+						"from": 1030,
+						"to": 1210
+					},
+					"id": 1371,
+					"p": 0.990815,
+					"t_dtw": 108
+				},
+				{
+					"text": " ersten",
+					"timestamps": {
+						"from": "00:00:01,210",
+						"to": "00:00:01,570"
+					},
+					"offsets": {
+						"from": 1210,
+						"to": 1570
+					},
+					"id": 17324,
+					"p": 0.93611,
+					"t_dtw": 140
+				},
+				{
+					"text": " Str",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1760
+					},
+					"id": 8251,
+					"p": 0.97049,
+					"t_dtw": 176
+				},
+				{
+					"text": "ang",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:02,000"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 2000
+					},
+					"id": 656,
+					"p": 0.998123,
+					"t_dtw": 190
+				},
+				{
+					"text": " von",
+					"timestamps": {
+						"from": "00:00:02,000",
+						"to": "00:00:02,220"
+					},
+					"offsets": {
+						"from": 2000,
+						"to": 2220
+					},
+					"id": 2957,
+					"p": 0.706159,
+					"t_dtw": 220
+				},
+				{
+					"text": " dem",
+					"timestamps": {
+						"from": "00:00:02,220",
+						"to": "00:00:02,430"
+					},
+					"offsets": {
+						"from": 2220,
+						"to": 2430
+					},
+					"id": 1371,
+					"p": 0.988864,
+					"t_dtw": 234
+				},
+				{
+					"text": " großen",
+					"timestamps": {
+						"from": "00:00:02,430",
+						"to": "00:00:02,890"
+					},
+					"offsets": {
+						"from": 2430,
+						"to": 2890
+					},
+					"id": 23076,
+					"p": 0.985367,
+					"t_dtw": 264
+				},
+				{
+					"text": " ganzen",
+					"timestamps": {
+						"from": "00:00:02,890",
+						"to": "00:00:03,330"
+					},
+					"offsets": {
+						"from": 2890,
+						"to": 3330
+					},
+					"id": 23966,
+					"p": 0.749689,
+					"t_dtw": 288
+				},
+				{
+					"text": " Bild",
+					"timestamps": {
+						"from": "00:00:03,330",
+						"to": "00:00:03,470"
+					},
+					"offsets": {
+						"from": 3330,
+						"to": 3470
+					},
+					"id": 15746,
+					"p": 0.989053,
+					"t_dtw": 322
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,470",
+						"to": "00:00:03,650"
+					},
+					"offsets": {
+						"from": 3470,
+						"to": 3650
+					},
+					"id": 13,
+					"p": 0.556901,
+					"t_dtw": 344
+				},
+				{
+					"text": "[_TT_183]",
+					"timestamps": {
+						"from": "00:00:03,660",
+						"to": "00:00:03,660"
+					},
+					"offsets": {
+						"from": 3660,
+						"to": 3660
+					},
+					"id": 50548,
+					"p": 0.973815,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

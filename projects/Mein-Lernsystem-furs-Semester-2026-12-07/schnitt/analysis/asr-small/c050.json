@@ -1,0 +1,143 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,600"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1600
+			},
+			"text": " Bitte erstelle mir.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.994588,
+					"t_dtw": -1
+				},
+				{
+					"text": " Bitte",
+					"timestamps": {
+						"from": "00:00:00,190",
+						"to": "00:00:00,420"
+					},
+					"offsets": {
+						"from": 190,
+						"to": 420
+					},
+					"id": 42890,
+					"p": 0.949374,
+					"t_dtw": 36
+				},
+				{
+					"text": " erst",
+					"timestamps": {
+						"from": "00:00:00,420",
+						"to": "00:00:00,750"
+					},
+					"offsets": {
+						"from": 420,
+						"to": 750
+					},
+					"id": 11301,
+					"p": 0.966798,
+					"t_dtw": 64
+				},
+				{
+					"text": "elle",
+					"timestamps": {
+						"from": "00:00:00,750",
+						"to": "00:00:01,080"
+					},
+					"offsets": {
+						"from": 750,
+						"to": 1080
+					},
+					"id": 4434,
+					"p": 0.344452,
+					"t_dtw": 80
+				},
+				{
+					"text": " mir",
+					"timestamps": {
+						"from": "00:00:01,080",
+						"to": "00:00:01,320"
+					},
+					"offsets": {
+						"from": 1080,
+						"to": 1320
+					},
+					"id": 3149,
+					"p": 0.986077,
+					"t_dtw": 104
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,320",
+						"to": "00:00:01,430"
+					},
+					"offsets": {
+						"from": 1320,
+						"to": 1430
+					},
+					"id": 13,
+					"p": 0.385719,
+					"t_dtw": 150
+				},
+				{
+					"text": "[_TT_80]",
+					"timestamps": {
+						"from": "00:00:01,600",
+						"to": "00:00:01,600"
+					},
+					"offsets": {
+						"from": 1600,
+						"to": 1600
+					},
+					"id": 50444,
+					"p": 0.0556061,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

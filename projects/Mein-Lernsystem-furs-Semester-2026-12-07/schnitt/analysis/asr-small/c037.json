@@ -1,0 +1,227 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,600"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1600
+			},
+			"text": " Und da bist du halt so eine Schleife.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.99689,
+					"t_dtw": -1
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:00,130",
+						"to": "00:00:00,130"
+					},
+					"offsets": {
+						"from": 130,
+						"to": 130
+					},
+					"id": 2719,
+					"p": 0.912713,
+					"t_dtw": 18
+				},
+				{
+					"text": " da",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,250"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 250
+					},
+					"id": 1120,
+					"p": 0.890838,
+					"t_dtw": 26
+				},
+				{
+					"text": " bist",
+					"timestamps": {
+						"from": "00:00:00,250",
+						"to": "00:00:00,450"
+					},
+					"offsets": {
+						"from": 250,
+						"to": 450
+					},
+					"id": 18209,
+					"p": 0.998508,
+					"t_dtw": 38
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:00,450",
+						"to": "00:00:00,550"
+					},
+					"offsets": {
+						"from": 450,
+						"to": 550
+					},
+					"id": 1581,
+					"p": 0.923006,
+					"t_dtw": 46
+				},
+				{
+					"text": " halt",
+					"timestamps": {
+						"from": "00:00:00,550",
+						"to": "00:00:00,750"
+					},
+					"offsets": {
+						"from": 550,
+						"to": 750
+					},
+					"id": 12479,
+					"p": 0.996101,
+					"t_dtw": 56
+				},
+				{
+					"text": " so",
+					"timestamps": {
+						"from": "00:00:00,750",
+						"to": "00:00:00,850"
+					},
+					"offsets": {
+						"from": 750,
+						"to": 850
+					},
+					"id": 370,
+					"p": 0.97994,
+					"t_dtw": 68
+				},
+				{
+					"text": " eine",
+					"timestamps": {
+						"from": "00:00:00,850",
+						"to": "00:00:01,050"
+					},
+					"offsets": {
+						"from": 850,
+						"to": 1050
+					},
+					"id": 3018,
+					"p": 0.163916,
+					"t_dtw": 80
+				},
+				{
+					"text": " Sch",
+					"timestamps": {
+						"from": "00:00:01,050",
+						"to": "00:00:01,180"
+					},
+					"offsets": {
+						"from": 1050,
+						"to": 1180
+					},
+					"id": 2065,
+					"p": 0.953063,
+					"t_dtw": 98
+				},
+				{
+					"text": "le",
+					"timestamps": {
+						"from": "00:00:01,200",
+						"to": "00:00:01,290"
+					},
+					"offsets": {
+						"from": 1200,
+						"to": 1290
+					},
+					"id": 306,
+					"p": 0.993925,
+					"t_dtw": 106
+				},
+				{
+					"text": "ife",
+					"timestamps": {
+						"from": "00:00:01,290",
+						"to": "00:00:01,420"
+					},
+					"offsets": {
+						"from": 1290,
+						"to": 1420
+					},
+					"id": 863,
+					"p": 0.996107,
+					"t_dtw": 124
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,420",
+						"to": "00:00:01,570"
+					},
+					"offsets": {
+						"from": 1420,
+						"to": 1570
+					},
+					"id": 13,
+					"p": 0.875871,
+					"t_dtw": 158
+				},
+				{
+					"text": "[_TT_80]",
+					"timestamps": {
+						"from": "00:00:01,600",
+						"to": "00:00:01,600"
+					},
+					"offsets": {
+						"from": 1600,
+						"to": 1600
+					},
+					"id": 50444,
+					"p": 0.0631294,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,339 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,240"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3240
+			},
+			"text": " Die Mindmap würde ich auch selber machen, aber das kann ja auch AI für dich machen.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.793275,
+					"t_dtw": -1
+				},
+				{
+					"text": " Die",
+					"timestamps": {
+						"from": "00:00:00,130",
+						"to": "00:00:00,130"
+					},
+					"offsets": {
+						"from": 130,
+						"to": 130
+					},
+					"id": 3229,
+					"p": 0.952888,
+					"t_dtw": 24
+				},
+				{
+					"text": " Mind",
+					"timestamps": {
+						"from": "00:00:00,180",
+						"to": "00:00:00,300"
+					},
+					"offsets": {
+						"from": 180,
+						"to": 300
+					},
+					"id": 13719,
+					"p": 0.915172,
+					"t_dtw": 44
+				},
+				{
+					"text": "map",
+					"timestamps": {
+						"from": "00:00:00,300",
+						"to": "00:00:00,430"
+					},
+					"offsets": {
+						"from": 300,
+						"to": 430
+					},
+					"id": 24223,
+					"p": 0.127657,
+					"t_dtw": 56
+				},
+				{
+					"text": " würde",
+					"timestamps": {
+						"from": "00:00:00,430",
+						"to": "00:00:00,650"
+					},
+					"offsets": {
+						"from": 430,
+						"to": 650
+					},
+					"id": 11942,
+					"p": 0.93066,
+					"t_dtw": 70
+				},
+				{
+					"text": " ich",
+					"timestamps": {
+						"from": "00:00:00,650",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 650,
+						"to": 780
+					},
+					"id": 1893,
+					"p": 0.985028,
+					"t_dtw": 80
+				},
+				{
+					"text": " auch",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:00,950"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 950
+					},
+					"id": 2168,
+					"p": 0.976802,
+					"t_dtw": 100
+				},
+				{
+					"text": " selber",
+					"timestamps": {
+						"from": "00:00:00,950",
+						"to": "00:00:01,200"
+					},
+					"offsets": {
+						"from": 950,
+						"to": 1200
+					},
+					"id": 23888,
+					"p": 0.965591,
+					"t_dtw": 122
+				},
+				{
+					"text": " machen",
+					"timestamps": {
+						"from": "00:00:01,210",
+						"to": "00:00:01,460"
+					},
+					"offsets": {
+						"from": 1210,
+						"to": 1460
+					},
+					"id": 7069,
+					"p": 0.995385,
+					"t_dtw": 154
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,460",
+						"to": "00:00:01,600"
+					},
+					"offsets": {
+						"from": 1460,
+						"to": 1600
+					},
+					"id": 11,
+					"p": 0.850601,
+					"t_dtw": 170
+				},
+				{
+					"text": " aber",
+					"timestamps": {
+						"from": "00:00:01,600",
+						"to": "00:00:01,780"
+					},
+					"offsets": {
+						"from": 1600,
+						"to": 1780
+					},
+					"id": 4340,
+					"p": 0.910787,
+					"t_dtw": 176
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:01,780",
+						"to": "00:00:01,920"
+					},
+					"offsets": {
+						"from": 1780,
+						"to": 1920
+					},
+					"id": 1482,
+					"p": 0.954965,
+					"t_dtw": 190
+				},
+				{
+					"text": " kann",
+					"timestamps": {
+						"from": "00:00:01,920",
+						"to": "00:00:02,100"
+					},
+					"offsets": {
+						"from": 1920,
+						"to": 2100
+					},
+					"id": 4028,
+					"p": 0.579423,
+					"t_dtw": 202
+				},
+				{
+					"text": " ja",
+					"timestamps": {
+						"from": "00:00:02,100",
+						"to": "00:00:02,190"
+					},
+					"offsets": {
+						"from": 2100,
+						"to": 2190
+					},
+					"id": 2784,
+					"p": 0.583681,
+					"t_dtw": 210
+				},
+				{
+					"text": " auch",
+					"timestamps": {
+						"from": "00:00:02,190",
+						"to": "00:00:02,370"
+					},
+					"offsets": {
+						"from": 2190,
+						"to": 2370
+					},
+					"id": 2168,
+					"p": 0.99213,
+					"t_dtw": 228
+				},
+				{
+					"text": " AI",
+					"timestamps": {
+						"from": "00:00:02,370",
+						"to": "00:00:02,460"
+					},
+					"offsets": {
+						"from": 2370,
+						"to": 2460
+					},
+					"id": 7318,
+					"p": 0.930855,
+					"t_dtw": 252
+				},
+				{
+					"text": " für",
+					"timestamps": {
+						"from": "00:00:02,460",
+						"to": "00:00:02,590"
+					},
+					"offsets": {
+						"from": 2460,
+						"to": 2590
+					},
+					"id": 2959,
+					"p": 0.979137,
+					"t_dtw": 274
+				},
+				{
+					"text": " dich",
+					"timestamps": {
+						"from": "00:00:02,590",
+						"to": "00:00:02,780"
+					},
+					"offsets": {
+						"from": 2590,
+						"to": 2780
+					},
+					"id": 10390,
+					"p": 0.935512,
+					"t_dtw": 282
+				},
+				{
+					"text": " machen",
+					"timestamps": {
+						"from": "00:00:02,780",
+						"to": "00:00:03,060"
+					},
+					"offsets": {
+						"from": 2780,
+						"to": 3060
+					},
+					"id": 7069,
+					"p": 0.973977,
+					"t_dtw": 306
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,060",
+						"to": "00:00:03,220"
+					},
+					"offsets": {
+						"from": 3060,
+						"to": 3220
+					},
+					"id": 13,
+					"p": 0.954986,
+					"t_dtw": 322
+				},
+				{
+					"text": "[_TT_162]",
+					"timestamps": {
+						"from": "00:00:03,240",
+						"to": "00:00:03,240"
+					},
+					"offsets": {
+						"from": 3240,
+						"to": 3240
+					},
+					"id": 50527,
+					"p": 0.962916,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

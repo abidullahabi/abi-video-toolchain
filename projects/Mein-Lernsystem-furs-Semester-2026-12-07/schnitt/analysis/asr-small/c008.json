@@ -1,0 +1,157 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,160"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1160
+			},
+			"text": " Und zurück der Letzt.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.997006,
+					"t_dtw": -1
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,170"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 170
+					},
+					"id": 2719,
+					"p": 0.958568,
+					"t_dtw": 24
+				},
+				{
+					"text": " zurück",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,520"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 520
+					},
+					"id": 15089,
+					"p": 0.458416,
+					"t_dtw": 40
+				},
+				{
+					"text": " der",
+					"timestamps": {
+						"from": "00:00:00,520",
+						"to": "00:00:00,690"
+					},
+					"offsets": {
+						"from": 520,
+						"to": 690
+					},
+					"id": 1163,
+					"p": 0.497216,
+					"t_dtw": 60
+				},
+				{
+					"text": " Let",
+					"timestamps": {
+						"from": "00:00:00,690",
+						"to": "00:00:00,810"
+					},
+					"offsets": {
+						"from": 690,
+						"to": 810
+					},
+					"id": 961,
+					"p": 0.876797,
+					"t_dtw": 70
+				},
+				{
+					"text": "zt",
+					"timestamps": {
+						"from": "00:00:00,810",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 810,
+						"to": 990
+					},
+					"id": 2682,
+					"p": 0.987293,
+					"t_dtw": 88
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:00,990",
+						"to": "00:00:01,090"
+					},
+					"offsets": {
+						"from": 990,
+						"to": 1090
+					},
+					"id": 13,
+					"p": 0.688058,
+					"t_dtw": 114
+				},
+				{
+					"text": "[_TT_58]",
+					"timestamps": {
+						"from": "00:00:01,160",
+						"to": "00:00:01,160"
+					},
+					"offsets": {
+						"from": 1160,
+						"to": 1160
+					},
+					"id": 50422,
+					"p": 0.0708649,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

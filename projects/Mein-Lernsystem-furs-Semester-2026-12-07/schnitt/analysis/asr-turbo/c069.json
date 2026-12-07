@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,480"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1480
+			},
+			"text": " Ich bin immer Go-To.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.835234,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ich",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,270"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 270
+					},
+					"id": 3141,
+					"p": 0.96181,
+					"t_dtw": 24
+				},
+				{
+					"text": " bin",
+					"timestamps": {
+						"from": "00:00:00,270",
+						"to": "00:00:00,540"
+					},
+					"offsets": {
+						"from": 270,
+						"to": 540
+					},
+					"id": 5171,
+					"p": 0.993741,
+					"t_dtw": 40
+				},
+				{
+					"text": " immer",
+					"timestamps": {
+						"from": "00:00:00,540",
+						"to": "00:00:00,930"
+					},
+					"offsets": {
+						"from": 540,
+						"to": 930
+					},
+					"id": 5578,
+					"p": 0.998382,
+					"t_dtw": 62
+				},
+				{
+					"text": " Go",
+					"timestamps": {
+						"from": "00:00:01,000",
+						"to": "00:00:01,180"
+					},
+					"offsets": {
+						"from": 1000,
+						"to": 1180
+					},
+					"id": 1037,
+					"p": 0.568188,
+					"t_dtw": 86
+				},
+				{
+					"text": "-",
+					"timestamps": {
+						"from": "00:00:01,180",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1180,
+						"to": 1260
+					},
+					"id": 12,
+					"p": 0.549185,
+					"t_dtw": 96
+				},
+				{
+					"text": "To",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,270"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1270
+					},
+					"id": 13342,
+					"p": 0.745149,
+					"t_dtw": 114
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,470",
+						"to": "00:00:01,480"
+					},
+					"offsets": {
+						"from": 1470,
+						"to": 1480
+					},
+					"id": 13,
+					"p": 0.399087,
+					"t_dtw": 128
+				},
+				{
+					"text": "[_TT_74]",
+					"timestamps": {
+						"from": "00:00:01,480",
+						"to": "00:00:01,480"
+					},
+					"offsets": {
+						"from": 1480,
+						"to": 1480
+					},
+					"id": 50439,
+					"p": 0.888306,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

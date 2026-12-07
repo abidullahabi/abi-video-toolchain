@@ -1,0 +1,451 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5000
+			},
+			"text": " Die Idee ist, bei diesem ersten Schritt, du brauchst ein großes, ganzes Bild, so wie die Bilder hier. Ja.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.996288,
+					"t_dtw": -1
+				},
+				{
+					"text": " Die",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,140"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 140
+					},
+					"id": 3229,
+					"p": 0.955523,
+					"t_dtw": 22
+				},
+				{
+					"text": " Idee",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,330"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 330
+					},
+					"id": 32651,
+					"p": 0.997077,
+					"t_dtw": 44
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:00,330",
+						"to": "00:00:00,470"
+					},
+					"offsets": {
+						"from": 330,
+						"to": 470
+					},
+					"id": 1418,
+					"p": 0.991423,
+					"t_dtw": 68
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,470",
+						"to": "00:00:00,560"
+					},
+					"offsets": {
+						"from": 470,
+						"to": 560
+					},
+					"id": 11,
+					"p": 0.529558,
+					"t_dtw": 80
+				},
+				{
+					"text": " bei",
+					"timestamps": {
+						"from": "00:00:00,560",
+						"to": "00:00:00,650"
+					},
+					"offsets": {
+						"from": 560,
+						"to": 650
+					},
+					"id": 4643,
+					"p": 0.397316,
+					"t_dtw": 80
+				},
+				{
+					"text": " diesem",
+					"timestamps": {
+						"from": "00:00:00,750",
+						"to": "00:00:00,970"
+					},
+					"offsets": {
+						"from": 750,
+						"to": 970
+					},
+					"id": 10975,
+					"p": 0.525078,
+					"t_dtw": 92
+				},
+				{
+					"text": " ersten",
+					"timestamps": {
+						"from": "00:00:00,980",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 980,
+						"to": 1260
+					},
+					"id": 17324,
+					"p": 0.906532,
+					"t_dtw": 114
+				},
+				{
+					"text": " Schritt",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1630
+					},
+					"id": 33062,
+					"p": 0.996966,
+					"t_dtw": 144
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,700"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1700
+					},
+					"id": 11,
+					"p": 0.599581,
+					"t_dtw": 164
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:01,730",
+						"to": "00:00:01,790"
+					},
+					"offsets": {
+						"from": 1730,
+						"to": 1790
+					},
+					"id": 1581,
+					"p": 0.947489,
+					"t_dtw": 166
+				},
+				{
+					"text": " brauch",
+					"timestamps": {
+						"from": "00:00:01,790",
+						"to": "00:00:02,020"
+					},
+					"offsets": {
+						"from": 1790,
+						"to": 2020
+					},
+					"id": 45522,
+					"p": 0.993256,
+					"t_dtw": 182
+				},
+				{
+					"text": "st",
+					"timestamps": {
+						"from": "00:00:02,020",
+						"to": "00:00:02,090"
+					},
+					"offsets": {
+						"from": 2020,
+						"to": 2090
+					},
+					"id": 372,
+					"p": 0.999645,
+					"t_dtw": 198
+				},
+				{
+					"text": " ein",
+					"timestamps": {
+						"from": "00:00:02,090",
+						"to": "00:00:02,210"
+					},
+					"offsets": {
+						"from": 2090,
+						"to": 2210
+					},
+					"id": 1343,
+					"p": 0.981565,
+					"t_dtw": 208
+				},
+				{
+					"text": " großes",
+					"timestamps": {
+						"from": "00:00:02,210",
+						"to": "00:00:02,440"
+					},
+					"offsets": {
+						"from": 2210,
+						"to": 2440
+					},
+					"id": 48875,
+					"p": 0.978509,
+					"t_dtw": 242
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:02,440",
+						"to": "00:00:02,540"
+					},
+					"offsets": {
+						"from": 2440,
+						"to": 2540
+					},
+					"id": 11,
+					"p": 0.715597,
+					"t_dtw": 248
+				},
+				{
+					"text": " ganz",
+					"timestamps": {
+						"from": "00:00:02,540",
+						"to": "00:00:02,890"
+					},
+					"offsets": {
+						"from": 2540,
+						"to": 2890
+					},
+					"id": 6312,
+					"p": 0.466754,
+					"t_dtw": 274
+				},
+				{
+					"text": "es",
+					"timestamps": {
+						"from": "00:00:02,890",
+						"to": "00:00:02,950"
+					},
+					"offsets": {
+						"from": 2890,
+						"to": 2950
+					},
+					"id": 279,
+					"p": 0.999784,
+					"t_dtw": 294
+				},
+				{
+					"text": " Bild",
+					"timestamps": {
+						"from": "00:00:03,060",
+						"to": "00:00:03,300"
+					},
+					"offsets": {
+						"from": 3060,
+						"to": 3300
+					},
+					"id": 15746,
+					"p": 0.977057,
+					"t_dtw": 320
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:03,440",
+						"to": "00:00:03,440"
+					},
+					"offsets": {
+						"from": 3440,
+						"to": 3440
+					},
+					"id": 11,
+					"p": 0.264614,
+					"t_dtw": 346
+				},
+				{
+					"text": " so",
+					"timestamps": {
+						"from": "00:00:03,520",
+						"to": "00:00:03,520"
+					},
+					"offsets": {
+						"from": 3520,
+						"to": 3520
+					},
+					"id": 370,
+					"p": 0.309145,
+					"t_dtw": 358
+				},
+				{
+					"text": " wie",
+					"timestamps": {
+						"from": "00:00:03,530",
+						"to": "00:00:03,640"
+					},
+					"offsets": {
+						"from": 3530,
+						"to": 3640
+					},
+					"id": 3355,
+					"p": 0.972344,
+					"t_dtw": 364
+				},
+				{
+					"text": " die",
+					"timestamps": {
+						"from": "00:00:03,640",
+						"to": "00:00:03,800"
+					},
+					"offsets": {
+						"from": 3640,
+						"to": 3800
+					},
+					"id": 978,
+					"p": 0.861767,
+					"t_dtw": 374
+				},
+				{
+					"text": " Bilder",
+					"timestamps": {
+						"from": "00:00:03,800",
+						"to": "00:00:03,960"
+					},
+					"offsets": {
+						"from": 3800,
+						"to": 3960
+					},
+					"id": 44719,
+					"p": 0.966128,
+					"t_dtw": 390
+				},
+				{
+					"text": " hier",
+					"timestamps": {
+						"from": "00:00:03,960",
+						"to": "00:00:04,170"
+					},
+					"offsets": {
+						"from": 3960,
+						"to": 4170
+					},
+					"id": 3296,
+					"p": 0.943653,
+					"t_dtw": 414
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:04,180",
+						"to": "00:00:04,270"
+					},
+					"offsets": {
+						"from": 4180,
+						"to": 4270
+					},
+					"id": 13,
+					"p": 0.471087,
+					"t_dtw": 444
+				},
+				{
+					"text": " Ja",
+					"timestamps": {
+						"from": "00:00:04,590",
+						"to": "00:00:04,640"
+					},
+					"offsets": {
+						"from": 4590,
+						"to": 4640
+					},
+					"id": 3530,
+					"p": 0.675832,
+					"t_dtw": 470
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:04,640",
+						"to": "00:00:04,960"
+					},
+					"offsets": {
+						"from": 4640,
+						"to": 4960
+					},
+					"id": 13,
+					"p": 0.486341,
+					"t_dtw": 498
+				},
+				{
+					"text": "[_TT_250]",
+					"timestamps": {
+						"from": "00:00:05,000",
+						"to": "00:00:05,000"
+					},
+					"offsets": {
+						"from": 5000,
+						"to": 5000
+					},
+					"id": 50614,
+					"p": 0.175519,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

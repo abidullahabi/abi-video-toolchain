@@ -1,0 +1,255 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,560"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2560
+			},
+			"text": " Du wendest das an in Form von Klausuren.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.998085,
+					"t_dtw": -1
+				},
+				{
+					"text": " Du",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,150"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 150
+					},
+					"id": 5153,
+					"p": 0.706208,
+					"t_dtw": 20
+				},
+				{
+					"text": " w",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,240"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 240
+					},
+					"id": 261,
+					"p": 0.958713,
+					"t_dtw": 32
+				},
+				{
+					"text": "end",
+					"timestamps": {
+						"from": "00:00:00,240",
+						"to": "00:00:00,470"
+					},
+					"offsets": {
+						"from": 240,
+						"to": 470
+					},
+					"id": 521,
+					"p": 0.644466,
+					"t_dtw": 36
+				},
+				{
+					"text": "est",
+					"timestamps": {
+						"from": "00:00:00,470",
+						"to": "00:00:00,690"
+					},
+					"offsets": {
+						"from": 470,
+						"to": 690
+					},
+					"id": 377,
+					"p": 0.998967,
+					"t_dtw": 48
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:00,690",
+						"to": "00:00:00,910"
+					},
+					"offsets": {
+						"from": 690,
+						"to": 910
+					},
+					"id": 1482,
+					"p": 0.949249,
+					"t_dtw": 62
+				},
+				{
+					"text": " an",
+					"timestamps": {
+						"from": "00:00:00,950",
+						"to": "00:00:01,060"
+					},
+					"offsets": {
+						"from": 950,
+						"to": 1060
+					},
+					"id": 364,
+					"p": 0.99606,
+					"t_dtw": 84
+				},
+				{
+					"text": " in",
+					"timestamps": {
+						"from": "00:00:01,150",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1150,
+						"to": 1260
+					},
+					"id": 294,
+					"p": 0.210139,
+					"t_dtw": 102
+				},
+				{
+					"text": " Form",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,580"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1580
+					},
+					"id": 10126,
+					"p": 0.990512,
+					"t_dtw": 126
+				},
+				{
+					"text": " von",
+					"timestamps": {
+						"from": "00:00:01,580",
+						"to": "00:00:01,740"
+					},
+					"offsets": {
+						"from": 1580,
+						"to": 1740
+					},
+					"id": 2957,
+					"p": 0.993174,
+					"t_dtw": 154
+				},
+				{
+					"text": " K",
+					"timestamps": {
+						"from": "00:00:01,740",
+						"to": "00:00:01,890"
+					},
+					"offsets": {
+						"from": 1740,
+						"to": 1890
+					},
+					"id": 591,
+					"p": 0.454853,
+					"t_dtw": 212
+				},
+				{
+					"text": "laus",
+					"timestamps": {
+						"from": "00:00:02,080",
+						"to": "00:00:02,210"
+					},
+					"offsets": {
+						"from": 2080,
+						"to": 2210
+					},
+					"id": 22590,
+					"p": 0.83617,
+					"t_dtw": 216
+				},
+				{
+					"text": "uren",
+					"timestamps": {
+						"from": "00:00:02,210",
+						"to": "00:00:02,400"
+					},
+					"offsets": {
+						"from": 2210,
+						"to": 2400
+					},
+					"id": 9873,
+					"p": 0.993267,
+					"t_dtw": 234
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,560",
+						"to": "00:00:02,560"
+					},
+					"offsets": {
+						"from": 2560,
+						"to": 2560
+					},
+					"id": 13,
+					"p": 0.893741,
+					"t_dtw": 254
+				},
+				{
+					"text": "[_TT_128]",
+					"timestamps": {
+						"from": "00:00:02,560",
+						"to": "00:00:02,560"
+					},
+					"offsets": {
+						"from": 2560,
+						"to": 2560
+					},
+					"id": 50492,
+					"p": 0.103896,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,478 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,080"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3080
+			},
+			"text": " Und viele würden eigentlich damit jetzt in der Prüfungsphase anfangen.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.997822,
+					"t_dtw": -1
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,170"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 170
+					},
+					"id": 2719,
+					"p": 0.957841,
+					"t_dtw": 32
+				},
+				{
+					"text": " viele",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,450"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 450
+					},
+					"id": 9693,
+					"p": 0.964325,
+					"t_dtw": 82
+				},
+				{
+					"text": " würden",
+					"timestamps": {
+						"from": "00:00:00,460",
+						"to": "00:00:00,810"
+					},
+					"offsets": {
+						"from": 460,
+						"to": 810
+					},
+					"id": 27621,
+					"p": 0.994122,
+					"t_dtw": 102
+				},
+				{
+					"text": " eigentlich",
+					"timestamps": {
+						"from": "00:00:00,810",
+						"to": "00:00:01,270"
+					},
+					"offsets": {
+						"from": 810,
+						"to": 1270
+					},
+					"id": 10926,
+					"p": 0.880327,
+					"t_dtw": 124
+				},
+				{
+					"text": " damit",
+					"timestamps": {
+						"from": "00:00:01,390",
+						"to": "00:00:01,660"
+					},
+					"offsets": {
+						"from": 1390,
+						"to": 1660
+					},
+					"id": 9479,
+					"p": 0.96593,
+					"t_dtw": 164
+				},
+				{
+					"text": " jetzt",
+					"timestamps": {
+						"from": "00:00:01,700",
+						"to": "00:00:01,830"
+					},
+					"offsets": {
+						"from": 1700,
+						"to": 1830
+					},
+					"id": 4354,
+					"p": 0.910641,
+					"t_dtw": 180
+				},
+				{
+					"text": " in",
+					"timestamps": {
+						"from": "00:00:01,920",
+						"to": "00:00:01,920"
+					},
+					"offsets": {
+						"from": 1920,
+						"to": 1920
+					},
+					"id": 294,
+					"p": 0.95709,
+					"t_dtw": 200
+				},
+				{
+					"text": " der",
+					"timestamps": {
+						"from": "00:00:01,920",
+						"to": "00:00:02,040"
+					},
+					"offsets": {
+						"from": 1920,
+						"to": 2040
+					},
+					"id": 1163,
+					"p": 0.987434,
+					"t_dtw": 210
+				},
+				{
+					"text": " Pr",
+					"timestamps": {
+						"from": "00:00:02,040",
+						"to": "00:00:02,120"
+					},
+					"offsets": {
+						"from": 2040,
+						"to": 2120
+					},
+					"id": 2114,
+					"p": 0.977979,
+					"t_dtw": 228
+				},
+				{
+					"text": "üf",
+					"timestamps": {
+						"from": "00:00:02,120",
+						"to": "00:00:02,190"
+					},
+					"offsets": {
+						"from": 2120,
+						"to": 2190
+					},
+					"id": 39733,
+					"p": 0.98878,
+					"t_dtw": 230
+				},
+				{
+					"text": "ungs",
+					"timestamps": {
+						"from": "00:00:02,190",
+						"to": "00:00:02,370"
+					},
+					"offsets": {
+						"from": 2190,
+						"to": 2370
+					},
+					"id": 5846,
+					"p": 0.993089,
+					"t_dtw": 244
+				},
+				{
+					"text": "phase",
+					"timestamps": {
+						"from": "00:00:02,370",
+						"to": "00:00:02,580"
+					},
+					"offsets": {
+						"from": 2370,
+						"to": 2580
+					},
+					"id": 43331,
+					"p": 0.991643,
+					"t_dtw": 262
+				},
+				{
+					"text": " anf",
+					"timestamps": {
+						"from": "00:00:02,580",
+						"to": "00:00:02,700"
+					},
+					"offsets": {
+						"from": 2580,
+						"to": 2700
+					},
+					"id": 33709,
+					"p": 0.97478,
+					"t_dtw": 290
+				},
+				{
+					"text": "angen",
+					"timestamps": {
+						"from": "00:00:02,700",
+						"to": "00:00:02,900"
+					},
+					"offsets": {
+						"from": 2700,
+						"to": 2900
+					},
+					"id": 10784,
+					"p": 0.999743,
+					"t_dtw": 300
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,900",
+						"to": "00:00:03,080"
+					},
+					"offsets": {
+						"from": 2900,
+						"to": 3080
+					},
+					"id": 13,
+					"p": 0.96791,
+					"t_dtw": 320
+				},
+				{
+					"text": "[_TT_154]",
+					"timestamps": {
+						"from": "00:00:03,080",
+						"to": "00:00:03,080"
+					},
+					"offsets": {
+						"from": 3080,
+						"to": 3080
+					},
+					"id": 50518,
+					"p": 0.0653007,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,080",
+				"to": "00:00:06,920"
+			},
+			"offsets": {
+				"from": 3080,
+				"to": 6920
+			},
+			"text": " Prüfungsphase für mich bedeutet circa 40 Tage vorher.",
+			"tokens": [
+				{
+					"text": " Pr",
+					"timestamps": {
+						"from": "00:00:03,210",
+						"to": "00:00:03,210"
+					},
+					"offsets": {
+						"from": 3210,
+						"to": 3210
+					},
+					"id": 2114,
+					"p": 0.989228,
+					"t_dtw": 328
+				},
+				{
+					"text": "üf",
+					"timestamps": {
+						"from": "00:00:03,230",
+						"to": "00:00:03,340"
+					},
+					"offsets": {
+						"from": 3230,
+						"to": 3340
+					},
+					"id": 39733,
+					"p": 0.997508,
+					"t_dtw": 334
+				},
+				{
+					"text": "ungs",
+					"timestamps": {
+						"from": "00:00:03,340",
+						"to": "00:00:03,550"
+					},
+					"offsets": {
+						"from": 3340,
+						"to": 3550
+					},
+					"id": 5846,
+					"p": 0.999195,
+					"t_dtw": 348
+				},
+				{
+					"text": "phase",
+					"timestamps": {
+						"from": "00:00:03,740",
+						"to": "00:00:03,920"
+					},
+					"offsets": {
+						"from": 3740,
+						"to": 3920
+					},
+					"id": 43331,
+					"p": 0.996999,
+					"t_dtw": 368
+				},
+				{
+					"text": " für",
+					"timestamps": {
+						"from": "00:00:03,920",
+						"to": "00:00:04,110"
+					},
+					"offsets": {
+						"from": 3920,
+						"to": 4110
+					},
+					"id": 2959,
+					"p": 0.736966,
+					"t_dtw": 398
+				},
+				{
+					"text": " mich",
+					"timestamps": {
+						"from": "00:00:04,110",
+						"to": "00:00:04,360"
+					},
+					"offsets": {
+						"from": 4110,
+						"to": 4360
+					},
+					"id": 6031,
+					"p": 0.999237,
+					"t_dtw": 414
+				},
+				{
+					"text": " bedeutet",
+					"timestamps": {
+						"from": "00:00:04,370",
+						"to": "00:00:04,910"
+					},
+					"offsets": {
+						"from": 4370,
+						"to": 4910
+					},
+					"id": 27018,
+					"p": 0.946839,
+					"t_dtw": 458
+				},
+				{
+					"text": " circa",
+					"timestamps": {
+						"from": "00:00:04,920",
+						"to": "00:00:05,760"
+					},
+					"offsets": {
+						"from": 4920,
+						"to": 5760
+					},
+					"id": 45972,
+					"p": 0.278498,
+					"t_dtw": 530
+				},
+				{
+					"text": " 40",
+					"timestamps": {
+						"from": "00:00:05,760",
+						"to": "00:00:06,120"
+					},
+					"offsets": {
+						"from": 5760,
+						"to": 6120
+					},
+					"id": 3356,
+					"p": 0.80564,
+					"t_dtw": 612
+				},
+				{
+					"text": " Tage",
+					"timestamps": {
+						"from": "00:00:06,320",
+						"to": "00:00:06,360"
+					},
+					"offsets": {
+						"from": 6320,
+						"to": 6360
+					},
+					"id": 29724,
+					"p": 0.997807,
+					"t_dtw": 642
+				},
+				{
+					"text": " vorher",
+					"timestamps": {
+						"from": "00:00:06,360",
+						"to": "00:00:06,720"
+					},
+					"offsets": {
+						"from": 6360,
+						"to": 6720
+					},
+					"id": 29195,
+					"p": 0.989004,
+					"t_dtw": 670
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:06,720",
+						"to": "00:00:06,910"
+					},
+					"offsets": {
+						"from": 6720,
+						"to": 6910
+					},
+					"id": 13,
+					"p": 0.990758,
+					"t_dtw": 690
+				},
+				{
+					"text": "[_TT_346]",
+					"timestamps": {
+						"from": "00:00:06,920",
+						"to": "00:00:06,920"
+					},
+					"offsets": {
+						"from": 6920,
+						"to": 6920
+					},
+					"id": 50710,
+					"p": 0.116358,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

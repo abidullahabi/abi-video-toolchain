@@ -1,0 +1,339 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,720"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3720
+			},
+			"text": " Ich hab 'ne Mind-App gezeichnet, aber es kann noch was anderes sein.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.995824,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ich",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,200"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 200
+					},
+					"id": 3141,
+					"p": 0.981068,
+					"t_dtw": 26
+				},
+				{
+					"text": " hab",
+					"timestamps": {
+						"from": "00:00:00,200",
+						"to": "00:00:00,400"
+					},
+					"offsets": {
+						"from": 200,
+						"to": 400
+					},
+					"id": 3025,
+					"p": 0.788838,
+					"t_dtw": 32
+				},
+				{
+					"text": " '",
+					"timestamps": {
+						"from": "00:00:00,400",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 400,
+						"to": 460
+					},
+					"id": 922,
+					"p": 0.0910249,
+					"t_dtw": 44
+				},
+				{
+					"text": "ne",
+					"timestamps": {
+						"from": "00:00:00,460",
+						"to": "00:00:00,580"
+					},
+					"offsets": {
+						"from": 460,
+						"to": 580
+					},
+					"id": 716,
+					"p": 0.887201,
+					"t_dtw": 52
+				},
+				{
+					"text": " Mind",
+					"timestamps": {
+						"from": "00:00:00,580",
+						"to": "00:00:00,860"
+					},
+					"offsets": {
+						"from": 580,
+						"to": 860
+					},
+					"id": 13719,
+					"p": 0.553164,
+					"t_dtw": 76
+				},
+				{
+					"text": "-",
+					"timestamps": {
+						"from": "00:00:00,860",
+						"to": "00:00:00,910"
+					},
+					"offsets": {
+						"from": 860,
+						"to": 910
+					},
+					"id": 12,
+					"p": 0.385101,
+					"t_dtw": 86
+				},
+				{
+					"text": "App",
+					"timestamps": {
+						"from": "00:00:00,920",
+						"to": "00:00:01,120"
+					},
+					"offsets": {
+						"from": 920,
+						"to": 1120
+					},
+					"id": 9132,
+					"p": 0.525684,
+					"t_dtw": 88
+				},
+				{
+					"text": " ge",
+					"timestamps": {
+						"from": "00:00:01,120",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 1120,
+						"to": 1250
+					},
+					"id": 1519,
+					"p": 0.91703,
+					"t_dtw": 108
+				},
+				{
+					"text": "zeich",
+					"timestamps": {
+						"from": "00:00:01,250",
+						"to": "00:00:01,580"
+					},
+					"offsets": {
+						"from": 1250,
+						"to": 1580
+					},
+					"id": 32338,
+					"p": 0.998329,
+					"t_dtw": 130
+				},
+				{
+					"text": "net",
+					"timestamps": {
+						"from": "00:00:01,590",
+						"to": "00:00:01,790"
+					},
+					"offsets": {
+						"from": 1590,
+						"to": 1790
+					},
+					"id": 7129,
+					"p": 0.998056,
+					"t_dtw": 152
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,790",
+						"to": "00:00:01,980"
+					},
+					"offsets": {
+						"from": 1790,
+						"to": 1980
+					},
+					"id": 11,
+					"p": 0.903035,
+					"t_dtw": 166
+				},
+				{
+					"text": " aber",
+					"timestamps": {
+						"from": "00:00:01,980",
+						"to": "00:00:02,080"
+					},
+					"offsets": {
+						"from": 1980,
+						"to": 2080
+					},
+					"id": 4340,
+					"p": 0.981549,
+					"t_dtw": 184
+				},
+				{
+					"text": " es",
+					"timestamps": {
+						"from": "00:00:02,220",
+						"to": "00:00:02,330"
+					},
+					"offsets": {
+						"from": 2220,
+						"to": 2330
+					},
+					"id": 785,
+					"p": 0.607603,
+					"t_dtw": 276
+				},
+				{
+					"text": " kann",
+					"timestamps": {
+						"from": "00:00:02,340",
+						"to": "00:00:02,540"
+					},
+					"offsets": {
+						"from": 2340,
+						"to": 2540
+					},
+					"id": 4028,
+					"p": 0.997874,
+					"t_dtw": 286
+				},
+				{
+					"text": " noch",
+					"timestamps": {
+						"from": "00:00:02,600",
+						"to": "00:00:02,770"
+					},
+					"offsets": {
+						"from": 2600,
+						"to": 2770
+					},
+					"id": 3514,
+					"p": 0.283838,
+					"t_dtw": 294
+				},
+				{
+					"text": " was",
+					"timestamps": {
+						"from": "00:00:02,790",
+						"to": "00:00:02,930"
+					},
+					"offsets": {
+						"from": 2790,
+						"to": 2930
+					},
+					"id": 390,
+					"p": 0.980361,
+					"t_dtw": 302
+				},
+				{
+					"text": " anderes",
+					"timestamps": {
+						"from": "00:00:02,930",
+						"to": "00:00:03,300"
+					},
+					"offsets": {
+						"from": 2930,
+						"to": 3300
+					},
+					"id": 31426,
+					"p": 0.943128,
+					"t_dtw": 322
+				},
+				{
+					"text": " sein",
+					"timestamps": {
+						"from": "00:00:03,300",
+						"to": "00:00:03,510"
+					},
+					"offsets": {
+						"from": 3300,
+						"to": 3510
+					},
+					"id": 6195,
+					"p": 0.996559,
+					"t_dtw": 350
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,510",
+						"to": "00:00:03,640"
+					},
+					"offsets": {
+						"from": 3510,
+						"to": 3640
+					},
+					"id": 13,
+					"p": 0.952746,
+					"t_dtw": 370
+				},
+				{
+					"text": "[_TT_186]",
+					"timestamps": {
+						"from": "00:00:03,720",
+						"to": "00:00:03,720"
+					},
+					"offsets": {
+						"from": 3720,
+						"to": 3720
+					},
+					"id": 50550,
+					"p": 0.072686,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

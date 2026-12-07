@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,020"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2020
+			},
+			"text": " Wenn du wirklich diszipliniert",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.879445,
+					"t_dtw": -1
+				},
+				{
+					"text": " Wenn",
+					"timestamps": {
+						"from": "00:00:00,180",
+						"to": "00:00:00,290"
+					},
+					"offsets": {
+						"from": 180,
+						"to": 290
+					},
+					"id": 7899,
+					"p": 0.851912,
+					"t_dtw": 28
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:00,290",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 290,
+						"to": 440
+					},
+					"id": 1581,
+					"p": 0.92698,
+					"t_dtw": 36
+				},
+				{
+					"text": " wirklich",
+					"timestamps": {
+						"from": "00:00:00,440",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 440,
+						"to": 940
+					},
+					"id": 9696,
+					"p": 0.985295,
+					"t_dtw": 74
+				},
+				{
+					"text": " dis",
+					"timestamps": {
+						"from": "00:00:01,030",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 1030,
+						"to": 1250
+					},
+					"id": 717,
+					"p": 0.865411,
+					"t_dtw": 120
+				},
+				{
+					"text": "zi",
+					"timestamps": {
+						"from": "00:00:01,250",
+						"to": "00:00:01,380"
+					},
+					"offsets": {
+						"from": 1250,
+						"to": 1380
+					},
+					"id": 3992,
+					"p": 0.999424,
+					"t_dtw": 130
+				},
+				{
+					"text": "plin",
+					"timestamps": {
+						"from": "00:00:01,390",
+						"to": "00:00:01,680"
+					},
+					"offsets": {
+						"from": 1390,
+						"to": 1680
+					},
+					"id": 48102,
+					"p": 0.998121,
+					"t_dtw": 146
+				},
+				{
+					"text": "iert",
+					"timestamps": {
+						"from": "00:00:01,680",
+						"to": "00:00:01,780"
+					},
+					"offsets": {
+						"from": 1680,
+						"to": 1780
+					},
+					"id": 4859,
+					"p": 0.990907,
+					"t_dtw": 170
+				},
+				{
+					"text": "[_TT_102]",
+					"timestamps": {
+						"from": "00:00:02,020",
+						"to": "00:00:02,020"
+					},
+					"offsets": {
+						"from": 2020,
+						"to": 2020
+					},
+					"id": 50467,
+					"p": 0.288137,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

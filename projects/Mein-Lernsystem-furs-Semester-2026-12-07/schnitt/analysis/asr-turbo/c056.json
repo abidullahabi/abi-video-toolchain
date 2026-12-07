@@ -1,0 +1,199 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,350"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1350
+			},
+			"text": " Du wiederholst, wiederholst.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.834476,
+					"t_dtw": -1
+				},
+				{
+					"text": " Du",
+					"timestamps": {
+						"from": "00:00:00,090",
+						"to": "00:00:00,090"
+					},
+					"offsets": {
+						"from": 90,
+						"to": 90
+					},
+					"id": 5153,
+					"p": 0.895743,
+					"t_dtw": 18
+				},
+				{
+					"text": " wieder",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,360"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 360
+					},
+					"id": 6216,
+					"p": 0.993489,
+					"t_dtw": 34
+				},
+				{
+					"text": "hol",
+					"timestamps": {
+						"from": "00:00:00,370",
+						"to": "00:00:00,490"
+					},
+					"offsets": {
+						"from": 370,
+						"to": 490
+					},
+					"id": 5449,
+					"p": 0.98756,
+					"t_dtw": 52
+				},
+				{
+					"text": "st",
+					"timestamps": {
+						"from": "00:00:00,490",
+						"to": "00:00:00,560"
+					},
+					"offsets": {
+						"from": 490,
+						"to": 560
+					},
+					"id": 372,
+					"p": 0.995118,
+					"t_dtw": 60
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,580",
+						"to": "00:00:00,640"
+					},
+					"offsets": {
+						"from": 580,
+						"to": 640
+					},
+					"id": 11,
+					"p": 0.958577,
+					"t_dtw": 68
+				},
+				{
+					"text": " wieder",
+					"timestamps": {
+						"from": "00:00:00,680",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 680,
+						"to": 940
+					},
+					"id": 6216,
+					"p": 0.913677,
+					"t_dtw": 76
+				},
+				{
+					"text": "hol",
+					"timestamps": {
+						"from": "00:00:00,940",
+						"to": "00:00:01,070"
+					},
+					"offsets": {
+						"from": 940,
+						"to": 1070
+					},
+					"id": 5449,
+					"p": 0.998731,
+					"t_dtw": 98
+				},
+				{
+					"text": "st",
+					"timestamps": {
+						"from": "00:00:01,070",
+						"to": "00:00:01,150"
+					},
+					"offsets": {
+						"from": 1070,
+						"to": 1150
+					},
+					"id": 372,
+					"p": 0.999325,
+					"t_dtw": 112
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,150",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 1150,
+						"to": 1250
+					},
+					"id": 13,
+					"p": 0.495043,
+					"t_dtw": 132
+				},
+				{
+					"text": "[_TT_68]",
+					"timestamps": {
+						"from": "00:00:01,350",
+						"to": "00:00:01,350"
+					},
+					"offsets": {
+						"from": 1350,
+						"to": 1350
+					},
+					"id": 50433,
+					"p": 0.965376,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

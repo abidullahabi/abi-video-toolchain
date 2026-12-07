@@ -1,0 +1,339 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,760"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2760
+			},
+			"text": " Weil, to be honest, die Profs, die lesen das auch immer noch vor.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.878171,
+					"t_dtw": -1
+				},
+				{
+					"text": " Weil",
+					"timestamps": {
+						"from": "00:00:00,130",
+						"to": "00:00:00,200"
+					},
+					"offsets": {
+						"from": 130,
+						"to": 200
+					},
+					"id": 18665,
+					"p": 0.970222,
+					"t_dtw": 24
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,200",
+						"to": "00:00:00,260"
+					},
+					"offsets": {
+						"from": 200,
+						"to": 260
+					},
+					"id": 11,
+					"p": 0.877855,
+					"t_dtw": 36
+				},
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:00,350",
+						"to": "00:00:00,390"
+					},
+					"offsets": {
+						"from": 350,
+						"to": 390
+					},
+					"id": 281,
+					"p": 0.983793,
+					"t_dtw": 38
+				},
+				{
+					"text": " be",
+					"timestamps": {
+						"from": "00:00:00,390",
+						"to": "00:00:00,490"
+					},
+					"offsets": {
+						"from": 390,
+						"to": 490
+					},
+					"id": 312,
+					"p": 0.997592,
+					"t_dtw": 50
+				},
+				{
+					"text": " honest",
+					"timestamps": {
+						"from": "00:00:00,490",
+						"to": "00:00:00,770"
+					},
+					"offsets": {
+						"from": 490,
+						"to": 770
+					},
+					"id": 3245,
+					"p": 0.990065,
+					"t_dtw": 74
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,770",
+						"to": "00:00:00,860"
+					},
+					"offsets": {
+						"from": 770,
+						"to": 860
+					},
+					"id": 11,
+					"p": 0.958811,
+					"t_dtw": 88
+				},
+				{
+					"text": " die",
+					"timestamps": {
+						"from": "00:00:00,860",
+						"to": "00:00:01,000"
+					},
+					"offsets": {
+						"from": 860,
+						"to": 1000
+					},
+					"id": 978,
+					"p": 0.990204,
+					"t_dtw": 96
+				},
+				{
+					"text": " Prof",
+					"timestamps": {
+						"from": "00:00:01,020",
+						"to": "00:00:01,220"
+					},
+					"offsets": {
+						"from": 1020,
+						"to": 1220
+					},
+					"id": 6039,
+					"p": 0.962606,
+					"t_dtw": 124
+				},
+				{
+					"text": "s",
+					"timestamps": {
+						"from": "00:00:01,220",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1220,
+						"to": 1260
+					},
+					"id": 82,
+					"p": 0.994725,
+					"t_dtw": 144
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,330"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1330
+					},
+					"id": 11,
+					"p": 0.842179,
+					"t_dtw": 144
+				},
+				{
+					"text": " die",
+					"timestamps": {
+						"from": "00:00:01,530",
+						"to": "00:00:01,530"
+					},
+					"offsets": {
+						"from": 1530,
+						"to": 1530
+					},
+					"id": 978,
+					"p": 0.979365,
+					"t_dtw": 160
+				},
+				{
+					"text": " les",
+					"timestamps": {
+						"from": "00:00:01,540",
+						"to": "00:00:01,660"
+					},
+					"offsets": {
+						"from": 1540,
+						"to": 1660
+					},
+					"id": 1512,
+					"p": 0.960241,
+					"t_dtw": 180
+				},
+				{
+					"text": "en",
+					"timestamps": {
+						"from": "00:00:01,660",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1660,
+						"to": 1750
+					},
+					"id": 268,
+					"p": 0.994048,
+					"t_dtw": 180
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,880"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1880
+					},
+					"id": 1482,
+					"p": 0.555263,
+					"t_dtw": 190
+				},
+				{
+					"text": " auch",
+					"timestamps": {
+						"from": "00:00:01,880",
+						"to": "00:00:02,060"
+					},
+					"offsets": {
+						"from": 1880,
+						"to": 2060
+					},
+					"id": 2168,
+					"p": 0.978931,
+					"t_dtw": 202
+				},
+				{
+					"text": " immer",
+					"timestamps": {
+						"from": "00:00:02,060",
+						"to": "00:00:02,270"
+					},
+					"offsets": {
+						"from": 2060,
+						"to": 2270
+					},
+					"id": 5578,
+					"p": 0.354333,
+					"t_dtw": 216
+				},
+				{
+					"text": " noch",
+					"timestamps": {
+						"from": "00:00:02,270",
+						"to": "00:00:02,460"
+					},
+					"offsets": {
+						"from": 2270,
+						"to": 2460
+					},
+					"id": 3514,
+					"p": 0.451234,
+					"t_dtw": 228
+				},
+				{
+					"text": " vor",
+					"timestamps": {
+						"from": "00:00:02,460",
+						"to": "00:00:02,570"
+					},
+					"offsets": {
+						"from": 2460,
+						"to": 2570
+					},
+					"id": 4245,
+					"p": 0.985892,
+					"t_dtw": 248
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,580",
+						"to": "00:00:02,670"
+					},
+					"offsets": {
+						"from": 2580,
+						"to": 2670
+					},
+					"id": 13,
+					"p": 0.960329,
+					"t_dtw": 266
+				},
+				{
+					"text": "[_TT_138]",
+					"timestamps": {
+						"from": "00:00:02,760",
+						"to": "00:00:02,760"
+					},
+					"offsets": {
+						"from": 2760,
+						"to": 2760
+					},
+					"id": 50503,
+					"p": 0.659274,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

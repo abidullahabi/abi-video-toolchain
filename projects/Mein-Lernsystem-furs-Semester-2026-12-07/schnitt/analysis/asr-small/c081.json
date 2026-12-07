@@ -1,0 +1,199 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,200"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2200
+			},
+			"text": " Diese Dingesparen im Sinne von...",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.993983,
+					"t_dtw": -1
+				},
+				{
+					"text": " Diese",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,380"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 380
+					},
+					"id": 18993,
+					"p": 0.897845,
+					"t_dtw": 36
+				},
+				{
+					"text": " Ding",
+					"timestamps": {
+						"from": "00:00:00,380",
+						"to": "00:00:00,680"
+					},
+					"offsets": {
+						"from": 380,
+						"to": 680
+					},
+					"id": 20558,
+					"p": 0.523911,
+					"t_dtw": 68
+				},
+				{
+					"text": "es",
+					"timestamps": {
+						"from": "00:00:00,680",
+						"to": "00:00:00,830"
+					},
+					"offsets": {
+						"from": 680,
+						"to": 830
+					},
+					"id": 279,
+					"p": 0.176249,
+					"t_dtw": 86
+				},
+				{
+					"text": "p",
+					"timestamps": {
+						"from": "00:00:00,830",
+						"to": "00:00:00,890"
+					},
+					"offsets": {
+						"from": 830,
+						"to": 890
+					},
+					"id": 79,
+					"p": 0.390298,
+					"t_dtw": 96
+				},
+				{
+					"text": "aren",
+					"timestamps": {
+						"from": "00:00:00,890",
+						"to": "00:00:01,190"
+					},
+					"offsets": {
+						"from": 890,
+						"to": 1190
+					},
+					"id": 4484,
+					"p": 0.95777,
+					"t_dtw": 110
+				},
+				{
+					"text": " im",
+					"timestamps": {
+						"from": "00:00:01,190",
+						"to": "00:00:01,350"
+					},
+					"offsets": {
+						"from": 1190,
+						"to": 1350
+					},
+					"id": 566,
+					"p": 0.984844,
+					"t_dtw": 130
+				},
+				{
+					"text": " Sinne",
+					"timestamps": {
+						"from": "00:00:01,350",
+						"to": "00:00:01,710"
+					},
+					"offsets": {
+						"from": 1350,
+						"to": 1710
+					},
+					"id": 47041,
+					"p": 0.988944,
+					"t_dtw": 164
+				},
+				{
+					"text": " von",
+					"timestamps": {
+						"from": "00:00:01,800",
+						"to": "00:00:02,000"
+					},
+					"offsets": {
+						"from": 1800,
+						"to": 2000
+					},
+					"id": 2957,
+					"p": 0.870243,
+					"t_dtw": 194
+				},
+				{
+					"text": "...",
+					"timestamps": {
+						"from": "00:00:02,000",
+						"to": "00:00:02,100"
+					},
+					"offsets": {
+						"from": 2000,
+						"to": 2100
+					},
+					"id": 485,
+					"p": 0.347369,
+					"t_dtw": 218
+				},
+				{
+					"text": "[_TT_110]",
+					"timestamps": {
+						"from": "00:00:02,200",
+						"to": "00:00:02,200"
+					},
+					"offsets": {
+						"from": 2200,
+						"to": 2200
+					},
+					"id": 50474,
+					"p": 0.0832622,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

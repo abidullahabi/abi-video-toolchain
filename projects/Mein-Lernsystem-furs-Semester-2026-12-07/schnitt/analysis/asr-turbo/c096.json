@@ -1,0 +1,227 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2680
+			},
+			"text": " Folgt mir auf LinkedIn und folgt nicht vergessen.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.757671,
+					"t_dtw": -1
+				},
+				{
+					"text": " Fol",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,150"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 150
+					},
+					"id": 15255,
+					"p": 0.693808,
+					"t_dtw": 26
+				},
+				{
+					"text": "gt",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,240"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 240
+					},
+					"id": 10463,
+					"p": 0.610245,
+					"t_dtw": 26
+				},
+				{
+					"text": " mir",
+					"timestamps": {
+						"from": "00:00:00,250",
+						"to": "00:00:00,400"
+					},
+					"offsets": {
+						"from": 250,
+						"to": 400
+					},
+					"id": 3149,
+					"p": 0.969073,
+					"t_dtw": 32
+				},
+				{
+					"text": " auf",
+					"timestamps": {
+						"from": "00:00:00,400",
+						"to": "00:00:00,550"
+					},
+					"offsets": {
+						"from": 400,
+						"to": 550
+					},
+					"id": 2501,
+					"p": 0.984491,
+					"t_dtw": 42
+				},
+				{
+					"text": " LinkedIn",
+					"timestamps": {
+						"from": "00:00:00,550",
+						"to": "00:00:00,870"
+					},
+					"offsets": {
+						"from": 550,
+						"to": 870
+					},
+					"id": 20657,
+					"p": 0.916211,
+					"t_dtw": 60
+				},
+				{
+					"text": " und",
+					"timestamps": {
+						"from": "00:00:01,080",
+						"to": "00:00:01,200"
+					},
+					"offsets": {
+						"from": 1080,
+						"to": 1200
+					},
+					"id": 674,
+					"p": 0.867955,
+					"t_dtw": 150
+				},
+				{
+					"text": " fol",
+					"timestamps": {
+						"from": "00:00:01,200",
+						"to": "00:00:01,400"
+					},
+					"offsets": {
+						"from": 1200,
+						"to": 1400
+					},
+					"id": 3339,
+					"p": 0.822322,
+					"t_dtw": 198
+				},
+				{
+					"text": "gt",
+					"timestamps": {
+						"from": "00:00:01,400",
+						"to": "00:00:01,520"
+					},
+					"offsets": {
+						"from": 1400,
+						"to": 1520
+					},
+					"id": 10463,
+					"p": 0.744662,
+					"t_dtw": 200
+				},
+				{
+					"text": " nicht",
+					"timestamps": {
+						"from": "00:00:01,520",
+						"to": "00:00:01,610"
+					},
+					"offsets": {
+						"from": 1520,
+						"to": 1610
+					},
+					"id": 1979,
+					"p": 0.937785,
+					"t_dtw": 212
+				},
+				{
+					"text": " vergessen",
+					"timestamps": {
+						"from": "00:00:01,910",
+						"to": "00:00:02,450"
+					},
+					"offsets": {
+						"from": 1910,
+						"to": 2450
+					},
+					"id": 42418,
+					"p": 0.979227,
+					"t_dtw": 242
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,450",
+						"to": "00:00:02,660"
+					},
+					"offsets": {
+						"from": 2450,
+						"to": 2660
+					},
+					"id": 13,
+					"p": 0.772868,
+					"t_dtw": 266
+				},
+				{
+					"text": "[_TT_134]",
+					"timestamps": {
+						"from": "00:00:02,680",
+						"to": "00:00:02,680"
+					},
+					"offsets": {
+						"from": 2680,
+						"to": 2680
+					},
+					"id": 50499,
+					"p": 0.0510979,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

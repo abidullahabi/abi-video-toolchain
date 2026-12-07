@@ -1,0 +1,213 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,960"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1960
+			},
+			"text": " Und vielleicht so letzter Tipp am Ende ist,",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.994215,
+					"t_dtw": -1
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,150"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 150
+					},
+					"id": 2719,
+					"p": 0.904411,
+					"t_dtw": 20
+				},
+				{
+					"text": " vielleicht",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,670"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 670
+					},
+					"id": 12547,
+					"p": 0.972114,
+					"t_dtw": 38
+				},
+				{
+					"text": " so",
+					"timestamps": {
+						"from": "00:00:00,670",
+						"to": "00:00:00,770"
+					},
+					"offsets": {
+						"from": 670,
+						"to": 770
+					},
+					"id": 370,
+					"p": 0.310408,
+					"t_dtw": 56
+				},
+				{
+					"text": " letz",
+					"timestamps": {
+						"from": "00:00:00,770",
+						"to": "00:00:00,980"
+					},
+					"offsets": {
+						"from": 770,
+						"to": 980
+					},
+					"id": 14027,
+					"p": 0.541675,
+					"t_dtw": 70
+				},
+				{
+					"text": "ter",
+					"timestamps": {
+						"from": "00:00:00,980",
+						"to": "00:00:01,130"
+					},
+					"offsets": {
+						"from": 980,
+						"to": 1130
+					},
+					"id": 391,
+					"p": 0.99767,
+					"t_dtw": 82
+				},
+				{
+					"text": " Tipp",
+					"timestamps": {
+						"from": "00:00:01,130",
+						"to": "00:00:01,340"
+					},
+					"offsets": {
+						"from": 1130,
+						"to": 1340
+					},
+					"id": 42102,
+					"p": 0.977214,
+					"t_dtw": 98
+				},
+				{
+					"text": " am",
+					"timestamps": {
+						"from": "00:00:01,340",
+						"to": "00:00:01,440"
+					},
+					"offsets": {
+						"from": 1340,
+						"to": 1440
+					},
+					"id": 669,
+					"p": 0.954076,
+					"t_dtw": 110
+				},
+				{
+					"text": " Ende",
+					"timestamps": {
+						"from": "00:00:01,440",
+						"to": "00:00:01,610"
+					},
+					"offsets": {
+						"from": 1440,
+						"to": 1610
+					},
+					"id": 15152,
+					"p": 0.998083,
+					"t_dtw": 134
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:01,610",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1610,
+						"to": 1760
+					},
+					"id": 1418,
+					"p": 0.982394,
+					"t_dtw": 158
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:01,940"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 1940
+					},
+					"id": 11,
+					"p": 0.230092,
+					"t_dtw": 182
+				},
+				{
+					"text": "[_TT_100]",
+					"timestamps": {
+						"from": "00:00:01,960",
+						"to": "00:00:01,960"
+					},
+					"offsets": {
+						"from": 1960,
+						"to": 1960
+					},
+					"id": 50464,
+					"p": 0.40049,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

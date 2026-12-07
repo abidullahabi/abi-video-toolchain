@@ -1,0 +1,325 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,400"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3400
+			},
+			"text": " Ja, die ganzen Module aufgebaut. Und deswegen baust du ja ein Mindmap.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.723978,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ja",
+					"timestamps": {
+						"from": "00:00:00,110",
+						"to": "00:00:00,110"
+					},
+					"offsets": {
+						"from": 110,
+						"to": 110
+					},
+					"id": 3530,
+					"p": 0.747954,
+					"t_dtw": 24
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,220"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 220
+					},
+					"id": 11,
+					"p": 0.535482,
+					"t_dtw": 52
+				},
+				{
+					"text": " die",
+					"timestamps": {
+						"from": "00:00:00,220",
+						"to": "00:00:00,390"
+					},
+					"offsets": {
+						"from": 220,
+						"to": 390
+					},
+					"id": 978,
+					"p": 0.825792,
+					"t_dtw": 68
+				},
+				{
+					"text": " ganzen",
+					"timestamps": {
+						"from": "00:00:00,390",
+						"to": "00:00:00,740"
+					},
+					"offsets": {
+						"from": 390,
+						"to": 740
+					},
+					"id": 23966,
+					"p": 0.85387,
+					"t_dtw": 88
+				},
+				{
+					"text": " Module",
+					"timestamps": {
+						"from": "00:00:00,740",
+						"to": "00:00:01,090"
+					},
+					"offsets": {
+						"from": 740,
+						"to": 1090
+					},
+					"id": 48251,
+					"p": 0.663741,
+					"t_dtw": 110
+				},
+				{
+					"text": " auf",
+					"timestamps": {
+						"from": "00:00:01,090",
+						"to": "00:00:01,260"
+					},
+					"offsets": {
+						"from": 1090,
+						"to": 1260
+					},
+					"id": 2501,
+					"p": 0.96386,
+					"t_dtw": 134
+				},
+				{
+					"text": "gebaut",
+					"timestamps": {
+						"from": "00:00:01,260",
+						"to": "00:00:01,580"
+					},
+					"offsets": {
+						"from": 1260,
+						"to": 1580
+					},
+					"id": 42858,
+					"p": 0.996888,
+					"t_dtw": 160
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,580",
+						"to": "00:00:01,760"
+					},
+					"offsets": {
+						"from": 1580,
+						"to": 1760
+					},
+					"id": 13,
+					"p": 0.644979,
+					"t_dtw": 182
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:01,990"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 1990
+					},
+					"id": 2719,
+					"p": 0.499665,
+					"t_dtw": 218
+				},
+				{
+					"text": " deswegen",
+					"timestamps": {
+						"from": "00:00:02,140",
+						"to": "00:00:02,400"
+					},
+					"offsets": {
+						"from": 2140,
+						"to": 2400
+					},
+					"id": 26482,
+					"p": 0.942635,
+					"t_dtw": 236
+				},
+				{
+					"text": " ba",
+					"timestamps": {
+						"from": "00:00:02,400",
+						"to": "00:00:02,500"
+					},
+					"offsets": {
+						"from": 2400,
+						"to": 2500
+					},
+					"id": 4773,
+					"p": 0.877061,
+					"t_dtw": 254
+				},
+				{
+					"text": "ust",
+					"timestamps": {
+						"from": "00:00:02,500",
+						"to": "00:00:02,650"
+					},
+					"offsets": {
+						"from": 2500,
+						"to": 2650
+					},
+					"id": 381,
+					"p": 0.905151,
+					"t_dtw": 260
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:02,650",
+						"to": "00:00:02,750"
+					},
+					"offsets": {
+						"from": 2650,
+						"to": 2750
+					},
+					"id": 1581,
+					"p": 0.694395,
+					"t_dtw": 262
+				},
+				{
+					"text": " ja",
+					"timestamps": {
+						"from": "00:00:02,750",
+						"to": "00:00:02,850"
+					},
+					"offsets": {
+						"from": 2750,
+						"to": 2850
+					},
+					"id": 2784,
+					"p": 0.555558,
+					"t_dtw": 274
+				},
+				{
+					"text": " ein",
+					"timestamps": {
+						"from": "00:00:02,850",
+						"to": "00:00:02,990"
+					},
+					"offsets": {
+						"from": 2850,
+						"to": 2990
+					},
+					"id": 1343,
+					"p": 0.677009,
+					"t_dtw": 280
+				},
+				{
+					"text": " Mind",
+					"timestamps": {
+						"from": "00:00:02,990",
+						"to": "00:00:03,170"
+					},
+					"offsets": {
+						"from": 2990,
+						"to": 3170
+					},
+					"id": 13719,
+					"p": 0.90532,
+					"t_dtw": 296
+				},
+				{
+					"text": "map",
+					"timestamps": {
+						"from": "00:00:03,170",
+						"to": "00:00:03,270"
+					},
+					"offsets": {
+						"from": 3170,
+						"to": 3270
+					},
+					"id": 24223,
+					"p": 0.66019,
+					"t_dtw": 314
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,390",
+						"to": "00:00:03,400"
+					},
+					"offsets": {
+						"from": 3390,
+						"to": 3400
+					},
+					"id": 13,
+					"p": 0.918606,
+					"t_dtw": 332
+				},
+				{
+					"text": "[_TT_170]",
+					"timestamps": {
+						"from": "00:00:03,400",
+						"to": "00:00:03,400"
+					},
+					"offsets": {
+						"from": 3400,
+						"to": 3400
+					},
+					"id": 50535,
+					"p": 0.883041,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,283 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,300"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3300
+			},
+			"text": " Nicht alles auf einmal runterballern, sondern immer stückchenweise.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.86809,
+					"t_dtw": -1
+				},
+				{
+					"text": " Nicht",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,230"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 230
+					},
+					"id": 22629,
+					"p": 0.980393,
+					"t_dtw": 28
+				},
+				{
+					"text": " alles",
+					"timestamps": {
+						"from": "00:00:00,230",
+						"to": "00:00:00,460"
+					},
+					"offsets": {
+						"from": 230,
+						"to": 460
+					},
+					"id": 7874,
+					"p": 0.985487,
+					"t_dtw": 46
+				},
+				{
+					"text": " auf",
+					"timestamps": {
+						"from": "00:00:00,460",
+						"to": "00:00:00,600"
+					},
+					"offsets": {
+						"from": 460,
+						"to": 600
+					},
+					"id": 2501,
+					"p": 0.97304,
+					"t_dtw": 60
+				},
+				{
+					"text": " einmal",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,880"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 880
+					},
+					"id": 11078,
+					"p": 0.983078,
+					"t_dtw": 80
+				},
+				{
+					"text": " runter",
+					"timestamps": {
+						"from": "00:00:00,880",
+						"to": "00:00:01,150"
+					},
+					"offsets": {
+						"from": 880,
+						"to": 1150
+					},
+					"id": 33295,
+					"p": 0.967336,
+					"t_dtw": 106
+				},
+				{
+					"text": "ball",
+					"timestamps": {
+						"from": "00:00:01,170",
+						"to": "00:00:01,180"
+					},
+					"offsets": {
+						"from": 1170,
+						"to": 1180
+					},
+					"id": 3129,
+					"p": 0.78287,
+					"t_dtw": 144
+				},
+				{
+					"text": "ern",
+					"timestamps": {
+						"from": "00:00:01,380",
+						"to": "00:00:01,480"
+					},
+					"offsets": {
+						"from": 1380,
+						"to": 1480
+					},
+					"id": 1248,
+					"p": 0.999064,
+					"t_dtw": 158
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,480",
+						"to": "00:00:01,590"
+					},
+					"offsets": {
+						"from": 1480,
+						"to": 1590
+					},
+					"id": 11,
+					"p": 0.936331,
+					"t_dtw": 168
+				},
+				{
+					"text": " sondern",
+					"timestamps": {
+						"from": "00:00:01,600",
+						"to": "00:00:02,050"
+					},
+					"offsets": {
+						"from": 1600,
+						"to": 2050
+					},
+					"id": 11465,
+					"p": 0.958317,
+					"t_dtw": 176
+				},
+				{
+					"text": " immer",
+					"timestamps": {
+						"from": "00:00:02,050",
+						"to": "00:00:02,160"
+					},
+					"offsets": {
+						"from": 2050,
+						"to": 2160
+					},
+					"id": 5578,
+					"p": 0.970163,
+					"t_dtw": 208
+				},
+				{
+					"text": " st",
+					"timestamps": {
+						"from": "00:00:02,420",
+						"to": "00:00:02,500"
+					},
+					"offsets": {
+						"from": 2420,
+						"to": 2500
+					},
+					"id": 342,
+					"p": 0.847372,
+					"t_dtw": 244
+				},
+				{
+					"text": "ück",
+					"timestamps": {
+						"from": "00:00:02,500",
+						"to": "00:00:02,680"
+					},
+					"offsets": {
+						"from": 2500,
+						"to": 2680
+					},
+					"id": 6536,
+					"p": 0.958358,
+					"t_dtw": 252
+				},
+				{
+					"text": "chen",
+					"timestamps": {
+						"from": "00:00:02,680",
+						"to": "00:00:02,950"
+					},
+					"offsets": {
+						"from": 2680,
+						"to": 2950
+					},
+					"id": 2470,
+					"p": 0.991683,
+					"t_dtw": 266
+				},
+				{
+					"text": "weise",
+					"timestamps": {
+						"from": "00:00:02,950",
+						"to": "00:00:03,060"
+					},
+					"offsets": {
+						"from": 2950,
+						"to": 3060
+					},
+					"id": 13109,
+					"p": 0.997168,
+					"t_dtw": 288
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,290",
+						"to": "00:00:03,300"
+					},
+					"offsets": {
+						"from": 3290,
+						"to": 3300
+					},
+					"id": 13,
+					"p": 0.784037,
+					"t_dtw": 310
+				},
+				{
+					"text": "[_TT_165]",
+					"timestamps": {
+						"from": "00:00:03,300",
+						"to": "00:00:03,300"
+					},
+					"offsets": {
+						"from": 3300,
+						"to": 3300
+					},
+					"id": 50530,
+					"p": 0.712547,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

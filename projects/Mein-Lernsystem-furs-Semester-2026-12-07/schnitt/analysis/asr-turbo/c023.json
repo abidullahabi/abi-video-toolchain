@@ -1,0 +1,143 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,610"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1610
+			},
+			"text": " Soma, bevor du",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.832034,
+					"t_dtw": -1
+				},
+				{
+					"text": " S",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 120
+					},
+					"id": 318,
+					"p": 0.390445,
+					"t_dtw": 26
+				},
+				{
+					"text": "oma",
+					"timestamps": {
+						"from": "00:00:00,190",
+						"to": "00:00:00,490"
+					},
+					"offsets": {
+						"from": 190,
+						"to": 490
+					},
+					"id": 6440,
+					"p": 0.300114,
+					"t_dtw": 38
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,490",
+						"to": "00:00:00,730"
+					},
+					"offsets": {
+						"from": 490,
+						"to": 730
+					},
+					"id": 11,
+					"p": 0.898513,
+					"t_dtw": 64
+				},
+				{
+					"text": " bevor",
+					"timestamps": {
+						"from": "00:00:00,730",
+						"to": "00:00:01,320"
+					},
+					"offsets": {
+						"from": 730,
+						"to": 1320
+					},
+					"id": 37591,
+					"p": 0.98298,
+					"t_dtw": 98
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:01,320",
+						"to": "00:00:01,430"
+					},
+					"offsets": {
+						"from": 1320,
+						"to": 1430
+					},
+					"id": 1581,
+					"p": 0.928793,
+					"t_dtw": 124
+				},
+				{
+					"text": "[_TT_81]",
+					"timestamps": {
+						"from": "00:00:01,610",
+						"to": "00:00:01,610"
+					},
+					"offsets": {
+						"from": 1610,
+						"to": 1610
+					},
+					"id": 50446,
+					"p": 0.418416,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,311 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,590"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3590
+			},
+			"text": " Was ist das große Ganze Bild? Angenommen, wir haben das Thema Marketing,",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.852456,
+					"t_dtw": -1
+				},
+				{
+					"text": " Was",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,180"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 180
+					},
+					"id": 3027,
+					"p": 0.943766,
+					"t_dtw": 28
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:00,180",
+						"to": "00:00:00,360"
+					},
+					"offsets": {
+						"from": 180,
+						"to": 360
+					},
+					"id": 1418,
+					"p": 0.799232,
+					"t_dtw": 38
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:00,360",
+						"to": "00:00:00,540"
+					},
+					"offsets": {
+						"from": 360,
+						"to": 540
+					},
+					"id": 1482,
+					"p": 0.993682,
+					"t_dtw": 46
+				},
+				{
+					"text": " große",
+					"timestamps": {
+						"from": "00:00:00,540",
+						"to": "00:00:00,840"
+					},
+					"offsets": {
+						"from": 540,
+						"to": 840
+					},
+					"id": 19691,
+					"p": 0.957739,
+					"t_dtw": 68
+				},
+				{
+					"text": " Ganze",
+					"timestamps": {
+						"from": "00:00:00,840",
+						"to": "00:00:01,140"
+					},
+					"offsets": {
+						"from": 840,
+						"to": 1140
+					},
+					"id": 35206,
+					"p": 0.43235,
+					"t_dtw": 92
+				},
+				{
+					"text": " Bild",
+					"timestamps": {
+						"from": "00:00:01,140",
+						"to": "00:00:01,310"
+					},
+					"offsets": {
+						"from": 1140,
+						"to": 1310
+					},
+					"id": 15746,
+					"p": 0.560913,
+					"t_dtw": 128
+				},
+				{
+					"text": "?",
+					"timestamps": {
+						"from": "00:00:01,310",
+						"to": "00:00:01,470"
+					},
+					"offsets": {
+						"from": 1310,
+						"to": 1470
+					},
+					"id": 30,
+					"p": 0.750804,
+					"t_dtw": 174
+				},
+				{
+					"text": " Ang",
+					"timestamps": {
+						"from": "00:00:01,750",
+						"to": "00:00:01,750"
+					},
+					"offsets": {
+						"from": 1750,
+						"to": 1750
+					},
+					"id": 4521,
+					"p": 0.428755,
+					"t_dtw": 190
+				},
+				{
+					"text": "en",
+					"timestamps": {
+						"from": "00:00:01,760",
+						"to": "00:00:01,850"
+					},
+					"offsets": {
+						"from": 1760,
+						"to": 1850
+					},
+					"id": 268,
+					"p": 0.99729,
+					"t_dtw": 202
+				},
+				{
+					"text": "ommen",
+					"timestamps": {
+						"from": "00:00:01,850",
+						"to": "00:00:02,100"
+					},
+					"offsets": {
+						"from": 1850,
+						"to": 2100
+					},
+					"id": 5132,
+					"p": 0.993527,
+					"t_dtw": 208
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:02,100",
+						"to": "00:00:02,200"
+					},
+					"offsets": {
+						"from": 2100,
+						"to": 2200
+					},
+					"id": 11,
+					"p": 0.585704,
+					"t_dtw": 218
+				},
+				{
+					"text": " wir",
+					"timestamps": {
+						"from": "00:00:02,200",
+						"to": "00:00:02,350"
+					},
+					"offsets": {
+						"from": 2200,
+						"to": 2350
+					},
+					"id": 1987,
+					"p": 0.984811,
+					"t_dtw": 220
+				},
+				{
+					"text": " haben",
+					"timestamps": {
+						"from": "00:00:02,350",
+						"to": "00:00:02,590"
+					},
+					"offsets": {
+						"from": 2350,
+						"to": 2590
+					},
+					"id": 3084,
+					"p": 0.998205,
+					"t_dtw": 230
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:02,600",
+						"to": "00:00:02,750"
+					},
+					"offsets": {
+						"from": 2600,
+						"to": 2750
+					},
+					"id": 1482,
+					"p": 0.994404,
+					"t_dtw": 244
+				},
+				{
+					"text": " Thema",
+					"timestamps": {
+						"from": "00:00:02,750",
+						"to": "00:00:02,990"
+					},
+					"offsets": {
+						"from": 2750,
+						"to": 2990
+					},
+					"id": 16306,
+					"p": 0.994804,
+					"t_dtw": 264
+				},
+				{
+					"text": " Marketing",
+					"timestamps": {
+						"from": "00:00:02,990",
+						"to": "00:00:03,380"
+					},
+					"offsets": {
+						"from": 2990,
+						"to": 3380
+					},
+					"id": 27402,
+					"p": 0.96254,
+					"t_dtw": 306
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:03,440",
+						"to": "00:00:03,510"
+					},
+					"offsets": {
+						"from": 3440,
+						"to": 3510
+					},
+					"id": 11,
+					"p": 0.58375,
+					"t_dtw": 338
+				},
+				{
+					"text": "[_TT_180]",
+					"timestamps": {
+						"from": "00:00:03,590",
+						"to": "00:00:03,590"
+					},
+					"offsets": {
+						"from": 3590,
+						"to": 3590
+					},
+					"id": 50545,
+					"p": 0.944753,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

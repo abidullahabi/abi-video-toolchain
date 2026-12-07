@@ -1,0 +1,283 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,840"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2840
+			},
+			"text": " Einfach nur bestehen möchtest, guten Noten schreiben willst.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.99693,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ein",
+					"timestamps": {
+						"from": "00:00:00,130",
+						"to": "00:00:00,150"
+					},
+					"offsets": {
+						"from": 130,
+						"to": 150
+					},
+					"id": 6391,
+					"p": 0.709478,
+					"t_dtw": 22
+				},
+				{
+					"text": "fach",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,350"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 350
+					},
+					"id": 6749,
+					"p": 0.708143,
+					"t_dtw": 30
+				},
+				{
+					"text": " nur",
+					"timestamps": {
+						"from": "00:00:00,350",
+						"to": "00:00:00,500"
+					},
+					"offsets": {
+						"from": 350,
+						"to": 500
+					},
+					"id": 4343,
+					"p": 0.511494,
+					"t_dtw": 42
+				},
+				{
+					"text": " beste",
+					"timestamps": {
+						"from": "00:00:00,500",
+						"to": "00:00:00,670"
+					},
+					"offsets": {
+						"from": 500,
+						"to": 670
+					},
+					"id": 22245,
+					"p": 0.643115,
+					"t_dtw": 74
+				},
+				{
+					"text": "hen",
+					"timestamps": {
+						"from": "00:00:00,750",
+						"to": "00:00:00,900"
+					},
+					"offsets": {
+						"from": 750,
+						"to": 900
+					},
+					"id": 2932,
+					"p": 0.9969,
+					"t_dtw": 88
+				},
+				{
+					"text": " mö",
+					"timestamps": {
+						"from": "00:00:00,900",
+						"to": "00:00:01,000"
+					},
+					"offsets": {
+						"from": 900,
+						"to": 1000
+					},
+					"id": 7667,
+					"p": 0.395809,
+					"t_dtw": 100
+				},
+				{
+					"text": "cht",
+					"timestamps": {
+						"from": "00:00:01,000",
+						"to": "00:00:01,150"
+					},
+					"offsets": {
+						"from": 1000,
+						"to": 1150
+					},
+					"id": 4701,
+					"p": 0.99455,
+					"t_dtw": 108
+				},
+				{
+					"text": "est",
+					"timestamps": {
+						"from": "00:00:01,150",
+						"to": "00:00:01,300"
+					},
+					"offsets": {
+						"from": 1150,
+						"to": 1300
+					},
+					"id": 377,
+					"p": 0.739828,
+					"t_dtw": 122
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,300",
+						"to": "00:00:01,420"
+					},
+					"offsets": {
+						"from": 1300,
+						"to": 1420
+					},
+					"id": 11,
+					"p": 0.769385,
+					"t_dtw": 134
+				},
+				{
+					"text": " guten",
+					"timestamps": {
+						"from": "00:00:01,570",
+						"to": "00:00:01,710"
+					},
+					"offsets": {
+						"from": 1570,
+						"to": 1710
+					},
+					"id": 31277,
+					"p": 0.744924,
+					"t_dtw": 180
+				},
+				{
+					"text": " Not",
+					"timestamps": {
+						"from": "00:00:01,710",
+						"to": "00:00:01,870"
+					},
+					"offsets": {
+						"from": 1710,
+						"to": 1870
+					},
+					"id": 1726,
+					"p": 0.964819,
+					"t_dtw": 198
+				},
+				{
+					"text": "en",
+					"timestamps": {
+						"from": "00:00:01,870",
+						"to": "00:00:01,970"
+					},
+					"offsets": {
+						"from": 1870,
+						"to": 1970
+					},
+					"id": 268,
+					"p": 0.880846,
+					"t_dtw": 208
+				},
+				{
+					"text": " schreiben",
+					"timestamps": {
+						"from": "00:00:01,970",
+						"to": "00:00:02,450"
+					},
+					"offsets": {
+						"from": 1970,
+						"to": 2450
+					},
+					"id": 48546,
+					"p": 0.90607,
+					"t_dtw": 226
+				},
+				{
+					"text": " willst",
+					"timestamps": {
+						"from": "00:00:02,450",
+						"to": "00:00:02,660"
+					},
+					"offsets": {
+						"from": 2450,
+						"to": 2660
+					},
+					"id": 48355,
+					"p": 0.905975,
+					"t_dtw": 250
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,660",
+						"to": "00:00:02,840"
+					},
+					"offsets": {
+						"from": 2660,
+						"to": 2840
+					},
+					"id": 13,
+					"p": 0.847369,
+					"t_dtw": 274
+				},
+				{
+					"text": "[_TT_142]",
+					"timestamps": {
+						"from": "00:00:02,840",
+						"to": "00:00:02,840"
+					},
+					"offsets": {
+						"from": 2840,
+						"to": 2840
+					},
+					"id": 50506,
+					"p": 0.0763016,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

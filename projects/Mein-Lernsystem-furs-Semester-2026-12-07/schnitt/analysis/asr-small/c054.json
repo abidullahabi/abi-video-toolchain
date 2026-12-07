@@ -1,0 +1,311 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,760"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2760
+			},
+			"text": " Äh, zu finden, die du nicht kannst, die du nicht verstehst.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.995735,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ä",
+					"timestamps": {
+						"from": "00:00:00,020",
+						"to": "00:00:00,020"
+					},
+					"offsets": {
+						"from": 20,
+						"to": 20
+					},
+					"id": 13700,
+					"p": 0.484265,
+					"t_dtw": 22
+				},
+				{
+					"text": "h",
+					"timestamps": {
+						"from": "00:00:00,100",
+						"to": "00:00:00,100"
+					},
+					"offsets": {
+						"from": 100,
+						"to": 100
+					},
+					"id": 71,
+					"p": 0.969061,
+					"t_dtw": 38
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,200"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 200
+					},
+					"id": 11,
+					"p": 0.937884,
+					"t_dtw": 48
+				},
+				{
+					"text": " zu",
+					"timestamps": {
+						"from": "00:00:00,200",
+						"to": "00:00:00,300"
+					},
+					"offsets": {
+						"from": 200,
+						"to": 300
+					},
+					"id": 2164,
+					"p": 0.968551,
+					"t_dtw": 60
+				},
+				{
+					"text": " finden",
+					"timestamps": {
+						"from": "00:00:00,300",
+						"to": "00:00:00,600"
+					},
+					"offsets": {
+						"from": 300,
+						"to": 600
+					},
+					"id": 20734,
+					"p": 0.995148,
+					"t_dtw": 84
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,630"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 630
+					},
+					"id": 11,
+					"p": 0.917169,
+					"t_dtw": 96
+				},
+				{
+					"text": " die",
+					"timestamps": {
+						"from": "00:00:00,720",
+						"to": "00:00:00,850"
+					},
+					"offsets": {
+						"from": 720,
+						"to": 850
+					},
+					"id": 978,
+					"p": 0.988276,
+					"t_dtw": 102
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:00,850",
+						"to": "00:00:00,940"
+					},
+					"offsets": {
+						"from": 850,
+						"to": 940
+					},
+					"id": 1581,
+					"p": 0.99113,
+					"t_dtw": 110
+				},
+				{
+					"text": " nicht",
+					"timestamps": {
+						"from": "00:00:00,960",
+						"to": "00:00:01,200"
+					},
+					"offsets": {
+						"from": 960,
+						"to": 1200
+					},
+					"id": 1979,
+					"p": 0.967879,
+					"t_dtw": 128
+				},
+				{
+					"text": " kannst",
+					"timestamps": {
+						"from": "00:00:01,200",
+						"to": "00:00:01,500"
+					},
+					"offsets": {
+						"from": 1200,
+						"to": 1500
+					},
+					"id": 20853,
+					"p": 0.964871,
+					"t_dtw": 160
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,500",
+						"to": "00:00:01,630"
+					},
+					"offsets": {
+						"from": 1500,
+						"to": 1630
+					},
+					"id": 11,
+					"p": 0.972133,
+					"t_dtw": 178
+				},
+				{
+					"text": " die",
+					"timestamps": {
+						"from": "00:00:01,640",
+						"to": "00:00:01,790"
+					},
+					"offsets": {
+						"from": 1640,
+						"to": 1790
+					},
+					"id": 978,
+					"p": 0.95515,
+					"t_dtw": 182
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:01,790",
+						"to": "00:00:01,890"
+					},
+					"offsets": {
+						"from": 1790,
+						"to": 1890
+					},
+					"id": 1581,
+					"p": 0.998207,
+					"t_dtw": 190
+				},
+				{
+					"text": " nicht",
+					"timestamps": {
+						"from": "00:00:01,890",
+						"to": "00:00:02,140"
+					},
+					"offsets": {
+						"from": 1890,
+						"to": 2140
+					},
+					"id": 1979,
+					"p": 0.990214,
+					"t_dtw": 204
+				},
+				{
+					"text": " verste",
+					"timestamps": {
+						"from": "00:00:02,140",
+						"to": "00:00:02,440"
+					},
+					"offsets": {
+						"from": 2140,
+						"to": 2440
+					},
+					"id": 22442,
+					"p": 0.994309,
+					"t_dtw": 232
+				},
+				{
+					"text": "hst",
+					"timestamps": {
+						"from": "00:00:02,440",
+						"to": "00:00:02,540"
+					},
+					"offsets": {
+						"from": 2440,
+						"to": 2540
+					},
+					"id": 38857,
+					"p": 0.993504,
+					"t_dtw": 254
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,540",
+						"to": "00:00:02,670"
+					},
+					"offsets": {
+						"from": 2540,
+						"to": 2670
+					},
+					"id": 13,
+					"p": 0.962023,
+					"t_dtw": 272
+				},
+				{
+					"text": "[_TT_138]",
+					"timestamps": {
+						"from": "00:00:02,760",
+						"to": "00:00:02,760"
+					},
+					"offsets": {
+						"from": 2760,
+						"to": 2760
+					},
+					"id": 50502,
+					"p": 0.0845246,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

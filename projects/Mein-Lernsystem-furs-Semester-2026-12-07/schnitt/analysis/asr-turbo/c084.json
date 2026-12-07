@@ -1,0 +1,199 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,250"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2250
+			},
+			"text": " Ziel war es für mich immer so 80%.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.902653,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ziel",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,270"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 270
+					},
+					"id": 25391,
+					"p": 0.978283,
+					"t_dtw": 24
+				},
+				{
+					"text": " war",
+					"timestamps": {
+						"from": "00:00:00,270",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 270,
+						"to": 440
+					},
+					"id": 1516,
+					"p": 0.979131,
+					"t_dtw": 38
+				},
+				{
+					"text": " es",
+					"timestamps": {
+						"from": "00:00:00,550",
+						"to": "00:00:00,600"
+					},
+					"offsets": {
+						"from": 550,
+						"to": 600
+					},
+					"id": 785,
+					"p": 0.582932,
+					"t_dtw": 46
+				},
+				{
+					"text": " für",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,790"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 790
+					},
+					"id": 2959,
+					"p": 0.974905,
+					"t_dtw": 60
+				},
+				{
+					"text": " mich",
+					"timestamps": {
+						"from": "00:00:00,800",
+						"to": "00:00:01,070"
+					},
+					"offsets": {
+						"from": 800,
+						"to": 1070
+					},
+					"id": 6031,
+					"p": 0.997573,
+					"t_dtw": 78
+				},
+				{
+					"text": " immer",
+					"timestamps": {
+						"from": "00:00:01,070",
+						"to": "00:00:01,410"
+					},
+					"offsets": {
+						"from": 1070,
+						"to": 1410
+					},
+					"id": 5578,
+					"p": 0.894632,
+					"t_dtw": 98
+				},
+				{
+					"text": " so",
+					"timestamps": {
+						"from": "00:00:01,410",
+						"to": "00:00:01,540"
+					},
+					"offsets": {
+						"from": 1410,
+						"to": 1540
+					},
+					"id": 370,
+					"p": 0.969546,
+					"t_dtw": 114
+				},
+				{
+					"text": " 80",
+					"timestamps": {
+						"from": "00:00:01,580",
+						"to": "00:00:01,940"
+					},
+					"offsets": {
+						"from": 1580,
+						"to": 1940
+					},
+					"id": 4688,
+					"p": 0.928988,
+					"t_dtw": 138
+				},
+				{
+					"text": "%.",
+					"timestamps": {
+						"from": "00:00:01,940",
+						"to": "00:00:02,070"
+					},
+					"offsets": {
+						"from": 1940,
+						"to": 2070
+					},
+					"id": 6856,
+					"p": 0.174379,
+					"t_dtw": 174
+				},
+				{
+					"text": "[_TT_113]",
+					"timestamps": {
+						"from": "00:00:02,250",
+						"to": "00:00:02,250"
+					},
+					"offsets": {
+						"from": 2250,
+						"to": 2250
+					},
+					"id": 50478,
+					"p": 0.892622,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

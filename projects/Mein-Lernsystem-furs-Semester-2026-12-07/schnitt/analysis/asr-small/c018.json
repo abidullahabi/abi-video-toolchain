@@ -1,0 +1,227 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,280"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3280
+			},
+			"text": " Und in Marketing geht das an rum, äh,",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.989179,
+					"t_dtw": -1
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:00,090",
+						"to": "00:00:00,230"
+					},
+					"offsets": {
+						"from": 90,
+						"to": 230
+					},
+					"id": 2719,
+					"p": 0.968923,
+					"t_dtw": 26
+				},
+				{
+					"text": " in",
+					"timestamps": {
+						"from": "00:00:00,230",
+						"to": "00:00:00,370"
+					},
+					"offsets": {
+						"from": 230,
+						"to": 370
+					},
+					"id": 294,
+					"p": 0.607569,
+					"t_dtw": 38
+				},
+				{
+					"text": " Marketing",
+					"timestamps": {
+						"from": "00:00:00,380",
+						"to": "00:00:01,060"
+					},
+					"offsets": {
+						"from": 380,
+						"to": 1060
+					},
+					"id": 27402,
+					"p": 0.956352,
+					"t_dtw": 64
+				},
+				{
+					"text": " geht",
+					"timestamps": {
+						"from": "00:00:01,060",
+						"to": "00:00:01,370"
+					},
+					"offsets": {
+						"from": 1060,
+						"to": 1370
+					},
+					"id": 7095,
+					"p": 0.994456,
+					"t_dtw": 94
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:01,370",
+						"to": "00:00:01,600"
+					},
+					"offsets": {
+						"from": 1370,
+						"to": 1600
+					},
+					"id": 1482,
+					"p": 0.906786,
+					"t_dtw": 108
+				},
+				{
+					"text": " an",
+					"timestamps": {
+						"from": "00:00:01,600",
+						"to": "00:00:01,720"
+					},
+					"offsets": {
+						"from": 1600,
+						"to": 1720
+					},
+					"id": 364,
+					"p": 0.526119,
+					"t_dtw": 124
+				},
+				{
+					"text": " rum",
+					"timestamps": {
+						"from": "00:00:01,720",
+						"to": "00:00:01,810"
+					},
+					"offsets": {
+						"from": 1720,
+						"to": 1810
+					},
+					"id": 8347,
+					"p": 0.184098,
+					"t_dtw": 148
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,970",
+						"to": "00:00:02,420"
+					},
+					"offsets": {
+						"from": 1970,
+						"to": 2420
+					},
+					"id": 11,
+					"p": 0.610437,
+					"t_dtw": 216
+				},
+				{
+					"text": " ä",
+					"timestamps": {
+						"from": "00:00:02,530",
+						"to": "00:00:02,630"
+					},
+					"offsets": {
+						"from": 2530,
+						"to": 2630
+					},
+					"id": 3078,
+					"p": 0.955016,
+					"t_dtw": 280
+				},
+				{
+					"text": "h",
+					"timestamps": {
+						"from": "00:00:02,630",
+						"to": "00:00:02,840"
+					},
+					"offsets": {
+						"from": 2630,
+						"to": 2840
+					},
+					"id": 71,
+					"p": 0.923923,
+					"t_dtw": 302
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:02,840",
+						"to": "00:00:03,070"
+					},
+					"offsets": {
+						"from": 2840,
+						"to": 3070
+					},
+					"id": 11,
+					"p": 0.681855,
+					"t_dtw": 326
+				},
+				{
+					"text": "[_TT_164]",
+					"timestamps": {
+						"from": "00:00:03,280",
+						"to": "00:00:03,280"
+					},
+					"offsets": {
+						"from": 3280,
+						"to": 3280
+					},
+					"id": 50528,
+					"p": 0.05318,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

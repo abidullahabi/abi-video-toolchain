@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,720"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2720
+			},
+			"text": " Und weiß Wörter. Ja?",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.99389,
+					"t_dtw": -1
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,370"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 370
+					},
+					"id": 2719,
+					"p": 0.907473,
+					"t_dtw": 48
+				},
+				{
+					"text": " weiß",
+					"timestamps": {
+						"from": "00:00:00,370",
+						"to": "00:00:00,550"
+					},
+					"offsets": {
+						"from": 370,
+						"to": 550
+					},
+					"id": 13385,
+					"p": 0.610628,
+					"t_dtw": 104
+				},
+				{
+					"text": " W",
+					"timestamps": {
+						"from": "00:00:00,900",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 900,
+						"to": 990
+					},
+					"id": 343,
+					"p": 0.0644157,
+					"t_dtw": 122
+				},
+				{
+					"text": "ör",
+					"timestamps": {
+						"from": "00:00:00,990",
+						"to": "00:00:01,230"
+					},
+					"offsets": {
+						"from": 990,
+						"to": 1230
+					},
+					"id": 2311,
+					"p": 0.891068,
+					"t_dtw": 130
+				},
+				{
+					"text": "ter",
+					"timestamps": {
+						"from": "00:00:01,230",
+						"to": "00:00:01,430"
+					},
+					"offsets": {
+						"from": 1230,
+						"to": 1430
+					},
+					"id": 391,
+					"p": 0.982197,
+					"t_dtw": 140
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,430",
+						"to": "00:00:01,960"
+					},
+					"offsets": {
+						"from": 1430,
+						"to": 1960
+					},
+					"id": 13,
+					"p": 0.495565,
+					"t_dtw": 210
+				},
+				{
+					"text": " Ja",
+					"timestamps": {
+						"from": "00:00:02,260",
+						"to": "00:00:02,260"
+					},
+					"offsets": {
+						"from": 2260,
+						"to": 2260
+					},
+					"id": 3530,
+					"p": 0.665473,
+					"t_dtw": 242
+				},
+				{
+					"text": "?",
+					"timestamps": {
+						"from": "00:00:02,290",
+						"to": "00:00:02,640"
+					},
+					"offsets": {
+						"from": 2290,
+						"to": 2640
+					},
+					"id": 30,
+					"p": 0.711073,
+					"t_dtw": 270
+				},
+				{
+					"text": "[_TT_136]",
+					"timestamps": {
+						"from": "00:00:02,720",
+						"to": "00:00:02,720"
+					},
+					"offsets": {
+						"from": 2720,
+						"to": 2720
+					},
+					"id": 50500,
+					"p": 0.0805475,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

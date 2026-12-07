@@ -1,0 +1,339 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,320"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3320
+			},
+			"text": " Ja? Die ganze Module aufgebaut. Und deswegen baust du ja MindMap.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.995666,
+					"t_dtw": -1
+				},
+				{
+					"text": " Ja",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,400"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 400
+					},
+					"id": 3530,
+					"p": 0.896914,
+					"t_dtw": 16
+				},
+				{
+					"text": "?",
+					"timestamps": {
+						"from": "00:00:00,400",
+						"to": "00:00:01,000"
+					},
+					"offsets": {
+						"from": 400,
+						"to": 1000
+					},
+					"id": 30,
+					"p": 0.377723,
+					"t_dtw": 50
+				},
+				{
+					"text": " Die",
+					"timestamps": {
+						"from": "00:00:01,000",
+						"to": "00:00:01,130"
+					},
+					"offsets": {
+						"from": 1000,
+						"to": 1130
+					},
+					"id": 3229,
+					"p": 0.635839,
+					"t_dtw": 72
+				},
+				{
+					"text": " ganze",
+					"timestamps": {
+						"from": "00:00:01,130",
+						"to": "00:00:01,320"
+					},
+					"offsets": {
+						"from": 1130,
+						"to": 1320
+					},
+					"id": 18898,
+					"p": 0.562435,
+					"t_dtw": 84
+				},
+				{
+					"text": " Mod",
+					"timestamps": {
+						"from": "00:00:01,330",
+						"to": "00:00:01,440"
+					},
+					"offsets": {
+						"from": 1330,
+						"to": 1440
+					},
+					"id": 6583,
+					"p": 0.594299,
+					"t_dtw": 108
+				},
+				{
+					"text": "ule",
+					"timestamps": {
+						"from": "00:00:01,470",
+						"to": "00:00:01,600"
+					},
+					"offsets": {
+						"from": 1470,
+						"to": 1600
+					},
+					"id": 2271,
+					"p": 0.641555,
+					"t_dtw": 118
+				},
+				{
+					"text": " auf",
+					"timestamps": {
+						"from": "00:00:01,600",
+						"to": "00:00:01,710"
+					},
+					"offsets": {
+						"from": 1600,
+						"to": 1710
+					},
+					"id": 2501,
+					"p": 0.909237,
+					"t_dtw": 132
+				},
+				{
+					"text": "gebaut",
+					"timestamps": {
+						"from": "00:00:01,720",
+						"to": "00:00:02,000"
+					},
+					"offsets": {
+						"from": 1720,
+						"to": 2000
+					},
+					"id": 42858,
+					"p": 0.991849,
+					"t_dtw": 156
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,110",
+						"to": "00:00:02,110"
+					},
+					"offsets": {
+						"from": 2110,
+						"to": 2110
+					},
+					"id": 13,
+					"p": 0.794673,
+					"t_dtw": 216
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:02,140",
+						"to": "00:00:02,230"
+					},
+					"offsets": {
+						"from": 2140,
+						"to": 2230
+					},
+					"id": 2719,
+					"p": 0.493744,
+					"t_dtw": 218
+				},
+				{
+					"text": " deswegen",
+					"timestamps": {
+						"from": "00:00:02,230",
+						"to": "00:00:02,540"
+					},
+					"offsets": {
+						"from": 2230,
+						"to": 2540
+					},
+					"id": 26482,
+					"p": 0.833976,
+					"t_dtw": 234
+				},
+				{
+					"text": " ba",
+					"timestamps": {
+						"from": "00:00:02,540",
+						"to": "00:00:02,610"
+					},
+					"offsets": {
+						"from": 2540,
+						"to": 2610
+					},
+					"id": 4773,
+					"p": 0.377807,
+					"t_dtw": 254
+				},
+				{
+					"text": "ust",
+					"timestamps": {
+						"from": "00:00:02,610",
+						"to": "00:00:02,730"
+					},
+					"offsets": {
+						"from": 2610,
+						"to": 2730
+					},
+					"id": 381,
+					"p": 0.826298,
+					"t_dtw": 258
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:02,730",
+						"to": "00:00:02,810"
+					},
+					"offsets": {
+						"from": 2730,
+						"to": 2810
+					},
+					"id": 1581,
+					"p": 0.800344,
+					"t_dtw": 264
+				},
+				{
+					"text": " ja",
+					"timestamps": {
+						"from": "00:00:02,810",
+						"to": "00:00:02,890"
+					},
+					"offsets": {
+						"from": 2810,
+						"to": 2890
+					},
+					"id": 2784,
+					"p": 0.893976,
+					"t_dtw": 272
+				},
+				{
+					"text": " Mind",
+					"timestamps": {
+						"from": "00:00:02,890",
+						"to": "00:00:03,050"
+					},
+					"offsets": {
+						"from": 2890,
+						"to": 3050
+					},
+					"id": 13719,
+					"p": 0.322382,
+					"t_dtw": 292
+				},
+				{
+					"text": "M",
+					"timestamps": {
+						"from": "00:00:03,050",
+						"to": "00:00:03,080"
+					},
+					"offsets": {
+						"from": 3050,
+						"to": 3080
+					},
+					"id": 44,
+					"p": 0.38657,
+					"t_dtw": 310
+				},
+				{
+					"text": "ap",
+					"timestamps": {
+						"from": "00:00:03,080",
+						"to": "00:00:03,150"
+					},
+					"offsets": {
+						"from": 3080,
+						"to": 3150
+					},
+					"id": 569,
+					"p": 0.974704,
+					"t_dtw": 314
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,150",
+						"to": "00:00:03,260"
+					},
+					"offsets": {
+						"from": 3150,
+						"to": 3260
+					},
+					"id": 13,
+					"p": 0.886083,
+					"t_dtw": 330
+				},
+				{
+					"text": "[_TT_166]",
+					"timestamps": {
+						"from": "00:00:03,320",
+						"to": "00:00:03,320"
+					},
+					"offsets": {
+						"from": 3320,
+						"to": 3320
+					},
+					"id": 50530,
+					"p": 0.0865953,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

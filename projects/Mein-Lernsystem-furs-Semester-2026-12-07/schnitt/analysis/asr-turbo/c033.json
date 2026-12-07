@@ -1,0 +1,381 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4680
+			},
+			"text": " Wiederholen, das ist immer ganz wichtig. Bedeutet, ich habe angefangen, die ganzen Sachen",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.842396,
+					"t_dtw": -1
+				},
+				{
+					"text": " Wieder",
+					"timestamps": {
+						"from": "00:00:00,170",
+						"to": "00:00:00,290"
+					},
+					"offsets": {
+						"from": 170,
+						"to": 290
+					},
+					"id": 45742,
+					"p": 0.890831,
+					"t_dtw": 28
+				},
+				{
+					"text": "hol",
+					"timestamps": {
+						"from": "00:00:00,290",
+						"to": "00:00:00,430"
+					},
+					"offsets": {
+						"from": 290,
+						"to": 430
+					},
+					"id": 5449,
+					"p": 0.983986,
+					"t_dtw": 46
+				},
+				{
+					"text": "en",
+					"timestamps": {
+						"from": "00:00:00,430",
+						"to": "00:00:00,510"
+					},
+					"offsets": {
+						"from": 430,
+						"to": 510
+					},
+					"id": 268,
+					"p": 0.974399,
+					"t_dtw": 60
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,510",
+						"to": "00:00:00,600"
+					},
+					"offsets": {
+						"from": 510,
+						"to": 600
+					},
+					"id": 11,
+					"p": 0.570917,
+					"t_dtw": 86
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,690"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 690
+					},
+					"id": 1482,
+					"p": 0.975325,
+					"t_dtw": 96
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:00,870",
+						"to": "00:00:00,890"
+					},
+					"offsets": {
+						"from": 870,
+						"to": 890
+					},
+					"id": 1418,
+					"p": 0.992862,
+					"t_dtw": 108
+				},
+				{
+					"text": " immer",
+					"timestamps": {
+						"from": "00:00:00,890",
+						"to": "00:00:01,130"
+					},
+					"offsets": {
+						"from": 890,
+						"to": 1130
+					},
+					"id": 5578,
+					"p": 0.542416,
+					"t_dtw": 116
+				},
+				{
+					"text": " ganz",
+					"timestamps": {
+						"from": "00:00:01,130",
+						"to": "00:00:01,300"
+					},
+					"offsets": {
+						"from": 1130,
+						"to": 1300
+					},
+					"id": 6312,
+					"p": 0.990291,
+					"t_dtw": 132
+				},
+				{
+					"text": " wichtig",
+					"timestamps": {
+						"from": "00:00:01,300",
+						"to": "00:00:01,640"
+					},
+					"offsets": {
+						"from": 1300,
+						"to": 1640
+					},
+					"id": 13621,
+					"p": 0.997704,
+					"t_dtw": 166
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,650",
+						"to": "00:00:01,730"
+					},
+					"offsets": {
+						"from": 1650,
+						"to": 1730
+					},
+					"id": 13,
+					"p": 0.693645,
+					"t_dtw": 186
+				},
+				{
+					"text": " B",
+					"timestamps": {
+						"from": "00:00:01,890",
+						"to": "00:00:01,910"
+					},
+					"offsets": {
+						"from": 1890,
+						"to": 1910
+					},
+					"id": 363,
+					"p": 0.67035,
+					"t_dtw": 194
+				},
+				{
+					"text": "ede",
+					"timestamps": {
+						"from": "00:00:01,910",
+						"to": "00:00:02,130"
+					},
+					"offsets": {
+						"from": 1910,
+						"to": 2130
+					},
+					"id": 4858,
+					"p": 0.99934,
+					"t_dtw": 206
+				},
+				{
+					"text": "utet",
+					"timestamps": {
+						"from": "00:00:02,130",
+						"to": "00:00:02,350"
+					},
+					"offsets": {
+						"from": 2130,
+						"to": 2350
+					},
+					"id": 20364,
+					"p": 0.999106,
+					"t_dtw": 230
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:02,430",
+						"to": "00:00:02,590"
+					},
+					"offsets": {
+						"from": 2430,
+						"to": 2590
+					},
+					"id": 11,
+					"p": 0.87786,
+					"t_dtw": 246
+				},
+				{
+					"text": " ich",
+					"timestamps": {
+						"from": "00:00:02,620",
+						"to": "00:00:02,700"
+					},
+					"offsets": {
+						"from": 2620,
+						"to": 2700
+					},
+					"id": 1893,
+					"p": 0.94296,
+					"t_dtw": 286
+				},
+				{
+					"text": " habe",
+					"timestamps": {
+						"from": "00:00:02,790",
+						"to": "00:00:02,950"
+					},
+					"offsets": {
+						"from": 2790,
+						"to": 2950
+					},
+					"id": 6015,
+					"p": 0.972044,
+					"t_dtw": 298
+				},
+				{
+					"text": " angef",
+					"timestamps": {
+						"from": "00:00:02,950",
+						"to": "00:00:03,200"
+					},
+					"offsets": {
+						"from": 2950,
+						"to": 3200
+					},
+					"id": 43907,
+					"p": 0.990708,
+					"t_dtw": 328
+				},
+				{
+					"text": "angen",
+					"timestamps": {
+						"from": "00:00:03,200",
+						"to": "00:00:03,450"
+					},
+					"offsets": {
+						"from": 3200,
+						"to": 3450
+					},
+					"id": 10784,
+					"p": 0.999335,
+					"t_dtw": 346
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:03,450",
+						"to": "00:00:03,550"
+					},
+					"offsets": {
+						"from": 3450,
+						"to": 3550
+					},
+					"id": 11,
+					"p": 0.655103,
+					"t_dtw": 352
+				},
+				{
+					"text": " die",
+					"timestamps": {
+						"from": "00:00:03,570",
+						"to": "00:00:03,650"
+					},
+					"offsets": {
+						"from": 3570,
+						"to": 3650
+					},
+					"id": 978,
+					"p": 0.984801,
+					"t_dtw": 360
+				},
+				{
+					"text": " ganzen",
+					"timestamps": {
+						"from": "00:00:03,650",
+						"to": "00:00:03,800"
+					},
+					"offsets": {
+						"from": 3650,
+						"to": 3800
+					},
+					"id": 23966,
+					"p": 0.994097,
+					"t_dtw": 382
+				},
+				{
+					"text": " Sachen",
+					"timestamps": {
+						"from": "00:00:03,840",
+						"to": "00:00:04,470"
+					},
+					"offsets": {
+						"from": 3840,
+						"to": 4470
+					},
+					"id": 26074,
+					"p": 0.985705,
+					"t_dtw": 420
+				},
+				{
+					"text": "[_TT_234]",
+					"timestamps": {
+						"from": "00:00:04,680",
+						"to": "00:00:04,680"
+					},
+					"offsets": {
+						"from": 4680,
+						"to": 4680
+					},
+					"id": 50599,
+					"p": 0.458506,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

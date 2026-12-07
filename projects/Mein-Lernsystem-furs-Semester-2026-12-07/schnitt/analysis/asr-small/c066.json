@@ -1,0 +1,171 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,300"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1300
+			},
+			"text": " Und der hat das jetzt runter.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.995919,
+					"t_dtw": -1
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,150"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 150
+					},
+					"id": 2719,
+					"p": 0.975424,
+					"t_dtw": 22
+				},
+				{
+					"text": " der",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,300"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 300
+					},
+					"id": 1163,
+					"p": 0.88623,
+					"t_dtw": 32
+				},
+				{
+					"text": " hat",
+					"timestamps": {
+						"from": "00:00:00,300",
+						"to": "00:00:00,410"
+					},
+					"offsets": {
+						"from": 300,
+						"to": 410
+					},
+					"id": 2385,
+					"p": 0.890298,
+					"t_dtw": 44
+				},
+				{
+					"text": " das",
+					"timestamps": {
+						"from": "00:00:00,450",
+						"to": "00:00:00,600"
+					},
+					"offsets": {
+						"from": 450,
+						"to": 600
+					},
+					"id": 1482,
+					"p": 0.133136,
+					"t_dtw": 54
+				},
+				{
+					"text": " jetzt",
+					"timestamps": {
+						"from": "00:00:00,600",
+						"to": "00:00:00,840"
+					},
+					"offsets": {
+						"from": 600,
+						"to": 840
+					},
+					"id": 4354,
+					"p": 0.905867,
+					"t_dtw": 68
+				},
+				{
+					"text": " runter",
+					"timestamps": {
+						"from": "00:00:00,840",
+						"to": "00:00:01,070"
+					},
+					"offsets": {
+						"from": 840,
+						"to": 1070
+					},
+					"id": 33295,
+					"p": 0.969837,
+					"t_dtw": 90
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,070",
+						"to": "00:00:01,220"
+					},
+					"offsets": {
+						"from": 1070,
+						"to": 1220
+					},
+					"id": 13,
+					"p": 0.508963,
+					"t_dtw": 128
+				},
+				{
+					"text": "[_TT_65]",
+					"timestamps": {
+						"from": "00:00:01,300",
+						"to": "00:00:01,300"
+					},
+					"offsets": {
+						"from": 1300,
+						"to": 1300
+					},
+					"id": 50429,
+					"p": 0.05121,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

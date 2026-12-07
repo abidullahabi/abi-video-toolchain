@@ -1,0 +1,395 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,840"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5840
+			},
+			"text": " Bestimmte Marketingstrategien, bestimmte Marketingkanäle, Marketingtheorien und Definition.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.996103,
+					"t_dtw": -1
+				},
+				{
+					"text": " Best",
+					"timestamps": {
+						"from": "00:00:00,130",
+						"to": "00:00:00,230"
+					},
+					"offsets": {
+						"from": 130,
+						"to": 230
+					},
+					"id": 9752,
+					"p": 0.658306,
+					"t_dtw": 28
+				},
+				{
+					"text": "imm",
+					"timestamps": {
+						"from": "00:00:00,230",
+						"to": "00:00:00,400"
+					},
+					"offsets": {
+						"from": 230,
+						"to": 400
+					},
+					"id": 6753,
+					"p": 0.757173,
+					"t_dtw": 28
+				},
+				{
+					"text": "te",
+					"timestamps": {
+						"from": "00:00:00,400",
+						"to": "00:00:00,510"
+					},
+					"offsets": {
+						"from": 400,
+						"to": 510
+					},
+					"id": 975,
+					"p": 0.99275,
+					"t_dtw": 40
+				},
+				{
+					"text": " Marketing",
+					"timestamps": {
+						"from": "00:00:00,510",
+						"to": "00:00:01,030"
+					},
+					"offsets": {
+						"from": 510,
+						"to": 1030
+					},
+					"id": 27402,
+					"p": 0.982917,
+					"t_dtw": 66
+				},
+				{
+					"text": "str",
+					"timestamps": {
+						"from": "00:00:01,030",
+						"to": "00:00:01,200"
+					},
+					"offsets": {
+						"from": 1030,
+						"to": 1200
+					},
+					"id": 9733,
+					"p": 0.814466,
+					"t_dtw": 98
+				},
+				{
+					"text": "ateg",
+					"timestamps": {
+						"from": "00:00:01,200",
+						"to": "00:00:01,430"
+					},
+					"offsets": {
+						"from": 1200,
+						"to": 1430
+					},
+					"id": 2968,
+					"p": 0.998689,
+					"t_dtw": 116
+				},
+				{
+					"text": "ien",
+					"timestamps": {
+						"from": "00:00:01,430",
+						"to": "00:00:01,600"
+					},
+					"offsets": {
+						"from": 1430,
+						"to": 1600
+					},
+					"id": 1053,
+					"p": 0.995547,
+					"t_dtw": 138
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,600",
+						"to": "00:00:01,660"
+					},
+					"offsets": {
+						"from": 1600,
+						"to": 1660
+					},
+					"id": 11,
+					"p": 0.948878,
+					"t_dtw": 166
+				},
+				{
+					"text": " bestimm",
+					"timestamps": {
+						"from": "00:00:01,720",
+						"to": "00:00:02,110"
+					},
+					"offsets": {
+						"from": 1720,
+						"to": 2110
+					},
+					"id": 35180,
+					"p": 0.984159,
+					"t_dtw": 174
+				},
+				{
+					"text": "te",
+					"timestamps": {
+						"from": "00:00:02,110",
+						"to": "00:00:02,190"
+					},
+					"offsets": {
+						"from": 2110,
+						"to": 2190
+					},
+					"id": 975,
+					"p": 0.99899,
+					"t_dtw": 192
+				},
+				{
+					"text": " Marketing",
+					"timestamps": {
+						"from": "00:00:02,260",
+						"to": "00:00:02,740"
+					},
+					"offsets": {
+						"from": 2260,
+						"to": 2740
+					},
+					"id": 27402,
+					"p": 0.986265,
+					"t_dtw": 232
+				},
+				{
+					"text": "kan",
+					"timestamps": {
+						"from": "00:00:02,740",
+						"to": "00:00:02,910"
+					},
+					"offsets": {
+						"from": 2740,
+						"to": 2910
+					},
+					"id": 5225,
+					"p": 0.817224,
+					"t_dtw": 284
+				},
+				{
+					"text": "ä",
+					"timestamps": {
+						"from": "00:00:02,910",
+						"to": "00:00:02,960"
+					},
+					"offsets": {
+						"from": 2910,
+						"to": 2960
+					},
+					"id": 737,
+					"p": 0.995328,
+					"t_dtw": 294
+				},
+				{
+					"text": "le",
+					"timestamps": {
+						"from": "00:00:02,960",
+						"to": "00:00:03,070"
+					},
+					"offsets": {
+						"from": 2960,
+						"to": 3070
+					},
+					"id": 306,
+					"p": 0.972977,
+					"t_dtw": 308
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:03,070",
+						"to": "00:00:03,240"
+					},
+					"offsets": {
+						"from": 3070,
+						"to": 3240
+					},
+					"id": 11,
+					"p": 0.985646,
+					"t_dtw": 334
+				},
+				{
+					"text": " Marketing",
+					"timestamps": {
+						"from": "00:00:03,240",
+						"to": "00:00:03,990"
+					},
+					"offsets": {
+						"from": 3240,
+						"to": 3990
+					},
+					"id": 27402,
+					"p": 0.897159,
+					"t_dtw": 388
+				},
+				{
+					"text": "the",
+					"timestamps": {
+						"from": "00:00:04,030",
+						"to": "00:00:04,120"
+					},
+					"offsets": {
+						"from": 4030,
+						"to": 4120
+					},
+					"id": 3322,
+					"p": 0.465668,
+					"t_dtw": 448
+				},
+				{
+					"text": "or",
+					"timestamps": {
+						"from": "00:00:04,350",
+						"to": "00:00:04,470"
+					},
+					"offsets": {
+						"from": 4350,
+						"to": 4470
+					},
+					"id": 284,
+					"p": 0.99397,
+					"t_dtw": 462
+				},
+				{
+					"text": "ien",
+					"timestamps": {
+						"from": "00:00:04,470",
+						"to": "00:00:04,760"
+					},
+					"offsets": {
+						"from": 4470,
+						"to": 4760
+					},
+					"id": 1053,
+					"p": 0.999712,
+					"t_dtw": 482
+				},
+				{
+					"text": " und",
+					"timestamps": {
+						"from": "00:00:04,760",
+						"to": "00:00:04,980"
+					},
+					"offsets": {
+						"from": 4760,
+						"to": 4980
+					},
+					"id": 674,
+					"p": 0.96833,
+					"t_dtw": 496
+				},
+				{
+					"text": " Defin",
+					"timestamps": {
+						"from": "00:00:04,990",
+						"to": "00:00:05,400"
+					},
+					"offsets": {
+						"from": 4990,
+						"to": 5400
+					},
+					"id": 46245,
+					"p": 0.967238,
+					"t_dtw": 518
+				},
+				{
+					"text": "ition",
+					"timestamps": {
+						"from": "00:00:05,400",
+						"to": "00:00:05,720"
+					},
+					"offsets": {
+						"from": 5400,
+						"to": 5720
+					},
+					"id": 849,
+					"p": 0.993195,
+					"t_dtw": 548
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:05,840",
+						"to": "00:00:05,840"
+					},
+					"offsets": {
+						"from": 5840,
+						"to": 5840
+					},
+					"id": 13,
+					"p": 0.688603,
+					"t_dtw": 582
+				},
+				{
+					"text": "[_TT_292]",
+					"timestamps": {
+						"from": "00:00:05,840",
+						"to": "00:00:05,840"
+					},
+					"offsets": {
+						"from": 5840,
+						"to": 5840
+					},
+					"id": 50656,
+					"p": 0.0914578,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

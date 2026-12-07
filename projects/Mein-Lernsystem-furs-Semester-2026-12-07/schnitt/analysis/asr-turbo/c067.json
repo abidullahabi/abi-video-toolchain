@@ -1,0 +1,185 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,380"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1380
+			},
+			"text": " Als wäre er dein persönlicher Prof.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.749085,
+					"t_dtw": -1
+				},
+				{
+					"text": " Als",
+					"timestamps": {
+						"from": "00:00:00,120",
+						"to": "00:00:00,120"
+					},
+					"offsets": {
+						"from": 120,
+						"to": 120
+					},
+					"id": 12948,
+					"p": 0.925923,
+					"t_dtw": 28
+				},
+				{
+					"text": " wäre",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,290"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 290
+					},
+					"id": 14558,
+					"p": 0.985827,
+					"t_dtw": 48
+				},
+				{
+					"text": " er",
+					"timestamps": {
+						"from": "00:00:00,290",
+						"to": "00:00:00,370"
+					},
+					"offsets": {
+						"from": 290,
+						"to": 370
+					},
+					"id": 1189,
+					"p": 0.947654,
+					"t_dtw": 58
+				},
+				{
+					"text": " dein",
+					"timestamps": {
+						"from": "00:00:00,370",
+						"to": "00:00:00,540"
+					},
+					"offsets": {
+						"from": 370,
+						"to": 540
+					},
+					"id": 25641,
+					"p": 0.394301,
+					"t_dtw": 70
+				},
+				{
+					"text": " persön",
+					"timestamps": {
+						"from": "00:00:00,540",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 540,
+						"to": 780
+					},
+					"id": 31228,
+					"p": 0.982965,
+					"t_dtw": 92
+				},
+				{
+					"text": "licher",
+					"timestamps": {
+						"from": "00:00:00,780",
+						"to": "00:00:01,030"
+					},
+					"offsets": {
+						"from": 780,
+						"to": 1030
+					},
+					"id": 25215,
+					"p": 0.999741,
+					"t_dtw": 110
+				},
+				{
+					"text": " Prof",
+					"timestamps": {
+						"from": "00:00:01,030",
+						"to": "00:00:01,200"
+					},
+					"offsets": {
+						"from": 1030,
+						"to": 1200
+					},
+					"id": 6039,
+					"p": 0.860742,
+					"t_dtw": 136
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,200",
+						"to": "00:00:01,370"
+					},
+					"offsets": {
+						"from": 1200,
+						"to": 1370
+					},
+					"id": 13,
+					"p": 0.96479,
+					"t_dtw": 136
+				},
+				{
+					"text": "[_TT_69]",
+					"timestamps": {
+						"from": "00:00:01,380",
+						"to": "00:00:01,380"
+					},
+					"offsets": {
+						"from": 1380,
+						"to": 1380
+					},
+					"id": 50434,
+					"p": 0.300609,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

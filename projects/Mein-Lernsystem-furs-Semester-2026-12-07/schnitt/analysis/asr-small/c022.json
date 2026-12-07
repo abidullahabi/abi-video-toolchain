@@ -1,0 +1,339 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-small.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,400"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3400
+			},
+			"text": " Das ist der erste Schritt, du machst. Und ich würde sagen, den Schritt machst du.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.995516,
+					"t_dtw": -1
+				},
+				{
+					"text": " Das",
+					"timestamps": {
+						"from": "00:00:00,050",
+						"to": "00:00:00,050"
+					},
+					"offsets": {
+						"from": 50,
+						"to": 50
+					},
+					"id": 2846,
+					"p": 0.652762,
+					"t_dtw": 28
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,280"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 280
+					},
+					"id": 1418,
+					"p": 0.719785,
+					"t_dtw": 44
+				},
+				{
+					"text": " der",
+					"timestamps": {
+						"from": "00:00:00,280",
+						"to": "00:00:00,420"
+					},
+					"offsets": {
+						"from": 280,
+						"to": 420
+					},
+					"id": 1163,
+					"p": 0.790496,
+					"t_dtw": 44
+				},
+				{
+					"text": " erste",
+					"timestamps": {
+						"from": "00:00:00,420",
+						"to": "00:00:00,650"
+					},
+					"offsets": {
+						"from": 420,
+						"to": 650
+					},
+					"id": 20951,
+					"p": 0.950004,
+					"t_dtw": 62
+				},
+				{
+					"text": " Schritt",
+					"timestamps": {
+						"from": "00:00:00,650",
+						"to": "00:00:00,980"
+					},
+					"offsets": {
+						"from": 650,
+						"to": 980
+					},
+					"id": 33062,
+					"p": 0.989848,
+					"t_dtw": 90
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,980",
+						"to": "00:00:01,070"
+					},
+					"offsets": {
+						"from": 980,
+						"to": 1070
+					},
+					"id": 11,
+					"p": 0.373341,
+					"t_dtw": 104
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:01,070",
+						"to": "00:00:01,160"
+					},
+					"offsets": {
+						"from": 1070,
+						"to": 1160
+					},
+					"id": 1581,
+					"p": 0.634256,
+					"t_dtw": 104
+				},
+				{
+					"text": " machst",
+					"timestamps": {
+						"from": "00:00:01,160",
+						"to": "00:00:01,390"
+					},
+					"offsets": {
+						"from": 1160,
+						"to": 1390
+					},
+					"id": 43350,
+					"p": 0.985675,
+					"t_dtw": 126
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:01,530",
+						"to": "00:00:01,550"
+					},
+					"offsets": {
+						"from": 1530,
+						"to": 1550
+					},
+					"id": 13,
+					"p": 0.358825,
+					"t_dtw": 156
+				},
+				{
+					"text": " Und",
+					"timestamps": {
+						"from": "00:00:01,550",
+						"to": "00:00:01,620"
+					},
+					"offsets": {
+						"from": 1550,
+						"to": 1620
+					},
+					"id": 2719,
+					"p": 0.578904,
+					"t_dtw": 164
+				},
+				{
+					"text": " ich",
+					"timestamps": {
+						"from": "00:00:01,620",
+						"to": "00:00:01,690"
+					},
+					"offsets": {
+						"from": 1620,
+						"to": 1690
+					},
+					"id": 1893,
+					"p": 0.961584,
+					"t_dtw": 178
+				},
+				{
+					"text": " würde",
+					"timestamps": {
+						"from": "00:00:01,690",
+						"to": "00:00:01,810"
+					},
+					"offsets": {
+						"from": 1690,
+						"to": 1810
+					},
+					"id": 11942,
+					"p": 0.977771,
+					"t_dtw": 192
+				},
+				{
+					"text": " sagen",
+					"timestamps": {
+						"from": "00:00:01,810",
+						"to": "00:00:01,930"
+					},
+					"offsets": {
+						"from": 1810,
+						"to": 1930
+					},
+					"id": 8360,
+					"p": 0.996531,
+					"t_dtw": 222
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,930",
+						"to": "00:00:02,000"
+					},
+					"offsets": {
+						"from": 1930,
+						"to": 2000
+					},
+					"id": 11,
+					"p": 0.918602,
+					"t_dtw": 232
+				},
+				{
+					"text": " den",
+					"timestamps": {
+						"from": "00:00:02,000",
+						"to": "00:00:02,220"
+					},
+					"offsets": {
+						"from": 2000,
+						"to": 2220
+					},
+					"id": 1441,
+					"p": 0.740498,
+					"t_dtw": 242
+				},
+				{
+					"text": " Schritt",
+					"timestamps": {
+						"from": "00:00:02,220",
+						"to": "00:00:02,660"
+					},
+					"offsets": {
+						"from": 2220,
+						"to": 2660
+					},
+					"id": 33062,
+					"p": 0.973394,
+					"t_dtw": 264
+				},
+				{
+					"text": " machst",
+					"timestamps": {
+						"from": "00:00:02,730",
+						"to": "00:00:03,180"
+					},
+					"offsets": {
+						"from": 2730,
+						"to": 3180
+					},
+					"id": 43350,
+					"p": 0.982706,
+					"t_dtw": 290
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:03,180",
+						"to": "00:00:03,260"
+					},
+					"offsets": {
+						"from": 3180,
+						"to": 3260
+					},
+					"id": 1581,
+					"p": 0.960624,
+					"t_dtw": 312
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,350",
+						"to": "00:00:03,400"
+					},
+					"offsets": {
+						"from": 3350,
+						"to": 3400
+					},
+					"id": 13,
+					"p": 0.596234,
+					"t_dtw": 338
+				},
+				{
+					"text": "[_TT_170]",
+					"timestamps": {
+						"from": "00:00:03,400",
+						"to": "00:00:03,400"
+					},
+					"offsets": {
+						"from": 3400,
+						"to": 3400
+					},
+					"id": 50534,
+					"p": 0.0865028,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

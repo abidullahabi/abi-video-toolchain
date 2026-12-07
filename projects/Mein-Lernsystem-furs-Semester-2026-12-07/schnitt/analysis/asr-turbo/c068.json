@@ -1,0 +1,255 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/abi/Projekte/abi-video-toolchain/tools/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "de",
+		"translate": false
+	},
+	"result": {
+		"language": "de"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,630"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2630
+			},
+			"text": " Die Frage ist jetzt, welche AI nutzt dafür am besten?",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50365,
+					"p": 0.75489,
+					"t_dtw": -1
+				},
+				{
+					"text": " Die",
+					"timestamps": {
+						"from": "00:00:00,150",
+						"to": "00:00:00,160"
+					},
+					"offsets": {
+						"from": 150,
+						"to": 160
+					},
+					"id": 3229,
+					"p": 0.986538,
+					"t_dtw": 20
+				},
+				{
+					"text": " Frage",
+					"timestamps": {
+						"from": "00:00:00,160",
+						"to": "00:00:00,430"
+					},
+					"offsets": {
+						"from": 160,
+						"to": 430
+					},
+					"id": 13685,
+					"p": 0.995695,
+					"t_dtw": 42
+				},
+				{
+					"text": " ist",
+					"timestamps": {
+						"from": "00:00:00,430",
+						"to": "00:00:00,580"
+					},
+					"offsets": {
+						"from": 430,
+						"to": 580
+					},
+					"id": 1418,
+					"p": 0.993405,
+					"t_dtw": 62
+				},
+				{
+					"text": " jetzt",
+					"timestamps": {
+						"from": "00:00:00,580",
+						"to": "00:00:00,780"
+					},
+					"offsets": {
+						"from": 580,
+						"to": 780
+					},
+					"id": 4354,
+					"p": 0.988007,
+					"t_dtw": 80
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,890",
+						"to": "00:00:00,970"
+					},
+					"offsets": {
+						"from": 890,
+						"to": 970
+					},
+					"id": 11,
+					"p": 0.877172,
+					"t_dtw": 92
+				},
+				{
+					"text": " welche",
+					"timestamps": {
+						"from": "00:00:00,970",
+						"to": "00:00:01,300"
+					},
+					"offsets": {
+						"from": 970,
+						"to": 1300
+					},
+					"id": 24311,
+					"p": 0.900951,
+					"t_dtw": 110
+				},
+				{
+					"text": " AI",
+					"timestamps": {
+						"from": "00:00:01,300",
+						"to": "00:00:01,400"
+					},
+					"offsets": {
+						"from": 1300,
+						"to": 1400
+					},
+					"id": 7318,
+					"p": 0.985116,
+					"t_dtw": 134
+				},
+				{
+					"text": " nut",
+					"timestamps": {
+						"from": "00:00:01,410",
+						"to": "00:00:01,550"
+					},
+					"offsets": {
+						"from": 1410,
+						"to": 1550
+					},
+					"id": 5393,
+					"p": 0.627873,
+					"t_dtw": 150
+				},
+				{
+					"text": "zt",
+					"timestamps": {
+						"from": "00:00:01,570",
+						"to": "00:00:01,680"
+					},
+					"offsets": {
+						"from": 1570,
+						"to": 1680
+					},
+					"id": 2682,
+					"p": 0.858208,
+					"t_dtw": 158
+				},
+				{
+					"text": " dafür",
+					"timestamps": {
+						"from": "00:00:01,680",
+						"to": "00:00:01,950"
+					},
+					"offsets": {
+						"from": 1680,
+						"to": 1950
+					},
+					"id": 13747,
+					"p": 0.855071,
+					"t_dtw": 180
+				},
+				{
+					"text": " am",
+					"timestamps": {
+						"from": "00:00:01,950",
+						"to": "00:00:02,060"
+					},
+					"offsets": {
+						"from": 1950,
+						"to": 2060
+					},
+					"id": 669,
+					"p": 0.964136,
+					"t_dtw": 196
+				},
+				{
+					"text": " besten",
+					"timestamps": {
+						"from": "00:00:02,060",
+						"to": "00:00:02,380"
+					},
+					"offsets": {
+						"from": 2060,
+						"to": 2380
+					},
+					"id": 30930,
+					"p": 0.92912,
+					"t_dtw": 220
+				},
+				{
+					"text": "?",
+					"timestamps": {
+						"from": "00:00:02,380",
+						"to": "00:00:02,480"
+					},
+					"offsets": {
+						"from": 2380,
+						"to": 2480
+					},
+					"id": 30,
+					"p": 0.383872,
+					"t_dtw": 244
+				},
+				{
+					"text": "[_TT_132]",
+					"timestamps": {
+						"from": "00:00:02,630",
+						"to": "00:00:02,630"
+					},
+					"offsets": {
+						"from": 2630,
+						"to": 2630
+					},
+					"id": 50497,
+					"p": 0.965767,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}
