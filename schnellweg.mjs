@@ -102,7 +102,7 @@ export function animationen(plan) {
     const s = n.lines.find(l => l.strikeAt != null); if (s) add(n.id, 'Randnotiz (Durchstreichen)', s.text, s.strikeAt + 0.12, Math.min(n.end - 0.2, s.strikeAt + 0.32 + 0.1 * (n.lines.filter(l => l.strikeAt != null).length - 1)));
   }
   for (const b of plan.lebensbalken || []) b.segments.forEach((sg, i) => add(b.id, `Lebensbalken ${i + 1}`, sg.label, sg.at + 0.3, Math.min(b.end - 0.2, sg.at + 1.05)));
-  for (const l of plan.logos || []) add(l.id, 'Logo', path.basename(l.src), l.start + 0.1, l.start + 0.35);
+  for (const l of plan.logos || []) add(l.id, 'Logo', (l.files || [{ src: l.src }]).map(f => path.basename(f.src)).join(' · '), l.start + 0.1, l.start + 0.35);
   for (const b of plan.sprechblasen || []) add(b.id, 'Sprechblase', b.text, b.start + 1.95, b.start + 2.7);
   for (const t of plan.tagesplaene || []) { add(t.id, 'Tagesplan (Karte)', t.titel, t.start + 0.1, Math.min(t.end - 0.2, t.start + 0.4)); t.zeilen.forEach((r, j) => add(t.id, `Tagesplan Zeile ${j + 1}`, r.text, r.at + 0.03, Math.min(t.end - 0.2, r.at + 0.3))); }
   for (const b of plan.bilder || []) b.fotos.forEach((f, i) => add(b.id, `B-Roll ${i + 1} (fällt auf den Stapel)`, path.basename(f.src), f.at + 0.12, Math.min((b.fotos[i + 1]?.at ?? b.end) - 0.12, f.at + 0.5)));
