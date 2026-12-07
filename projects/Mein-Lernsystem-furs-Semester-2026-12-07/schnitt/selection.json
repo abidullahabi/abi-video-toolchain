@@ -4,13 +4,14 @@
   {
    "id": "hook-1",
    "a": 6.78,
-   "b": 8.12,
+   "b": 8.2,
    "text": "Ich zeige euch hier mein Lernsystem,",
-   "warum": "Umgestellt: erster Blick sitzt in der Kamera, „In diesem Video“ fällt weg (Da' Rules 7)."
+   "warum": "Umgestellt: erster Blick sitzt in der Kamera, „In diesem Video“ fällt weg (Da' Rules 7).",
+   "hardEnd": true
   },
   {
    "id": "hook-2",
-   "a": 3.4,
+   "a": 3.3333,
    "b": 5.95,
    "text": "wie ich so viele Einsen geschrieben habe in meinem Master.",
    "warum": "Hook mit Ergebnis. Hart nach „mal“.",
@@ -27,7 +28,7 @@
   {
    "id": "map-1",
    "a": 81.41,
-   "b": 87.9333,
+   "b": 87.9667,
    "text": "Der erste Schritt, den du eigentlich machst beim Lernen ist, du beginnst immer mit einem Überblick. Ich hab mir 'ne Mindmap gezeichnet,",
    "warum": "Ende hart vor „aber“ (Tal -41 dB).",
    "hardEnd": true
@@ -70,37 +71,6 @@
    "warum": ""
   },
   {
-   "id": "bib-1",
-   "a": 133.44,
-   "b": 137.5,
-   "text": "In my opinion kannst du dir deine Vorlesung auch sparen, wenn du wirklich diszipliniert",
-   "warum": ""
-  },
-  {
-   "id": "bib-2",
-   "a": 138.5333,
-   "b": 142.05,
-   "text": "wenn gerade Vorlesung wäre, einfach in die Bib gehst, so wie ich das immer gemacht habe.",
-   "warum": "Anfang hart nach „äh“.",
-   "hardStart": true
-  },
-  {
-   "id": "bib-3",
-   "a": 143.5,
-   "b": 150.34,
-   "text": "Habe mich zwei Stunden hingesetzt und habe den Stoff mir selber beigebracht, weil, to be honest, die Profs, die lesen das auch immer nur vor.",
-   "warum": "Anfang hart, sonst klingt der Rest von reingesetzt mit.",
-   "hardStart": true
-  },
-  {
-   "id": "bib-4",
-   "a": 152.9,
-   "b": 153.6667,
-   "text": "Und es hat funktioniert.",
-   "warum": "Der Rest des Satzes trägt jetzt die Noten am Anfang.",
-   "hardEnd": true
-  },
-  {
    "id": "kap-1",
    "a": 403.5,
    "b": 406.9,
@@ -109,10 +79,11 @@
   },
   {
    "id": "kap-2",
-   "a": 407.75,
+   "a": 407.7,
    "b": 412.1,
    "text": "Fängst das an zu lernen, die Inhalte rauszuschreiben und die zu erklären.",
-   "warum": ""
+   "warum": "",
+   "hardStart": true
   },
   {
    "id": "folie",
@@ -159,17 +130,16 @@
   {
    "id": "pruef-2",
    "a": 224.38,
-   "b": 228.8667,
+   "b": 228.8,
    "text": "40 bis 60 Tage vorher solltest du anfangen, okay, jetzt langsam Prüfungsmodus.",
    "warum": ""
   },
   {
    "id": "ziel",
    "a": 468.32,
-   "b": 474.2667,
-   "text": "Ziel war es für mich immer so 80 % zu können, wenn ich so mindestens einen Monat vor der Klausur bin.",
-   "warum": "Gehört zum Klausurmodus. Reihenfolge nach Abis Durchsicht vom 07.12.2026.",
-   "hardEnd": true
+   "b": 477.75,
+   "text": "Ziel war es für mich immer so 80 % zu können, wenn ich so mindestens einen Monat vor der Klausur bin, damit ich weiß, okay, ich habe jetzt alles so gut wie möglich drauf.",
+   "warum": "Ganzer Satz: „bin“ und „damit“ hängen ohne Pegeltal zusammen, die Kürzung klang abgehackt (Abi, Fassung 3)."
   },
   {
    "id": "pruef-4",
@@ -215,16 +185,16 @@
    "hardEnd": true
   },
   {
-   "id": "ai-4",
-   "a": 358.9,
-   "b": 366.85,
-   "text": "AI, erkläre mir das, ich checke das nicht, als wär ich 5, ich will das bitte verstehen. Und der rattert das runter, als wäre er dein persönlicher Prof.",
-   "warum": ""
+   "id": "ai-prof",
+   "a": 365.45,
+   "b": 366.87,
+   "text": "als wäre er dein persönlicher Prof.",
+   "warum": "Abi 2:05 (Fassung 3): „AI, erkläre mir das … als wär ich 5“ raus, direkt zum persönlichen Prof."
   },
   {
    "id": "ai-5",
    "a": 368.1,
-   "b": 373.8666,
+   "b": 373.8667,
    "text": "Die Frage ist jetzt, welche AI nutzt du dafür am besten? Ich bin immer go-to Claude für die Probeklausuren",
    "warum": "Ende hart vor „erstellen“.",
    "hardEnd": true
@@ -247,10 +217,11 @@
   },
   {
    "id": "drei-1a",
-   "a": 38.37,
-   "b": 39.7666,
-   "text": "Grundsätzlich gilt beim Lernen,",
-   "warum": "Grundregeln ans Ende (Abi 0:04).",
+   "a": 39.9667,
+   "b": 41.0667,
+   "text": "Wenn du gute Noten schreiben willst,",
+   "warum": "Sauberer Satzanfang statt „Grundsätzlich gilt beim Lernen“ (Grundregeln ans Ende, Abi Fassung 1; abgehackt, Abi Fassung 3).",
+   "hardStart": true,
    "hardEnd": true
   },
   {
@@ -306,9 +277,40 @@
    "hardEnd": true
   },
   {
+   "id": "bib-1",
+   "a": 133.44,
+   "b": 137.5,
+   "text": "In my opinion kannst du dir deine Vorlesung auch sparen, wenn du wirklich diszipliniert",
+   "warum": ""
+  },
+  {
+   "id": "bib-2",
+   "a": 138.5,
+   "b": 142.05,
+   "text": "wenn gerade Vorlesung wäre, einfach in die Bib gehst, so wie ich das immer gemacht habe.",
+   "warum": "Anfang hart nach „äh“.",
+   "hardStart": true
+  },
+  {
+   "id": "bib-3",
+   "a": 143.5,
+   "b": 150.34,
+   "text": "Habe mich zwei Stunden hingesetzt und habe den Stoff mir selber beigebracht, weil, to be honest, die Profs, die lesen das auch immer nur vor.",
+   "warum": "Anfang hart, sonst klingt der Rest von reingesetzt mit.",
+   "hardStart": true
+  },
+  {
+   "id": "bib-4",
+   "a": 152.9,
+   "b": 153.6667,
+   "text": "Und es hat funktioniert.",
+   "warum": "Der Rest des Satzes trägt jetzt die Noten am Anfang.",
+   "hardEnd": true
+  },
+  {
    "id": "ende-1",
    "a": 481.86,
-   "b": 493.0,
+   "b": 492.95,
    "text": "Und vielleicht so letzter Tipp am Ende ist, such dir Leute, mit denen du lernst, … wenn du einfach nur bestehen möchtest,",
    "warum": ""
   },
@@ -548,5 +550,9 @@
    530.5,
    530.8333
   ]
+ ],
+ "nahtBlende": [
+  0.012,
+  0.03
  ]
 }
