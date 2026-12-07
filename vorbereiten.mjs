@@ -52,7 +52,44 @@ export const KAMERABILD = { crf: 10, preset: 'fast', gop: 30, audio: '320k' };
 // Kein Entrauschen: Abdullahs Aufnahmen haben in Pausen −70 bis −83 dB. Ohne "ton" bleibt der Ton unverändert.
 export const TON = {
   klar: { kette: 'highpass=f=80:poles=2,equalizer=f=250:t=q:w=1.0:g=-2.5,equalizer=f=3800:t=q:w=1.0:g=3,highshelf=f=9000:t=q:w=0.7:g=3,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-28dB:ratio=3:attack=6:release=120:knee=6', lufs: -14, grenze: 0.75 },
+  // "studio" (Abdullahs Auftrag 07.12.2026, Mein Lernsystem: „so hallt es zu stark“): Stimme aus der Raumtonspur des iPhones, Apples
+  // Audio-Mix „Studio“ (raumton.swift), danach Klang wie die bisherigen Videos (Langzeitspektrum gegen Live-Clips und Vlogs abgeglichen)
+  // und sanftere Kompression, damit der Rest des Raums nicht wieder hochgezogen wird. Stärke je Projekt: workflow.json "tonStaerke" (0–1).
+  studio: { raumton: { stil: 'studio', staerke: 0.6 }, kette: 'highpass=f=75:poles=2,equalizer=f=170:t=q:w=1.0:g=-3,equalizer=f=700:t=q:w=1.0:g=2,equalizer=f=6300:t=q:w=1.0:g=-2.5,highshelf=f=9500:t=q:w=0.7:g=2,deesser=i=0.4:m=0.5:f=0.5:s=o,acompressor=threshold=-26dB:ratio=2.2:attack=8:release=140:knee=6', lufs: -14, grenze: 0.75 },
 };
+
+// raumton.swift einmal übersetzen (wie check-face-placement.swift).
+export function raumtonProgramm() {
+  const src = path.join(ROOT, 'raumton.swift'), exe = path.join(CACHE, 'bin', `raumton-${hash(fs.readFileSync(src)).slice(0, 12)}`);
+  if (fs.existsSync(exe)) return exe;
+  fs.mkdirSync(path.dirname(exe), { recursive: true });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'raumton-'));
+  fs.copyFileSync(src, path.join(dir, 'main.swift'));   // await auf oberster Ebene geht nur in main.swift
+  const r = spawnSync('swiftc', ['-O', '-module-cache-path', path.join(CACHE, 'swift-module-cache'), path.join(dir, 'main.swift'), '-o', exe + '.tmp'], { encoding: 'utf8' });
+  fs.rmSync(dir, { recursive: true, force: true });
+  if (r.status) throw Error('swiftc (raumton) fehlgeschlagen:\n' + (r.stderr || '').slice(-2000));
+  fs.renameSync(exe + '.tmp', exe);
+  return exe;
+}
+// Versatz der zweiten Reihe gegen die erste (Kreuzkorrelation, nur 0 bis max Werte). Rückgabe { werte, guete }.
+export function versatzWerte(ref, y, max) {
+  let best = -Infinity, werte = 0; const n = Math.min(ref.length, y.length - max);
+  let er = 0, ey = 0; for (let i = 0; i < n; i++) { er += ref[i] * ref[i]; ey += y[i] * y[i]; }
+  for (let k = 0; k <= max; k++) { let s = 0; for (let i = 0; i < n; i++) s += ref[i] * y[i + k]; if (s > best) { best = s; werte = k; } }
+  return { werte, guete: best / Math.sqrt(er * ey || 1) };
+}
+function raumtonBauen(project, meta, { stil, staerke }) {
+  const roh = path.join(project, 'raumton.roh.wav'), aus = path.join(project, 'raumton.wav');
+  const r = spawnSync(raumtonProgramm(), [meta.source, roh, stil, String(staerke)], { encoding: 'utf8' });
+  if (r.status) throw Error('Ton „studio“: ' + (r.stderr || r.stdout || '').slice(-800));
+  // Verarbeitungsversatz messen: 20 s aus der Mitte, 8 kHz, gegen die Stereospur derselben Aufnahme.
+  const ab = Math.max(0, (meta.sourceDuration ?? 60) / 2 - 10), lies = (f, map) => { const p = spawnSync(FF, ['-v', 'error', '-nostdin', '-ss', ab.toFixed(3), '-t', '20', '-i', f, ...map, '-ac', '1', '-ar', '8000', '-f', 'f32le', '-'], { maxBuffer: 1 << 26 }); return new Float32Array(p.stdout.buffer, p.stdout.byteOffset, Math.floor(p.stdout.length / 4)); };
+  const { werte, guete } = versatzWerte(lies(meta.source, ['-map', '0:a:0']), lies(roh, []), 1200);   // höchstens 150 ms
+  if (!(guete > 0.25)) throw Error(`Ton „studio“: Versatz zur Stereospur nicht messbar (Güte ${guete.toFixed(2)}).`);
+  ff(['-v', 'error', '-y', '-ss', (werte / 8000).toFixed(6), '-i', roh, '-c:a', 'pcm_s24le', aus], project);
+  fs.rmSync(roh, { force: true });
+  return { stil, staerke, versatzMs: +(werte / 8).toFixed(2), guete: +guete.toFixed(3) };
+}
 
 // ---------- anlegen ----------
 export async function anlegen(roh, opts = {}) {
@@ -148,10 +185,15 @@ export async function vorbereiten(project, opts = {}) {
   const ton = meta.ton ? TON[meta.ton] : null;
   if (meta.ton && !ton) throw Error(`Unbekannte Tonverbesserung: ${meta.ton} (bekannt: ${Object.keys(TON).join(', ')})`);
   // Ebenso: ohne "ton" gleicher Cache-Schlüssel wie bisher. tonV 2: Lautheit aus der letzten ebur128-Zusammenfassung (12.10.2026).
-  const mitTon = ton ? { ton: meta.ton, TON: ton, tonV: 2 } : {};
+  const raumton = ton?.raumton ? { ...ton.raumton, ...(meta.tonStaerke != null ? { staerke: Number(meta.tonStaerke) } : {}) } : null;
+  const mitTon = ton ? { ton: meta.ton, TON: ton, tonV: 2, ...(raumton ? { raumton } : {}) } : {};
+  if (raumton) {
+    if (!(raumton.staerke >= 0 && raumton.staerke <= 1)) throw Error(`workflow.json: tonStaerke ${meta.tonStaerke} außerhalb 0–1`);
+    await schritt(project, 'vorbereiten: raumton', { eingaben: [meta.source], werte: { ...raumton, swift: hash(fs.readFileSync(path.join(ROOT, 'raumton.swift'))), v: 1 }, ausgaben: ['raumton.wav'] }, () => raumtonBauen(project, meta, raumton), { erzwingen });
+  }
 
   // 1. Kamerabild: in einem Durchgang aus dem Rohvideo (Schnitt, HDR→SDR, Hochkant, 30 fps, Farbkorrektur, Tonverbesserung).
-  const kb = await schritt(project, 'vorbereiten: kamerabild', { eingaben: [meta.source, ...(keep ? ['schnitt.json'] : [])], werte: { grade: meta.farbkorrektur, KAMERABILD, v: 3, ...mitTempo, ...mitTon, ...(keep && umgestellt(keep) ? { umgestellt: 1 } : {}), ...(halten.length ? { halten } : {}), ...(ersatz.length ? { ersatz } : {}), ...(schaerfen.length ? { schaerfen } : {}), ...(ausschnitte.length ? { ausschnitte } : {}), ...(spiegeln.length ? { spiegeln } : {}) }, ausgaben: ['media.mp4'] }, () => {
+  const kb = await schritt(project, 'vorbereiten: kamerabild', { eingaben: [meta.source, ...(keep ? ['schnitt.json'] : []), ...(raumton ? ['raumton.wav'] : [])], werte: { grade: meta.farbkorrektur, KAMERABILD, v: 3, ...mitTempo, ...mitTon, ...(keep && umgestellt(keep) ? { umgestellt: 1 } : {}), ...(halten.length ? { halten } : {}), ...(ersatz.length ? { ersatz } : {}), ...(schaerfen.length ? { schaerfen } : {}), ...(ausschnitte.length ? { ausschnitte } : {}), ...(spiegeln.length ? { spiegeln } : {}) }, ausgaben: ['media.mp4'] }, () => {
     const v = [], a = []; let eingaenge = 1;
     const hdr = meta.sourceVideo?.hdr ? 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,' : '';
     // Hochkant 1080 × 1920 nur, wenn die Aufnahme es nicht schon ist (spart einen Filterdurchgang je Bild).
@@ -185,30 +227,33 @@ export async function vorbereiten(project, opts = {}) {
           const flip = spiegeln.some(([x, y]) => s >= x - 0.05 && e <= y + 0.05) ? ',hflip' : '';
           v.push(`[${lauf[i]}:v:0]trim=start=${s}:end=${e},setpts=PTS-STARTPTS${zu}${flip}${sf}[v${i}]`);
         }
-        a.push(`[${lauf[i]}:a:0]atrim=start=${s}:end=${e},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.005,afade=t=out:st=${(e - s - 0.005).toFixed(6)}:d=0.005[a${i}]`);
+        a.push(`[${(raumton ? eingaenge : 0) + lauf[i]}:a:0]atrim=start=${s}:end=${e},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.005,afade=t=out:st=${(e - s - 0.005).toFixed(6)}:d=0.005[a${i}]`);
       });
       if (ton) tonGraph = k => [...a, `${keep.map((_, i) => `[a${i}]`).join('')}concat=n=${keep.length}:v=0:a=1[ac]`, `[ac]${aTempo}${k}[aout]`].join(';\n');
       filter = [...v, ...a, `${keep.map((_, i) => `[v${i}][a${i}]`).join('')}concat=n=${keep.length}:v=1:a=1[vc][ac]`, `[vc]${vTempo}${bild}[vout]`, `[ac]${aTempo}<TON>aresample=48000[aout]`].join(';\n');
     } else {
-      if (ton) tonGraph = k => `[0:a:0]${aTempo}${k}[aout]`;
-      filter = `[0:v:0]${vTempo}${bild}[vout];[0:a:0]${aTempo}<TON>aresample=48000[aout]`;
+      const ta = raumton ? 1 : 0;
+      if (ton) tonGraph = k => `[${ta}:a:0]${aTempo}${k}[aout]`;
+      filter = `[0:v:0]${vTempo}${bild}[vout];[${ta}:a:0]${aTempo}<TON>aresample=48000[aout]`;
     }
+    // Eingänge: je aufsteigender Folge die Aufnahme, danach (Ton „studio“) ebenso oft die Raumtonspur.
+    const quellen = () => [meta.source, ...(raumton ? [path.join(project, 'raumton.wav')] : [])].flatMap(f => Array.from({ length: eingaenge }, () => ['-i', f]).flat());
     // Tonverbesserung: erst die Kette allein messen (integrierte Lautheit), dann Pegel und Begrenzer in den eigentlichen Durchgang.
     let tonText = '';
     if (ton) {
       fs.writeFileSync(path.join(project, 'logs/ton-mess-filter.txt'), tonGraph(`${ton.kette},ebur128=framelog=quiet`));
-      const r = spawnSync(FF, ['-hide_banner', '-nostdin', ...Array.from({ length: eingaenge }, () => ['-i', meta.source]).flat(), '-filter_complex_script', path.join(project, 'logs/ton-mess-filter.txt'), '-map', '[aout]', '-f', 'null', '-'], { cwd: project, encoding: 'utf8', maxBuffer: 1 << 26 });
+      const r = spawnSync(FF, ['-hide_banner', '-nostdin', ...quellen(), '-filter_complex_script', path.join(project, 'logs/ton-mess-filter.txt'), '-map', '[aout]', '-f', 'null', '-'], { cwd: project, encoding: 'utf8', maxBuffer: 1 << 26 });
       // ffmpeg baut den Graphen zweimal; die erste Zusammenfassung stammt vom verworfenen ersten Aufbau (−70 LUFS, Stille). Die letzte gilt.
       const I = Number([...(r.stderr || '').matchAll(/Integrated loudness:\s*\n\s*I:\s*(-?[\d.]+) LUFS/g)].at(-1)?.[1]);
       if (r.status || !Number.isFinite(I)) throw Error('Tonverbesserung: Lautheit nicht messbar:\n' + (r.stderr || '').slice(-1500));
       const gain = +(ton.lufs - I).toFixed(2);
       tonText = `${ton.kette},volume=${gain}dB,alimiter=limit=${ton.grenze}:attack=3:release=60:level=disabled,`;
-      fs.writeFileSync(path.join(project, 'logs/ton.json'), JSON.stringify({ ton: meta.ton, kette: ton.kette, gemessenLufs: I, zielLufs: ton.lufs, verstaerkungDb: gain, grenze: ton.grenze }, null, 2) + '\n');
+      fs.writeFileSync(path.join(project, 'logs/ton.json'), JSON.stringify({ ton: meta.ton, ...(raumton ? { raumton } : {}), kette: ton.kette, gemessenLufs: I, zielLufs: ton.lufs, verstaerkungDb: gain, grenze: ton.grenze }, null, 2) + '\n');
     }
     filter = filter.replace('<TON>', tonText);
     fs.writeFileSync(path.join(project, 'logs/kamerabild-filter.txt'), filter);
     const tmp = path.join(project, 'media.unfertig.mp4');
-    ff(['-y', '-filter_complex_threads', String(os.cpus().length), ...Array.from({ length: eingaenge }, () => ['-i', meta.source]).flat(), '-filter_complex_script', path.join(project, 'logs/kamerabild-filter.txt'), '-map', '[vout]', '-map', '[aout]',
+    ff(['-y', '-filter_complex_threads', String(os.cpus().length), ...quellen(), '-filter_complex_script', path.join(project, 'logs/kamerabild-filter.txt'), '-map', '[vout]', '-map', '[aout]',
       '-c:v', 'libx264', '-preset', KAMERABILD.preset, '-crf', String(KAMERABILD.crf), '-g', String(KAMERABILD.gop), '-profile:v', 'high', '-pix_fmt', 'yuv420p',
       '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv',
       '-c:a', 'aac', '-b:a', KAMERABILD.audio, '-ar', '48000', '-map_metadata', '-1', '-movflags', '+faststart', tmp], project, path.join(project, 'logs/kamerabild.log'));

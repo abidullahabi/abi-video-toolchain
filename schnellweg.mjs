@@ -76,6 +76,7 @@ export function momente(plan) {
   for (const l of plan.logos || []) add(l.start + 0.35, 'Logo', (l.files || [{ src: l.src }]).map(f => path.basename(f.src)).join(' · '));
   for (const b of plan.sprechblasen || []) add(b.start + 2.7, 'Sprechblase', b.text);
   for (const t of plan.tagesplaene || []) add(Math.min(t.end - 0.25, t.zeilen.at(-1).at + 0.35), 'Tagesplan (Test 17)', t.zeilen.map(r => `${r.zeit} ${r.text}`.trim()).join(' | '));
+  for (const b of plan.broll || []) for (const t of b.momente || [b.start + 0.7 * (b.end - b.start)]) add(t, 'Animation (Test 17)', b.id);
   for (const b of plan.bilder || []) b.fotos.forEach((f, i) => add(Math.min((b.fotos[i + 1]?.at ?? b.end) - 0.12, f.at + 0.6), 'B-Roll (Test 17)', `${path.basename(f.src)}${f.ort ? ' · ' + f.ort : ''}`));
   add(plan.outro.start + 2, 'Outro', `Folgen nicht vergessen · ${plan.outro.followers.toLocaleString('de-DE')}`);
   return m.sort((a, b) => a.t - b.t);

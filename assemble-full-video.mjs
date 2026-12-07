@@ -185,10 +185,12 @@ export function assembleDesign22(project,meta,opts={}) {
   const faceWidth=t=>{const f=faces.reduce((b,x)=>Math.abs(x.time-t)<Math.abs(b.time-t)?x:b);return Math.max(0,...(f.faces||[]).map(q=>q.width));};
   const followers=read('follower-source.json').wert;
   const plan=layoutDesign22(input,{measure,heads,errors,warnings,notes,duration,followers});
+  // Vollbild-Animationen: Szenen und Stil liegen im Projekt und wandern als Text in den Plan (Abschnitts-Cache sieht jede Änderung).
+  if(plan.broll){for(const [k,f] of [['brollJs','broll/broll.js'],['brollCss','broll/broll.css']]){if(!fs.existsSync(path.join(project,f)))errors.push(`Animationen im Plan, aber ${f} fehlt`);else plan[k]=fs.readFileSync(path.join(project,f),'utf8');}if(/<\/script/i.test(plan.brollJs||''))errors.push('broll/broll.js enthält </script>');}
   plan.title=meta.title;plan.kopfQuelle=profil?`Personenmaske an ${proben.length} Proben (review/kopf-profil.json), sonst Schätzung aus review/source-faces.json`:'Schätzung aus review/source-faces.json';
   plan.captions=groupCaptions22(timed,measure,duration);
   const cutFile=path.join(project,'review/cut-points.json'),cuts=fs.existsSync(cutFile)?read('review/cut-points.json').cuts.map(c=>c.time):[];
-  plan.zooms=input.zooms??planZooms22({resets:[...cuts,...plan.kapitel.map(k=>k.start),...plan.h1.map(h=>h.start),plan.outro.start],blocked:[...plan.schlagworte.map(s=>[s.start-.3,s.end+.3]),...plan.grafiken.map(g=>[g.start,g.end]),[plan.outro.start,duration],...(input.zoomSperren||[])],faceWidth,closeFrom:input.nahaufnahmeAbBreite??420,duration});
+  plan.zooms=input.zooms??planZooms22({resets:[...cuts,...plan.kapitel.map(k=>k.start),...plan.h1.map(h=>h.start),plan.outro.start],blocked:[...plan.schlagworte.map(s=>[s.start-.3,s.end+.3]),...plan.grafiken.map(g=>[g.start,g.end]),...(plan.broll||[]).map(b=>[b.start,b.end]),[plan.outro.start,duration],...(input.zoomSperren||[])],faceWidth,closeFrom:input.nahaufnahmeAbBreite??420,duration});
   plan.hinweise={warnings,notes};
   if(errors.length)throw Error('DESIGN.md 2.2:\n- '+errors.join('\n- '));
   // Soundeffekte (DESIGN.md 17, nur auf Testauftrag, seit 12.10.2026): in ton-mix.wav mischen; Komposition und Upload-Export

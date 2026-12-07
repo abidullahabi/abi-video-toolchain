@@ -261,6 +261,17 @@ export function layoutDesign22(input, ctx) {
   for (const t of tagmarken) { if (t.end > input.outroStart + 1e-6) errors.push(`Tag-Marke ${t.id} läuft ins Outro (Karte steht an derselben Stelle)`); if (t.end - t.start < 0.5) errors.push(`Tag-Marke ${t.id} zu kurz`); }
   // 17 (Test, Abi 05.11.2026, Vlog München): Hitmarker wie im Spiel (weißes X, das Geräusch steht unter sounds). Plan: treffer[] = { id, at, x, y }, x und y sind die Mitte in 1080 × 1920.
   const treffer = (input.treffer || []).map(t => ({ id: t.id, at: t.at, x: t.x, y: t.y }));
+  // 17 (Test, Abi 07.12.2026, „mehr mit Motion Graphics arbeiten“): Vollbild-Animationen. Plan: broll[] = { id, start, end, daten? };
+  // die Szenen stehen im Projekt in broll/broll.js (window.BROLL_SZENEN[id] = (tl, bühne, eintrag, kurven) => …, absolute Zeiten,
+  // keine Callbacks) und broll/broll.css. Untertitel laufen darüber weiter.
+  const broll = (input.broll || []).map(b => ({ id: b.id, start: b.start, end: b.end, ...(b.daten ? { daten: b.daten } : {}), ...(b.momente ? { momente: b.momente } : {}) }));
+  broll.forEach((b, i) => {
+    if (!/^br-[a-z0-9-]+$/.test(b.id || '')) errors.push(`Animation ${b.id}: id muss mit „br-“ beginnen`);
+    if (!(b.end - b.start >= 1)) errors.push(`Animation ${b.id}: kürzer als 1 s`);
+    if (b.start < 0.5) errors.push(`Animation ${b.id}: das erste Bild gehört dem Einstieg`);
+    if (b.end > input.outroStart + 1e-6) errors.push(`Animation ${b.id} läuft ins Outro`);
+    if (i && b.start < broll[i - 1].end - 1e-6) errors.push(`Animationen überlappen: ${broll[i - 1].id} / ${b.id}`);
+  });
   for (let i = 1; i < bilder.length; i++) if (bilder[i].start < bilder[i - 1].end - 1e-6) errors.push(`Bilder überlappen: ${bilder[i - 1].id} / ${bilder[i].id}`);
   for (const b of bilder) if (b.start < einstieg.end + 0.06) errors.push(`Bilder ${b.id} beginnen vor dem Ende des Einstiegs (${einstieg.end} s)`);
 
@@ -277,11 +288,11 @@ export function layoutDesign22(input, ctx) {
   // (in der abgenommenen Branding-Probe so umgesetzt). Grafik und B-Roll-Karte (17) ersetzen alle oberen Textebenen.
   // 14 Logo: H1 blendet 0,1 s vorher aus und 0,1 s danach wieder ein.
   const ausblenden = [], oben = [...kapitel, ...h1, ...h2, ...pillen, ...randnotizen, ...lebensbalken, ...akronyme];
-  for (const w of [...schlagworte, ...grafiken, ...bilder, ...tagesplaene]) for (const x of oben) if (x.start < w.end && x.end > w.start) ausblenden.push({ sel: '#' + x.id, from: Math.max(x.start, w.start), to: x.end > w.end + 0.25 ? w.end : null });
+  for (const w of [...schlagworte, ...grafiken, ...bilder, ...tagesplaene, ...broll]) for (const x of oben) if (x.start < w.end && x.end > w.start) ausblenden.push({ sel: '#' + x.id, from: Math.max(x.start, w.start), to: x.end > w.end + 0.25 ? w.end : null });
   const logoH1 = [];
   for (const l of logos.filter(l => !l.unter)) for (const x of [...h1, ...kapitel]) if (x.start < l.end && x.end > l.start) logoH1.push({ sel: '#' + x.id + ' > span', out: l.start - 0.1, in: l.end + 0.1 });
 
-  return { designVersion: '2.2', duration: ctx.duration, einstieg, kapitel, h1, h2, pillen, akronyme, schlagworte, grafiken, randnotizen, lebensbalken, logos, sprechblasen, ...(bilder.length ? { bilder } : {}), ...(tagesplaene.length ? { tagesplaene } : {}), ...(tagmarken.length ? { tagmarken } : {}), ...(treffer.length ? { treffer } : {}), ausblenden, logoH1, outro: { start: input.outroStart, end: ctx.duration, followers: ctx.followers } };
+  return { designVersion: '2.2', duration: ctx.duration, einstieg, kapitel, h1, h2, pillen, akronyme, schlagworte, grafiken, randnotizen, lebensbalken, logos, sprechblasen, ...(bilder.length ? { bilder } : {}), ...(broll.length ? { broll } : {}), ...(tagesplaene.length ? { tagesplaene } : {}), ...(tagmarken.length ? { tagmarken } : {}), ...(treffer.length ? { treffer } : {}), ausblenden, logoH1, outro: { start: input.outroStart, end: ctx.duration, followers: ctx.followers } };
 }
 
 // 17 (In Erprobung, Testauftrag Abdullah 19.10.2026, Vlog „Geschäftsreise Wiesbaden“): B-Roll-Fotokarten.
@@ -621,14 +632,14 @@ export function makeDesign22Composition(plan, opts = {}) {
 .msg{max-width:620px;padding:12px 20px 14px;border-radius:22px 22px 22px 6px;background:${C.blue};border:4px solid ${C.ink};box-shadow:6px 6px 0 ${C.ink};font-weight:800;font-size:36px;line-height:1.2;white-space:nowrap}
 .ind{display:flex;gap:9px;align-items:center;padding:16px 20px;border-radius:22px 22px 22px 6px;background:${C.white};border:4px solid ${C.ink};box-shadow:6px 6px 0 ${C.ink}}
 .ind i{width:12px;height:12px;border-radius:50%;background:${C.ink};display:block}.ind i:nth-child(2){opacity:.55}.ind i:nth-child(3){opacity:.3}
-`;
+${(plan.broll || []).length ? BROLL_CSS + (plan.brollCss || '') : ''}`;
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${esc(plan.title || 'Video')}</title><style>${css}</style><script src="vendor/gsap.min.js"></script></head><body>
 <main id="root" data-composition-id="root" data-width="${opts.vorschau ? 540 : 1080}" data-height="${opts.vorschau ? 960 : 1920}" data-fps="30" data-duration="${opts.abschnitt ? LEN : duration}"${opts.vorschau ? ' style="width:540px;height:960px"><div id="vorschau-buehne" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.5);transform-origin:0 0"' : ''}>
 <video id="footage" class="clip" src="media.mp4" data-start="0" data-duration="${opts.abschnitt ? LEN : duration}"${T0 ? ` data-media-start="${+T0.toFixed(4)}"` : ''} data-track-index="0" data-volume="0" muted playsinline></video>
 ${opts.abschnitt ? '' : `<audio id="voice" class="clip" src="${plan.tonQuelle || 'media.mp4'}" data-start="0" data-duration="${duration}" data-track-index="1" data-volume="1"></audio>`}
 ${html.join('\n')}
 <div id="top">${top.join('\n')}</div>
-${caps}
+${(plan.broll || []).map(b => `<div ${clip(b.id, b.start, b.end, 18, 'broll')}><div class="br-buehne"></div></div>`).join('\n')}${(plan.broll || []).length ? '\n' : ''}${caps}
 ${outroHtml}
 ${bubbles}
 ${opts.vorschau ? '</div>' : ''}</main><script>${timeline22(plan, opts.abschnitt)}</script></body></html>`;
@@ -674,6 +685,13 @@ for(const k of D.k){if(!k.buch)continue;const b=k.buch,cw='#'+k.id+'-cw',cv='#'+
  pop(cv,k.start,.9,.35);tl.to(cw,{x:0,y:0,scale:1,duration:.5,ease:OUT},b.grossBis);
  tl.to(cv,{rotation:-3,borderRadius:6,boxShadow:'0 0 0 4px ${C.ink},8px 8px 0 4px ${C.ink}',duration:.5,ease:OUT},b.grossBis);
  up('#'+k.id+'-title',b.titleAt);if(b.de)up('#'+k.id+'-de',b.deAt);if(b.autor){const au='#'+k.id+'-autor';tl.set(au,{opacity:0},0);tl.set(au,{opacity:1},b.autorAt);wipe(au,b.autorAt,.28,20);}out('#'+k.id,k.end);}
+`;
+// 17 (Test): Vollbild-Animationen. Bühne je Eintrag; die Szenen aus dem Projekt bauen sich selbst an die Zeitleiste.
+const BROLL_CSS = `[data-kind=broll]{left:0;top:0;width:1080px;height:1920px}.br-buehne{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+`;
+const brollTl = plan => `// 17 (Test): Vollbild-Animationen aus broll/broll.js.
+${plan.brollJs || ''}
+for(const b of ${JSON.stringify(plan.broll)}){show('#'+b.id,b.start,b.end);const szene=(window.BROLL_SZENEN||{})[b.id];if(!szene)throw Error('broll/broll.js: Szene fehlt: '+b.id);szene(tl,document.querySelector('#'+b.id+' .br-buehne'),b,{OUT,BACK});}
 `;
 function timeline22(plan, abschnitt) {
   const hatBuch = (plan.kapitel || []).some(k => k.buch);
@@ -724,7 +742,7 @@ for(const s of D.s){show('#'+s.id,s.start,s.end);pop('#'+s.id+' .sw-pop',s.start
 for(const h of D.hide){tl.set(h.sel+' > *',{visibility:'hidden'},h.from);if(h.to!=null)tl.set(h.sel+' > *',{visibility:'visible'},h.to);}
 // 15: Grafik. Karte Pop 90 → 100 % 0,35 s; Hauptlinie 1,0 s; Vergleichslinie blendet 0,30 s ein; Kreis danach 0,30 s.
 for(const g of D.g){if(!g.ohneHintergrund)show('#'+g.id+'-bg',g.start,g.end);show('#'+g.id,g.start,g.end);pop('#'+g.id,g.start,.9,.35);draw('#'+g.id+' .main-line',g.drawAt,1);tl.set('#'+g.id+' .cmp-line',{opacity:0},0);tl.to('#'+g.id+' .cmp-line',{opacity:1,duration:.3,ease:OUT},g.cmpAt);draw('#'+g.id+' .hl-circle',g.circleAt,.3);for(const x of g.labels){tl.set('#'+x.id,{opacity:0},0);tl.to('#'+x.id,{opacity:1,duration:.22,ease:OUT},x.at);}for(const z of g.spaet||[]){up('#'+z.id,z.at);draw('#'+z.id+' .late-line',z.at+.1,1);}}
-${(plan.bilder || []).length ? BILD_TL : ''}${(plan.tagesplaene || []).length ? PLAN_TL : ''}${(plan.tagmarken || []).length ? TAG_TL : ''}${(plan.treffer || []).length ? TREFFER_TL : ''}// 7: Untertitel hart; genau ein Wort blau; das letzte bleibt blau, bis die nächste Gruppe beginnt.
+${(plan.broll || []).length ? brollTl(plan) : ''}${(plan.bilder || []).length ? BILD_TL : ''}${(plan.tagesplaene || []).length ? PLAN_TL : ''}${(plan.tagmarken || []).length ? TAG_TL : ''}${(plan.treffer || []).length ? TREFFER_TL : ''}// 7: Untertitel hart; genau ein Wort blau; das letzte bleibt blau, bis die nächste Gruppe beginnt.
 D.c.forEach((c,i)=>{show('#cap-'+i,c.start,c.end);c.words.forEach((w,j)=>{const on=j?w.start:c.start,off=j<c.words.length-1?c.words[j+1].start:c.end;tl.set('#w-'+i+'-'+j,{color:'${C.blue}'},on);tl.set('#w-'+i+'-'+j,{color:'${C.white}'},off);});});
 // 15: Zoomfahrten, nur Videoebene, linear, harter Rücksprung.
 for(const z of D.z){tl.set('#footage',{scale:1},z.start);tl.to('#footage',{scale:z.scale,duration:z.end-z.start,ease:LIN},z.start);tl.set('#footage',{scale:1},z.end);}

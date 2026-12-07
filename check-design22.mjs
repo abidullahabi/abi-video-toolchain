@@ -92,7 +92,7 @@ export async function checkDesign22(project, { step = 1 } = {}) {
       const schaetzung = q => ({ x: q.x - 0.12 * q.width, y: q.y - 0.5 * q.height, w: 1.24 * q.width, h: 1.5 * q.height });
       const heads = t => { const p = near(profil, t); if (p && Math.abs(p.time - t) <= 0.26) return (p.faces || []).map(q => kopfBox(q, p.time)); const f = near(faces, t); return !f || Math.abs(f.time - t) > 0.26 ? [] : (f.faces || []).map(schaetzung); };
       // Grafik ohne Green Screen (hintergrund: false, ohne person; seit 12.10.2026) liegt über dem Kamerabild: Kopfprüfung läuft weiter.
-      const green = t => (plan.grafiken || []).some(g => t >= g.start && t < g.end && !(g.ohneHintergrund && !g.person));
+      const green = t => (plan.broll || []).some(b => t >= b.start && t < b.end) || (plan.grafiken || []).some(g => t >= g.start && t < g.end && !(g.ohneHintergrund && !g.person));
       const frames = Math.ceil(plan.duration * 30); let maxLayers = 0, capFrames = 0;
       for (let f = 0; f < frames; f += step) {
         const t = f / 30; tl.seek(t, false);
@@ -150,7 +150,7 @@ export async function checkDesign22(project, { step = 1 } = {}) {
       // 3/18: Farben. Pink nur Schlagwort und Durchstreichen, Emojis und offizielle Logos ausgenommen.
       const ok = new Set(['rgb(17, 17, 17)', WHITE, 'rgb(246, 241, 233)', BLUE, 'rgb(255, 138, 194)', 'rgb(248, 249, 251)', 'rgb(22, 24, 28)', 'rgb(122, 126, 134)', 'rgb(222, 225, 231)', 'rgba(0, 0, 0, 0)', 'none', 'rgb(0, 0, 0)']);
       for (const el of document.querySelectorAll('#root *')) {
-        if (['VIDEO', 'AUDIO', 'IMG', 'SCRIPT'].includes(el.tagName) || el.closest('.emoji,.oc-icon')) continue;
+        if (['VIDEO', 'AUDIO', 'IMG', 'SCRIPT'].includes(el.tagName) || el.closest('.emoji,.oc-icon,[data-kind=broll]')) continue;   // Vollbild-Animationen (17, Test) haben eigene Farben und Schrift
         const s = cs(el);
         for (const p of ['color', 'backgroundColor', 'fill', 'stroke', 'webkitTextStrokeColor', 'borderTopColor']) { const v = s[p]; if (!v || v.startsWith('url(') || ok.has(v)) continue; if (p === 'borderTopColor' && s.borderTopWidth === '0px') continue; err('farbe', { el: el.tagName + (el.id ? '#' + el.id : '') + '.' + (el.getAttribute('class') || ''), p, v }); }
         if (['fill', 'stroke', 'backgroundColor', 'color'].some(p => s[p] === 'rgb(255, 138, 194)') && !el.closest('.sw-lines,.note-strike')) err('pink_ausserhalb', { el: el.tagName + '#' + el.id });
@@ -158,7 +158,7 @@ export async function checkDesign22(project, { step = 1 } = {}) {
       // 3: Emojis ohne Kontur, so groß wie der umgebende Text.
       for (const e of document.querySelectorAll('.emoji')) { if (parseFloat(cs(e).webkitTextStrokeWidth) > 0) err('emoji_kontur'); if (Math.abs(parseFloat(cs(e).fontSize) - parseFloat(cs(e.parentElement).fontSize)) > 0.5) err('emoji_groesse'); }
       // 4: Gochi Hand nur für Zahlen im Inhalt und Akronym-Buchstaben.
-      for (const el of document.querySelectorAll('#root *')) if (cs(el).fontFamily.includes('Gochi') && !el.children.length && el.textContent.trim() && !el.classList.contains('ak-letter') && !/^[\d.,+−%\s-]+$/.test(el.textContent.trim()) && !(el.classList.contains('tp-zeit') && /^\d{1,2}(:\d{2})?( ?(h|min))?$/.test(el.textContent.trim()))) err('gochi_nicht_zahl', { text: el.textContent });   // 17 (Test Tagesplan): Uhrzeit/Dauer „06:00“, „2 h“
+      for (const el of document.querySelectorAll('#root *')) if (!el.closest('[data-kind=broll]') && cs(el).fontFamily.includes('Gochi') && !el.children.length && el.textContent.trim() && !el.classList.contains('ak-letter') && !/^[\d.,+−%\s-]+$/.test(el.textContent.trim()) && !(el.classList.contains('tp-zeit') && /^\d{1,2}(:\d{2})?( ?(h|min))?$/.test(el.textContent.trim()))) err('gochi_nicht_zahl', { text: el.textContent });   // 17 (Test Tagesplan): Uhrzeit/Dauer „06:00“, „2 h“
       // 14: Outro.
       const o = plan.outro; tl.seek(Math.min(o.start + 2, plan.duration - 0.05), false);
       const card = document.getElementById('outro-card'), cb = R(card);

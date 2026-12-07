@@ -42,6 +42,8 @@ export function planFuer(plan, a, b) {
   q.lebensbalken = (plan.lebensbalken || []).filter(x => ov(x.start, x.end));
   q.logos = (plan.logos || []).filter(l => ov(l.start, l.end));
   if (plan.bilder) q.bilder = plan.bilder.filter(b => ov(b.start, b.end));
+  // Szenen der Vollbild-Animationen nur in den Abschnitten, die sie berühren; sonst bleibt der Abschnitt bytegleich.
+  if (plan.broll) { q.broll = plan.broll.filter(b => ov(b.start, b.end)); if (!q.broll.length) { delete q.brollJs; delete q.brollCss; } }
   if (plan.tagesplaene) q.tagesplaene = plan.tagesplaene.filter(t => ov(t.start, t.end));
   if (plan.tagmarken) q.tagmarken = plan.tagmarken.filter(t => ov(t.start, t.end));
   if (plan.treffer) q.treffer = plan.treffer.filter(t => ov(t.at, t.at + 0.3));
