@@ -2,11 +2,11 @@
 
 - Rohvideo: 10_Videos/01_Rohvideos/IMG_3075.MOV (8:51). Notion: 4008cb917b3b80d9932ac28309ef52d3 (Status noch Idee).
 - Fassung 1 (2:56, Schnitt „super“) liegt in exports/upload.mp4 und in 02_Bearbeitete_Videos; nicht eingeplant.
-- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade die Tonprobe (Vorher, Ton A = Stärke 0,35, Ton B = Stärke 0,6).
+- Durchsichtseite: https://claude.ai/artifact/UceykszuTh6G5SMzAGjsjc (slug dfa12e4e-c6c1-4f79-8070-6daf6174c70f), zeigt gerade die neue Reihenfolge (Fassung 3, nur Schnitt mit Ton A, Version 1796655619-f4ca), wartet auf „Reihenfolge freigegeben“.
 
 ## Abis Auftrag vom 07.12. nach Fassung 1
 **Eine Sache nach der anderen, jede einzeln freigeben lassen. Keine Animation bauen, bevor die vorige Sache frei ist. Nicht jedes Mal das ganze Video neu rendern.**
-1. Ton: hallt zu stark. → workflow.json "ton": "studio" (Raumtonspur, Apple Audio-Mix), Stärke über "tonStaerke" (0,35 = Ton A, 0,6 = Ton B). Wartet auf Abis Wahl.
+1. Ton: hallt zu stark. → workflow.json "ton": "studio" (Raumtonspur, Apple Audio-Mix), Stärke über "tonStaerke" (0,35 = Ton A, 0,6 = Ton B). **Abi: Ton A, gesetzt.**
 2. Reihenfolge (schon im neuen Schnitt, schnitt/auswahl.py, 2:59 bei 1,1): Einstieg → Noten → 1. Überblick (ohne „so wie die Bilder hier“) → Bib → 2. Kapitel einzeln, Folie für Folie → 3. Wiederholen → 4. Klausurmodus (40–60 Tage, 80 %) → 5. Mit Klausuren üben → AI dafür nutzen (Liste) → drei Grundregeln → letzter Tipp → CTA, direkt auf den Daumen.
 3. Danach einzeln: Zeugnis bei „Hier sind meine Noten“, Animation zum Überblick, Chat mit echtem Prompt zum Abfotografieren (Klausuren), AI-Liste. Skill impeccable, kein AI-Slop. Notenkarte mit allen Noten ist ok.
 
