@@ -61,7 +61,7 @@ Die Regeln gelten, wenn der Befehl im Hauptordner `~/Projekte/abi-video-toolchai
 
 ## 1. Auftrag und Vorprüfung (≈ 1 min)
 
-1. Rohvideo in `DRIVE/01_Rohvideos`: `JJJJ-MM-TT - Titel.mp4` → Postingtag, 19:00 Europe/Berlin. `Datum offen - …` oder Kameraname → nachfragen, weiterarbeiten.
+1. Rohvideo in `DRIVE/10_Videos/01_Rohvideos`: `JJJJ-MM-TT - Titel.mp4` → Postingtag, 19:00 Europe/Berlin. `Datum offen - …` oder Kameraname → nachfragen, weiterarbeiten.
 2. `node workflow.mjs anlegen "<Rohvideo>" --title "<Titel>" [--farbkorrektur A] [--ton ohne|klar|studio] [--datum JJJJ-MM-TT]`. Hat die Aufnahme die Raumtonspur des iPhones, stellt der Befehl den Ton selbst auf `studio` (Abdullahs „Ton A“: weniger Hall, Stärke 0,35). Prüft Lesbarkeit und Kollision (andere Sitzung an derselben Aufnahme → bricht ab, Abdullah fragen), trägt `bearbeitung` ein und legt **ein** Projekt `projects/<Titel>-<Datum>` an. Gibt es für diese Aufnahme schon ein Projekt (Design 2.2), wird es weiterverwendet. Das Rohvideo wird nicht kopiert.
 3. `node workflow.mjs doctor` nur bei neuer Umgebung oder Fehlern.
 
