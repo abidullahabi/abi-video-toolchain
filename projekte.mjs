@@ -105,7 +105,7 @@ export async function schritt(project, name, { eingaben = [], werte = {}, ausgab
 // Render-Sperre rechnerweit (Gesamtauftrag Tempo, Phase 4): immer nur ein Render gleichzeitig, über alle Sitzungen und
 // Arbeitsordner. Ein Verzeichnis entsteht atomar; darin steht, wer rendert. Stirbt der Prozess, gilt die Sperre als frei.
 // Zusätzlich zählen Render älterer Werkzeugstände ohne Sperre (hyperframes render im Prozessbaum einer anderen Sitzung).
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 const SPERRE = path.join(CACHE, 'render-sperre');
 const lebt = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 export function fremdeRender() {
@@ -141,4 +141,25 @@ export async function mitRenderSperre(project, zweck, fn, { warteSekunden = 5 } 
   }
   try { return await fn(); }
   finally { try { if (J(path.join(SPERRE, 'info.json')).pid === process.pid) fs.rmSync(SPERRE, { recursive: true, force: true }); } catch {} }
+}
+
+// ---------- Mac wach halten ----------
+// Am 07.12.2026 schlief der Mac über vier Stunden mitten in der Arbeit (Deckel zu), ein Bau brach dabei ab. caffeinate verhindert den Ruhezustand bei
+// Untätigkeit, solange dieser Befehl läuft; gegen den zugeklappten Deckel hilft nur der Hinweis, den die KI an Abdullah weitergibt.
+// Dauer in Minuten je Minute Video bzw. Rohvideo, gemessen am 07.12.2026 (Bau 159 s: 18 min, 197 s: 16 min; Analyse 8:51: 8 min).
+export function dauerSchaetzung(befehl, meta = {}) {
+  const min = s => Math.max(1, Math.ceil(s / 60)), roh = meta.sourceDuration ?? 0, schnitt = meta.cutDuration ?? roh;
+  if (befehl === 'schnitt-analyse') return min(roh * 0.9 + (meta.ton === 'studio' ? roh * 0.12 : 0));
+  if (befehl === 'vorbereiten') return min(schnitt * (meta.ton === 'studio' ? 2.2 : 1) + roh * 0.25);
+  if (befehl === 'build') return min(schnitt * 7);
+  if (befehl === 'vorschau') return min(schnitt * 3);
+  return null;
+}
+export function wachHalten(befehl, meta = {}) {
+  const minuten = dauerSchaetzung(befehl, meta);
+  if (minuten === null || process.platform !== 'darwin') return;
+  try { spawn('caffeinate', ['-ims', '-w', String(process.pid)], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); } catch {}
+  let strom = '';
+  try { const o = execFileSync('pmset', ['-g', 'batt'], { encoding: 'utf8' }); if (/Battery Power/.test(o)) strom = `, Netzteil anschließen (Akku ${o.match(/(\d+)%/)?.[1] ?? '?'} %)`; } catch {}
+  if (minuten >= 3 || strom) console.log(`Deckel offen lassen${strom}: ${befehl} dauert bis zu ${minuten} min.`);
 }

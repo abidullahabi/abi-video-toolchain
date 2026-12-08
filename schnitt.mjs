@@ -5,7 +5,8 @@
 //   schnitt-woerter  Wörter mit Rohzeit aus den Einzelstücken          (schnitt/words.py)
 //   schnitt-pegel    Pegelverlauf als Zeichenzeile                     (schnitt/env.py)
 //   schnitt-naht     zwei Rohzeit-Stücke zusammensetzen und erkennen   (schnitt/naht.py)
-//   schnitt-plan     selection.json → schnitt.json                     (schnitt/plan-edl.py, danach schnitt/straffen2.py)
+//   schnittprobe     Abschnitte mit Sekunden für Abdullahs Schnittfreigabe, vor jeder Gestaltung
+//   schnitt-plan     selection.json → schnitt.json                     (Ton „studio“: schnitt/kanten.py, sonst plan-edl.py und straffen2.py)
 //
 // Alles im Projekt unter <Projekt>/schnitt/ (Rohzeit), Ergebnis <Projekt>/schnitt.json. Die Schwellen und Regeln stehen
 // unverändert in den Python-Skripten; hier nur Ablauf, Cache und Ausgabe.
@@ -50,6 +51,9 @@ export async function schnittAnalyse(P, { BIN, run }) {
     run(path.join(BIN, 'ffmpeg'), ['-v', 'error', '-y', '-i', src, '-map', '0:a:0', '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', tmp]);
     fs.renameSync(tmp, path.join(S, 'speech.wav'));
   }));
+
+  // Ton „studio“: zweite Spur fast ohne Nachhall, an der schnitt-plan die Wortkanten misst (weiche Kanten, seit 08.12.2026).
+  if (meta.ton === 'studio') { const { messtonSchritt } = await import('./vorbereiten.mjs'); melde('Messton ohne Hall', await messtonSchritt(P, meta)); }
 
   // Echte Bildzeitstempel (iPhone-Aufnahmen sind nicht exakt 30 fps), aufsteigend wie sort -g.
   melde('Bildzeitstempel', await schritt(P, 'schnitt-analyse: bildzeitstempel', { eingaben: [src], werte: { v: 1 }, ausgaben: ['schnitt/analysis/video-pts.txt'] }, () => {
@@ -157,18 +161,70 @@ export function vorherOhnePlaene(P, meta) {
   return `schnitt/vorher.json = neue schnitt.json mit Tempo ${komma(tempo, 1)} (noch keine Pläne)`;
 }
 
+// Weiche Kanten sind Standard bei Ton „studio“ (Abdullah 08.12.2026). selection.json "kanten": "eng" oder "straffen2": false nimmt den bisherigen Weg.
+export const weicheKanten = (meta, auswahl) => meta.ton === 'studio' && auswahl.kanten !== 'eng' && auswahl.straffen2 !== false;
+
 export async function schnittPlan(P) {
   pruefeDateien(P, ['schnitt/selection.json', 'schnitt/speech.wav', 'schnitt/analysis/speech-boundaries.json', 'schnitt/analysis/video-pts.txt'], 'Erst schnitt-analyse, dann selection.json vom Planer.');
   const meta = J(path.join(P, 'workflow.json'));
   return zeit(P, 'schnitt-plan', () => {
     console.log(vorherSichern(P, meta));
-    console.log(py('plan-edl.py', [P]).trim());
-    console.log(py('straffen2.py', [P]).trim());
+    if (weicheKanten(meta, J(path.join(P, 'schnitt/selection.json')))) {
+      pruefeDateien(P, ['schnitt/speech-trocken.wav'], 'Für weiche Kanten (Ton „studio“) zuerst schnitt-analyse erneut ausführen.');
+      console.log('Weiche Kanten (Wortenden am Ton ohne Hall gemessen, schnitt/kanten.py)');
+      console.log(py('kanten.py', [P]).trim());
+    } else {
+      console.log(py('plan-edl.py', [P]).trim());
+      console.log(py('straffen2.py', [P]).trim());
+    }
     const ohne = vorherOhnePlaene(P, meta); if (ohne) console.log(ohne);
     const k = J(path.join(P, 'schnitt.json')).behalten.map(([a, b]) => [R(a), R(b)]);
     const dauer = k.reduce((s, [a, b]) => s + b - a, 0), tempo = Number(meta.tempo ?? 1);
     console.log(`Dauer ${komma(dauer)} s bei Tempo 1` + (tempo !== 1 ? `, ${komma(dauer / tempo, 1)} s bei Tempo ${komma(tempo, 1)} (workflow.json)` : '') + `; ${k.length} Stücke.`);
-    console.log(`Ergebnis: schnitt.json, schnitt/edl.json, schnitt/straffen2-bericht.json. Weiter: node workflow.mjs vorbereiten "${P}"` + (fs.existsSync(path.join(P, 'design-plan.json')) ? `, danach node workflow.mjs schnitt-umstellen "${P}" (Pläne gibt es schon).` : '.'));
+    console.log(`Ergebnis: schnitt.json. Weiter: node workflow.mjs vorbereiten "${P}"` + (fs.existsSync(path.join(P, 'design-plan.json')) ? `, danach node workflow.mjs schnitt-umstellen "${P}" (Pläne gibt es schon).` : '.'));
     return { dauer: Math.round(dauer * 1000) / 1000, tempo, dauerMitTempo: Math.round(dauer / tempo * 1000) / 1000, stuecke: k.length };
   });
+}
+
+// ---------- 4. schnittprobe ----------
+// Abdullah gibt den Schnitt frei, bevor etwas gestaltet wird (08.12.2026: Beim Lernsystem-Video kamen die letzten Streichungen erst in Fassung 7
+// und kosteten jedes Mal einen vollen Bau). Abschnitte stehen in selection.json: ranges[].abschnitt = Name beim ersten Bereich des Abschnitts,
+// Bereiche ohne Namen gehören zum vorigen. Rückgabe in Sekunden der gezeigten Fassung (nach Tempo).
+export function abschnittsListe(auswahl, behalten, tempo = 1) {
+  let name = null;
+  const bereiche = auswahl.ranges.map(b => ({ a: b.a, b: b.b, name: (name = b.abschnitt ?? name), text: b.text || '' }));
+  if (!bereiche.some(b => b.name)) throw Error('selection.json: Es fehlen die Abschnitte. Beim ersten Bereich jedes Abschnitts "abschnitt": "Name" eintragen.');
+  const liste = []; let t = 0;
+  for (const [a, b] of behalten) {
+    // Stück der Schnittliste dem Bereich mit der größten Überschneidung zuordnen (Kanten liegen bis 0,2 s neben dem Bereich).
+    let best = null, deckung = 0;
+    for (const x of bereiche) { const d = Math.min(b, x.b) - Math.max(a, x.a); if (d > deckung) { deckung = d; best = x; } }
+    if (!best) throw Error(`schnitt.json: Stück ${a}–${b} passt zu keinem Bereich in selection.json. Erst schnitt-plan ausführen.`);
+    const d = (b - a) / tempo, n = best.name ?? 'Einstieg', l = liste.at(-1);
+    if (l && l.name === n) l.sekunden += d;
+    else liste.push({ name: n, zeit: t, sekunden: d, anfang: best.text.split(/\s+/).filter(Boolean).slice(0, 8).join(' ') });
+    t += d;
+  }
+  return liste.map((l, i) => ({ id: `a${i + 1}`, ...l, zeit: Math.round(l.zeit * 100) / 100, sekunden: Math.round(l.sekunden * 100) / 100 }));
+}
+const mmss = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+export function schnittprobe(P) {
+  pruefeDateien(P, ['schnitt/selection.json', 'schnitt.json', 'media.mp4'], 'Erst schnitt-plan und vorbereiten.');
+  const meta = J(path.join(P, 'workflow.json')), tempo = tempoVonMedia(meta);
+  const liste = abschnittsListe(J(path.join(P, 'schnitt/selection.json')), J(path.join(P, 'schnitt.json')).behalten.map(([a, b]) => [R(a), R(b)]), tempo);
+  const gesamt = liste.reduce((s, l) => s + l.sekunden, 0);
+  if (Number.isFinite(meta.cutDuration) && Math.abs(gesamt - meta.cutDuration) > 0.5) throw Error(`media.mp4 (${komma(meta.cutDuration)} s) passt nicht zur Schnittliste (${komma(gesamt)} s). Erst vorbereiten ausführen.`);
+  const ordner = path.join(P, 'review/schnittprobe'), datei = path.join(ordner, 'durchsicht.json');
+  fs.mkdirSync(ordner, { recursive: true });
+  const alt = fs.existsSync(datei) ? J(datei) : {};
+  const fassung = alt.fassung ? alt.fassung + (alt._schnitt === pruefsumme(path.join(P, 'schnitt.json')) ? 0 : 1) : 1;
+  const d = { titel: meta.title, art: 'video', fassung, stufe: 'Schnittprobe', freigabe: 'Schnitt freigegeben', video: `video/fassung-${fassung}.mp4`,
+    lead: `Nur der Schnitt, noch ohne Gestaltung. **${mmss(gesamt)}** bei Tempo ${komma(tempo, 1)}.`,
+    marken: liste.map(l => ({ zeit: l.zeit, text: l.name })), abschnitte: liste, _schnitt: pruefsumme(path.join(P, 'schnitt.json')) };
+  fs.writeFileSync(datei, JSON.stringify(d, null, 2) + '\n');
+  console.log(`Schnittprobe Fassung ${fassung}: ${mmss(gesamt)} bei Tempo ${komma(tempo, 1)}, ${liste.length} Abschnitte`);
+  for (const l of liste) console.log(`  ${mmss(l.zeit).padStart(5)}  ${komma(l.sekunden, 1).padStart(6)} s  ${l.name}`);
+  console.log(`Für die Durchsichtseite (Skill video-durchsicht): ${datei}, Video: ${path.join(P, 'media.mp4')}. Erst nach „Schnitt freigegeben“ weiter mit planentwurf.`);
+  return d;
 }

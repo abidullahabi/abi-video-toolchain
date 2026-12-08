@@ -71,6 +71,12 @@ export function raumtonProgramm() {
   fs.renameSync(exe + '.tmp', exe);
   return exe;
 }
+// Messspur für weiche Schnittkanten (schnitt/kanten.py): dieselbe Aufnahme fast ohne Nachhall (Stärke 0,6), nur zum Messen. Mit 0,35 verdeckt der
+// Resthall die Wortenden (Gegenprobe 08.12.2026 am abgenommenen Schnitt „Mein Lernsystem“: 0,6 trifft 50 von 50 Stücken, 0,35 nicht).
+export const MESSTON = { stil: 'studio', staerke: 0.6 };
+export function messtonSchritt(project, meta) {
+  return schritt(project, 'schnitt-analyse: messton ohne hall', { eingaben: [meta.source], werte: { ...MESSTON, swift: hash(fs.readFileSync(path.join(ROOT, 'raumton.swift'))), v: 1 }, ausgaben: ['schnitt/speech-trocken.wav'] }, () => raumtonBauen(project, meta, MESSTON, 'schnitt/speech-trocken.wav', ['-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le']));
+}
 // Versatz der zweiten Reihe gegen die erste (Kreuzkorrelation, nur 0 bis max Werte). Rückgabe { werte, guete }.
 export function versatzWerte(ref, y, max) {
   let best = -Infinity, werte = 0; const n = Math.min(ref.length, y.length - max);
@@ -84,18 +90,30 @@ export function tonBlende(d, blende) {
   const z = v => String(+v.toFixed(6));
   return `afade=t=in:st=0:d=${z(ein)},afade=t=out:st=${(d - aus).toFixed(6)}:d=${z(aus)}`;
 }
-function raumtonBauen(project, meta, { stil, staerke }) {
-  const roh = path.join(project, 'raumton.roh.wav'), aus = path.join(project, 'raumton.wav');
+// ziel: Datei im Projekt; codec: Kodierung der Ausgabe (Messspur: 16 kHz mono).
+function raumtonBauen(project, meta, { stil, staerke }, ziel = 'raumton.wav', codec = ['-c:a', 'pcm_s24le']) {
+  const roh = path.join(project, ziel.replace(/\.wav$/, '.roh.wav')), aus = path.join(project, ziel);
   const r = spawnSync(raumtonProgramm(), [meta.source, roh, stil, String(staerke)], { encoding: 'utf8' });
   if (r.status) throw Error('Ton „studio“: ' + (r.stderr || r.stdout || '').slice(-800));
   // Verarbeitungsversatz messen: 20 s aus der Mitte, 8 kHz, gegen die Stereospur derselben Aufnahme.
   const ab = Math.max(0, (meta.sourceDuration ?? 60) / 2 - 10), lies = (f, map) => { const p = spawnSync(FF, ['-v', 'error', '-nostdin', '-ss', ab.toFixed(3), '-t', '20', '-i', f, ...map, '-ac', '1', '-ar', '8000', '-f', 'f32le', '-'], { maxBuffer: 1 << 26 }); return new Float32Array(p.stdout.buffer, p.stdout.byteOffset, Math.floor(p.stdout.length / 4)); };
   const { werte, guete } = versatzWerte(lies(meta.source, ['-map', '0:a:0']), lies(roh, []), 1200);   // höchstens 150 ms
   if (!(guete > 0.25)) throw Error(`Ton „studio“: Versatz zur Stereospur nicht messbar (Güte ${guete.toFixed(2)}).`);
-  ff(['-v', 'error', '-y', '-ss', (werte / 8000).toFixed(6), '-i', roh, '-c:a', 'pcm_s24le', aus], project);
+  ff(['-v', 'error', '-y', '-ss', (werte / 8000).toFixed(6), '-i', roh, ...codec, aus], project);
   fs.rmSync(roh, { force: true });
   return { stil, staerke, versatzMs: +(werte / 8).toFixed(2), guete: +guete.toFixed(3) };
 }
+
+// Standardton neuer Projekte (Abdullah 08.12.2026): Hat die Aufnahme die Raumtonspur des iPhones (APAC, 4 Kanäle), gilt "studio"
+// (Stärke 0,35 = „Ton A“), sonst bleibt der Ton unverändert. --ton ohne|klar|studio geht vor.
+export function standardTon(streams, wunsch) {
+  if (wunsch === 'ohne') return null;
+  if (wunsch) { if (!TON[wunsch]) throw Error(`Unbekannte Tonverbesserung: ${wunsch} (bekannt: ohne, ${Object.keys(TON).join(', ')})`); return wunsch; }
+  return streams.some(s => s.codec_type === 'audio' && s.codec_tag_string === 'apac') ? 'studio' : null;
+}
+// Tonblende an Schnittkanten: selection.json "nahtBlende" geht vor; bei Ton „studio“ sonst 12 ms ein und 30 ms aus (weiche Kanten).
+export const NAHT_WEICH = [0.012, 0.03];
+export const nahtBlende = (auswahl, ton) => auswahl?.nahtBlende ?? (ton === 'studio' ? NAHT_WEICH : null);
 
 // ---------- anlegen ----------
 export async function anlegen(roh, opts = {}) {
@@ -128,18 +146,20 @@ export async function anlegen(roh, opts = {}) {
   for (let i = 2; fs.existsSync(ordner); i++) ordner = path.join(PROJEKTE, `${slug}-${new Date().toISOString().slice(0, 10)}-${i}`);
   fs.mkdirSync(path.join(ordner, 'logs'), { recursive: true });
   fs.mkdirSync(path.join(ordner, 'review'), { recursive: true });
-  const hdr = ['smpte2084', 'arib-std-b67'].includes(v.color_transfer);
+  const hdr = ['smpte2084', 'arib-std-b67'].includes(v.color_transfer), ton = standardTon(info.streams, opts.ton);
   const meta = {
     mode: fs.existsSync(path.join(ordner, 'schnitt.json')) ? 'cut-and-design' : 'design-only', title: titel, designVersion: '2.2',
     source: quelle, sourceSha256: sha, sourceBytes: fs.statSync(quelle).size, sourceDuration: Number(info.format.duration),
     sourceVideo: { width: v.width, height: v.height, fps: v.avg_frame_rate, codec: v.codec_name, transfer: v.color_transfer || null, hdr },
     farbkorrektur: opts.farbkorrektur || null, renderMaster: 'mp4', masterColorMatrix: 'bt601',
+    ...(ton ? { ton } : {}),
     ...(datum ? { posting: { datum, zeit: '19:00', zeitzone: 'Europe/Berlin' } } : {}),
     createdAt: new Date().toISOString(),
     bearbeitung: { agent: process.env.AGENT_NAME || 'claude', aufgabe: opts.aufgabe || `Gestaltung ${titel}`, begonnen: new Date().toISOString(), status: 'in_arbeit' },
   };
   schreibeJson(path.join(ordner, 'workflow.json'), meta);
   console.log(`Projekt: ${ordner}`);
+  if (ton) console.log(`Ton: ${ton}${ton === 'studio' ? ' (Raumtonspur gefunden, Hall wird herausgenommen; Schnittkanten weich)' : ''}`);
   return ordner;
 }
 
@@ -182,8 +202,8 @@ export async function vorbereiten(project, opts = {}) {
   // selection.json "bildSchaerfen": [[von, bis, stärke], …] in Rohzeit (Vlog München, 05.11.2026): Nachschärfen der Helligkeit (cas) je Quellclip, etwa für hochskalierte 720p-Clips. Nur das Kamerabild, Einblendungen bleiben unberührt.
   const schaerfen = (() => { const f = path.join(project, 'schnitt/selection.json'); return keep && fs.existsSync(f) ? (J(f).bildSchaerfen || []) : []; })();
   // selection.json "nahtBlende": [ein, aus] in Sekunden (07.12.2026, Mein Lernsystem, Abdullah: „Enden zu stark abgehackt“): Tonblende an jeder Schnittkante.
-  // Ohne Eintrag 5 ms wie bisher; höchstens ein Viertel des Stücks.
-  const blende = (() => { const f = path.join(project, 'schnitt/selection.json'); return keep && fs.existsSync(f) ? (J(f).nahtBlende || null) : null; })();
+  // Ohne Eintrag weich bei Ton „studio“, sonst 5 ms wie bisher; höchstens ein Viertel des Stücks.
+  const blende = (() => { const f = path.join(project, 'schnitt/selection.json'); return keep ? nahtBlende(fs.existsSync(f) ? J(f) : null, meta.ton) : null; })();
   if (blende && !(blende.length === 2 && blende.every(v => v >= 0 && v <= 0.2))) throw Error('selection.json: nahtBlende muss [ein, aus] mit 0 bis 0,2 s sein.');
   const grade = meta.farbkorrektur ? FARBKORREKTUR[meta.farbkorrektur] : null;
   if (meta.farbkorrektur && !grade) throw Error(`Unbekannte Farbkorrektur: ${meta.farbkorrektur}`);

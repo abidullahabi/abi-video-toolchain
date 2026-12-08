@@ -241,10 +241,14 @@ function changeSpeed(sourceProject, opts) {
 
 try {
   const { values: opts, positionals } = parseArgs({ allowPositionals: true, options: {
-    title: { type: 'string' }, farbkorrektur: { type: 'string' }, datum: { type: 'string' }, aufgabe: { type: 'string' }, neu: { type: 'boolean' }, language: { type: 'string' }, threshold: { type: 'string' }, margin: { type: 'string' }, 'speech-model': { type: 'string' }, speed: { type: 'string' },
+    title: { type: 'string' }, ton: { type: 'string' }, farbkorrektur: { type: 'string' }, datum: { type: 'string' }, aufgabe: { type: 'string' }, neu: { type: 'boolean' }, language: { type: 'string' }, threshold: { type: 'string' }, margin: { type: 'string' }, 'speech-model': { type: 'string' }, speed: { type: 'string' },
     'no-cut': { type: 'boolean' }, 'no-normalize': { type: 'boolean' }, cpu: { type: 'boolean' }, draft: { type: 'boolean' }, review: { type: 'boolean' },
   }});
   const [action, target] = positionals;
+  if (['schnitt-analyse', 'vorbereiten', 'vorschau', 'build'].includes(action)) {
+    const { wachHalten } = await import('./projekte.mjs');
+    wachHalten(action, JSON.parse(fs.readFileSync(path.join(existingProject(target), 'workflow.json'), 'utf8')));
+  }
   if (action === 'doctor') doctor();
   else if (action === 'analyze-speech') {
     const { analyzeSpeech } = await import('./silero-review.mjs');
@@ -256,7 +260,7 @@ try {
     else if (action === 'preview-cut') previewCut(existingProject(target), { ROOT, HF, run });
     else await exportCut(existingProject(target), { ROOT, BIN, MODEL, run, probe, opts });
   }
-  else if (['schnitt-analyse', 'schnitt-woerter', 'schnitt-pegel', 'schnitt-naht', 'schnitt-plan'].includes(action)) {
+  else if (['schnitt-analyse', 'schnitt-woerter', 'schnitt-pegel', 'schnitt-naht', 'schnitt-plan', 'schnittprobe'].includes(action)) {
     // Schnitt nach Auftrag (Standard seit 04.10.2026, ABLAUF_KURZ.md „Schnitt“): Rohzeit-Analyse, Hilfen für Planer/Prüfer, schnitt.json.
     const sc = await import('./schnitt.mjs');
     const P = existingProject(target), rest = positionals.slice(2);
@@ -264,6 +268,7 @@ try {
     else if (action === 'schnitt-woerter') sc.schnittWoerter(P, rest[0], rest[1], rest[2]);
     else if (action === 'schnitt-pegel') sc.schnittPegel(P, rest);
     else if (action === 'schnitt-naht') sc.schnittNaht(P, rest);
+    else if (action === 'schnittprobe') sc.schnittprobe(P);
     else await sc.schnittPlan(P);
   }
   else if (action === 'schnitt-umstellen') { const { schnittUmstellen } = await import('./schnitt-umstellen.mjs'); await schnittUmstellen(existingProject(target)); }
@@ -301,7 +306,7 @@ try {
     buildComposition(p);
     console.log(run(process.execPath, [HF, 'preview', p, '--background', '--no-open']));
   } else {
-    console.log('Verwendung:\n  node workflow.mjs doctor\n  node workflow.mjs anlegen "/Pfad/Rohvideo.mp4" --title "Titel" [--farbkorrektur A] [--datum JJJJ-MM-TT]\n  node workflow.mjs vorbereiten "<Projekt>" [--neu]\n  node workflow.mjs kopfprofil "<Projekt>"\n  node workflow.mjs planentwurf "<Projekt>"\n  node workflow.mjs prepare "/Pfad/Video.mov" --title "Deine Überschrift"\n  node workflow.mjs preview "/Pfad/Projekt"\n  node workflow.mjs render "/Pfad/Projekt"\n  node workflow.mjs render-html "/Pfad/Projekt"\n  node workflow.mjs green-screen "/Pfad/Projekt" [--review]\n  node workflow.mjs storyboard "/Pfad/Projekt"\n  node workflow.mjs vorschau "/Pfad/Projekt"\n  node workflow.mjs build "/Pfad/Projekt"\n\nSchnitt (nur bei Auftrag, Rohzeit in Sekunden):\n  node workflow.mjs schnitt-analyse "<Projekt>"\n  node workflow.mjs schnitt-woerter "<Projekt>" <von> <bis> [turbo|small]\n  node workflow.mjs schnitt-pegel "<Projekt>" <von>:<bis> [<von>:<bis> …]\n  node workflow.mjs schnitt-naht "<Projekt>" <a1> <b1> <a2> <b2>\n  node workflow.mjs schnitt-plan "<Projekt>"\n  node workflow.mjs schnitt-umstellen "<Projekt>"   (nach vorbereiten, wenn es schon Pläne gibt)\n\nOptionen für prepare: --language de --threshold 3 --margin 0.25 --cpu --no-cut --no-normalize\nOption für render: --draft');
+    console.log('Verwendung:\n  node workflow.mjs doctor\n  node workflow.mjs anlegen "/Pfad/Rohvideo.mp4" --title "Titel" [--farbkorrektur A] [--ton ohne|klar|studio] [--datum JJJJ-MM-TT]\n  node workflow.mjs vorbereiten "<Projekt>" [--neu]\n  node workflow.mjs kopfprofil "<Projekt>"\n  node workflow.mjs planentwurf "<Projekt>"\n  node workflow.mjs prepare "/Pfad/Video.mov" --title "Deine Überschrift"\n  node workflow.mjs preview "/Pfad/Projekt"\n  node workflow.mjs render "/Pfad/Projekt"\n  node workflow.mjs render-html "/Pfad/Projekt"\n  node workflow.mjs green-screen "/Pfad/Projekt" [--review]\n  node workflow.mjs storyboard "/Pfad/Projekt"\n  node workflow.mjs vorschau "/Pfad/Projekt"\n  node workflow.mjs build "/Pfad/Projekt"\n\nSchnitt (nur bei Auftrag, Rohzeit in Sekunden):\n  node workflow.mjs schnitt-analyse "<Projekt>"\n  node workflow.mjs schnitt-woerter "<Projekt>" <von> <bis> [turbo|small]\n  node workflow.mjs schnitt-pegel "<Projekt>" <von>:<bis> [<von>:<bis> …]\n  node workflow.mjs schnitt-naht "<Projekt>" <a1> <b1> <a2> <b2>\n  node workflow.mjs schnitt-plan "<Projekt>"\n  node workflow.mjs schnittprobe "<Projekt>"   (nach vorbereiten: Abschnitte mit Sekunden zur Freigabe)\n  node workflow.mjs schnitt-umstellen "<Projekt>"   (nach vorbereiten, wenn es schon Pläne gibt)\n\nOptionen für prepare: --language de --threshold 3 --margin 0.25 --cpu --no-cut --no-normalize\nOption für render: --draft');
     if (action) process.exitCode = 1;
   }
 } catch (error) {

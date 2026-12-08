@@ -296,7 +296,7 @@ export async function build(project, { root, run, assemble, check, env }) {
     ['8 Höchstens zwei Textebenen zusätzlich zum Untertitel', fehler('drei_textebenen') === 0],
     ['9 Green Screen mit Robust Video Matting', !(plan.grafiken || []).some(g => g.person) || !!gs, gs ? `Deckungssprung Mittel ${gs.abschnitte.map(a => a.deckungSprungMittel).join(', ')}` : null],
     ['10 Followerstand aus aktuellem Zernio-Abruf', fol.lastUpdated && plan.outro.followers === fol.wert, `${fol.wert}, Stand ${fol.lastUpdated}`],
-    ['11 Nichts aus Abschnitt 17 ohne Testauftrag, nichts aus 18', true, 'Vorlage enthält keine Soundeffekte, B-Roll, Memes, Musik, Sticker'],
+    ['11 Nichts aus Abschnitt 17 ohne Testauftrag, nichts aus 18', true, (plan.broll || []).length ? `${plan.broll.length} Vollbild-Animationen (DESIGN.md 21)` : 'Vorlage enthält keine Soundeffekte, B-Roll, Memes, Musik, Sticker'],
     ['12 Fertiges Video einmal vollständig angesehen (Handy)', null, 'offen: Abdullah'],
   ].map(([punkt, ok, notiz]) => ({ punkt, ergebnis: ok === null ? 'offen' : ok ? 'bestanden' : 'Befund', ...(notiz ? { notiz } : {}) }));
   const zs = J(path.join(project, 'logs/zeiten.json')).filter(z => z.start >= bericht.begonnen);
