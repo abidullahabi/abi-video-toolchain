@@ -8,6 +8,8 @@ Führe die Schritte in dieser Reihenfolge aus. Für einen normalen Durchlauf rei
 
 **Ziel: 60 s Video in etwa 20 min für KI und Rechner, höchstens 30 min.** Es gelten die Regeln aus `ABLAUF_KURZ.md` Abschnitt 0, vor allem:
 
+- **Deckel offen:** Vor jedem langen Lauf Abi kurz sagen, dass der Deckel offen und das Netzteil dran bleiben soll und wie lange es dauert (das Werkzeug nennt die Minuten).
+- **Eine Frage, eine Entscheidung.** Zu jeder Länge das Tempo dazuschreiben.
 - Zeitbudget je Schritt. Doppelt überschritten oder Fehlersuche über 10 min: anhalten und Abi kurz melden.
 - Planung: ein Planer, dann ein Prüfer. Keine Agentenschwärme.
 - Kontaktblätter statt Serien von Einzelbildern.
@@ -21,7 +23,7 @@ Kurzform der Ordner: `DRIVE` steht für
 
 ## Schritt 1: Auftrag aus dem Dateinamen lesen
 
-Neue Rohvideos liegen in `DRIVE/01_Rohvideos` nach diesem Muster:
+Neue Rohvideos liegen in `DRIVE/10_Videos/01_Rohvideos` nach diesem Muster:
 
 ```
 JJJJ-MM-TT - Titel.mp4
@@ -49,11 +51,12 @@ Standard ist ein reiner Gestaltungsauftrag. Die Aufnahme bleibt in Länge, Tempo
 
 Nach `ABLAUF_KURZ.md` Schritt 2 bis 5:
 
-1. `node workflow.mjs anlegen "<Rohvideo>" --title "<Titel>"` (ein Projekt pro Video, Kollisionsprüfung, Anspruch), bei Schnitt `schnitt.json` ins Projekt, dann `node workflow.mjs vorbereiten "<P>"` (Kamerabild, Ton, Wörter in einem Durchgang, Gesichter, Schnittpunkte; unveränderte Schritte werden übersprungen). Korrekturen und Abmilderungen in `caption-edit-plan.json`, Followerstand in `follower-source.json`.
+1. `node workflow.mjs anlegen "<Rohvideo>" --title "<Titel>"` (ein Projekt pro Video, Kollisionsprüfung, Anspruch), bei Schnitt `schnitt.json` ins Projekt (`ABLAUF_KURZ.md`, „Schnitt“), dann `node workflow.mjs vorbereiten "<P>"` (Kamerabild, Ton, Wörter in einem Durchgang, Gesichter, Schnittpunkte; unveränderte Schritte werden übersprungen). Korrekturen und Abmilderungen in `caption-edit-plan.json`, Followerstand in `follower-source.json`.
+   **Bei Schnitt hier anhalten (Abi, 08.12.2026):** `node workflow.mjs schnittprobe "<P>"`, Durchsichtseite mit dem reinen Schnitt und allen Abschnitten zum Streichen (Skill `video-durchsicht`). Erst nach „Schnitt freigegeben“ weiter, vorher keine Gestaltung.
 2. **Plan statt Code:** `node workflow.mjs planentwurf "<P>"` schreibt den Entwurf von `design-plan.json`; ein Planer prüft und ergänzt (`_offen` abarbeiten), ein Prüfer prüft gegen, sonst niemand. Kein videospezifischer Code; fehlt ein Baustein, kommt er in `theme-composition-design22.mjs`.
    Ende: keine Stille vor dem CTA, Schluss, bevor die Geste endet.
 3. Kopfprofil und Freistellung rechnen `storyboard` und `build` selbst, nur wo nötig.
-4. `node workflow.mjs storyboard "<P>"` → Kontaktblatt (mit Zwischenbildern der Animationen) und Textliste an Abi. Bei eigenem Schnitt zusätzlich `node workflow.mjs vorschau "<P>"` (halbe Auflösung). Bitte Abi, alle Änderungen gesammelt in einer Nachricht zu schicken. Den finalen Build darfst du im Hintergrund starten, während er ansieht. **Eingeplant wird erst nach seinem OK.**
+4. `node workflow.mjs storyboard "<P>"` → Kontaktblatt (mit Zwischenbildern der Animationen) und Textliste an Abi. Vollbild-Animationen nur im Collegeblock-Look (DESIGN.md 21), erst eine als Muster. Bitte Abi, alle Änderungen gesammelt in einer Nachricht zu schicken. Den finalen Build darfst du im Hintergrund starten, während er ansieht. **Eingeplant wird erst nach seinem OK.**
 5. `node workflow.mjs build "<P>"` (im Hintergrund starten) → Render in Abschnitten (nur Geändertes), `exports/master.mp4`, `exports/upload.mp4`, Prüfungen, Kontaktblatt (≤ 12 Bilder), `review/build-bericht.json`.
 
 ## Schritt 4: Prüfung, harter Abbruchpunkt
@@ -72,7 +75,7 @@ Liefere immer genau diese fünf Dinge, kurz und ohne Ausschmückung:
 
 Warte hier. Plane nichts ein, bevor Abi freigegeben hat.
 
-Nennt Abi Korrekturen: Ersetze die bisherige Fassung in `DRIVE/02_Bearbeitete_Videos`, arbeite die Punkte ein und durchlaufe Schritt 4 und 5 erneut. Dauerhaft bleibt nur das Finale in `04_Gepostet` (Abi, 05.11.2026).
+Nennt Abi Korrekturen: Ersetze die bisherige Fassung in `DRIVE/10_Videos/02_Bearbeitete_Videos`, arbeite die Punkte ein und durchlaufe Schritt 4 und 5 erneut. Dauerhaft bleibt nur das Finale in `04_Gepostet` (Abi, 05.11.2026).
 
 ## Schritt 6: Nach der Freigabe, ohne weitere Rückfrage
 
@@ -87,7 +90,7 @@ Melde: Ablageort, Notion-Link, Zernio-ID, geplante Zeit, frei gewordene GB. Mehr
 
 ## Schritt 7: Testprotokoll
 
-Solange dieser Ablauf in der Erprobung ist, hänge nach jedem Durchlauf an `DRIVE/Anleitung/Belege/TESTPROTOKOLL.md` einen Block an:
+Solange dieser Ablauf in der Erprobung ist, hänge nach jedem Durchlauf an `DRIVE/80_Anleitung/Belege/TESTPROTOKOLL.md` einen Block an:
 
 ```
 ## JJJJ-MM-TT - Titel
