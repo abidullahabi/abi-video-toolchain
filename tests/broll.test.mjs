@@ -48,3 +48,13 @@ test('Tonblende: ohne Eintrag wie bisher 5 ms, sonst einstellbar und nie länger
   assert.equal(tonBlende(2, [0.012, 0.03]), 'afade=t=in:st=0:d=0.012,afade=t=out:st=1.970000:d=0.03');
   assert.equal(tonBlende(0.08, [0.012, 0.03]), 'afade=t=in:st=0:d=0.012,afade=t=out:st=0.060000:d=0.02');
 });
+
+test('Collegeblock-Vorlage: Skript lädt und kommt in die Komposition', async () => {
+  const fs = await import('node:fs'), vm = await import('node:vm');
+  const js = fs.readFileSync(new URL('../templates/collegeblock/broll.js', import.meta.url), 'utf8');
+  const welt = { window: {} }; vm.runInNewContext(js, welt);
+  assert.deepEqual(Object.keys(welt.window.BROLL_SZENEN), ['br-beispiel']);
+  const c = ctx(), plan = layoutDesign22(eingabe([{ id: 'br-beispiel', start: 5, end: 12 }]), c); plan.captions = [];
+  plan.brollJs = js; plan.brollCss = fs.readFileSync(new URL('../templates/collegeblock/broll.css', import.meta.url), 'utf8');
+  assert.deepEqual(c.errors, []); assert.match(makeDesign22Composition(plan), /br-beispiel/);
+});
